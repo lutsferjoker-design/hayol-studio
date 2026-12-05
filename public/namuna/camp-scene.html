@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tungi lager — Hayol namunasi</title>
+<style>
+:root{--bg:#e9e9f1;--fg:#1d1c2b;--bar:#ffffffd9;--acc:#6d4aff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d16;--fg:#ecebf6;--bar:#1b1a2bd9}}
+:root[data-theme="dark"]{--bg:#0e0d16;--fg:#ecebf6;--bar:#1b1a2bd9}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;padding:16px;box-sizing:border-box;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center}
+.wrap{width:min(100%,1100px)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#07060f;box-shadow:0 18px 50px #0006}
+svg{display:block;width:100%;height:100%}
+.cap{position:absolute;left:0;right:0;bottom:8%;text-align:center;padding:0 6%;pointer-events:none;color:#fff;font-size:clamp(14px,2.6vw,28px);font-weight:600;text-shadow:0 2px 12px #000d;opacity:0;transition:opacity .5s}
+.bar{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--bar);padding:8px 12px;border-radius:12px}
+button{border:0;border-radius:9px;background:var(--acc);color:#fff;font:inherit;font-weight:600;padding:7px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--acc)}
+.tm{font-variant-numeric:tabular-nums;min-width:88px;text-align:right}
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage">
+<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tunda olov yonida uchrashgan ikki yoʻlovchi va it">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070616"/><stop offset=".55" stop-color="#1b1245"/><stop offset=".85" stop-color="#4a2a6a"/><stop offset="1" stop-color="#8a4a6e"/></linearGradient>
+<radialGradient id="moonG"><stop offset="0" stop-color="#fff4cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></radialGradient>
+<radialGradient id="fireG"><stop offset="0" stop-color="#ffb347" stop-opacity=".85"/><stop offset=".35" stop-color="#ff7a2a" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d2f"/><stop offset="1" stop-color="#0d0914"/></linearGradient>
+<linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79cff" stop-opacity="0"/><stop offset=".5" stop-color="#b79cff" stop-opacity=".16"/><stop offset="1" stop-color="#b79cff" stop-opacity="0"/></linearGradient>
+<linearGradient id="tentG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a4a"/><stop offset="1" stop-color="#4a3530"/></linearGradient>
+<mask id="cres"><rect width="1280" height="720" fill="#fff"/><circle cx="1038" cy="118" r="34" fill="#000"/></mask>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0"/></filter>
+</defs>
+<g id="cam">
+<rect x="-100" y="-100" width="1480" height="720" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle cx="1010" cy="120" r="150" fill="url(#moonG)"/>
+<g mask="url(#cres)"><circle cx="1000" cy="120" r="34" fill="#f6edcf"/></g>
+<g id="sh"></g>
+<g id="r1"></g><g id="r2"></g>
+<rect id="fog" x="-100" y="430" width="1480" height="170" fill="url(#fog)"/>
+<g id="r3"></g>
+<path d="M-60 572C200 548 450 556 660 560S1100 548 1340 566L1340 720L-60 720Z" fill="url(#gnd)"/>
+<ellipse cx="440" cy="592" rx="140" ry="10" fill="#000" opacity=".35"/>
+<g id="tent">
+<path d="M330 590L440 418L550 590Z" fill="url(#tentG)"/>
+<path d="M440 418L550 590L505 590L440 452Z" fill="#000" opacity=".22"/>
+<path d="M404 590L440 480L476 590Z" fill="#241711"/>
+<path id="door" d="M416 590L440 504L464 590Z" fill="#ffb25a"/>
+<path d="M330 590L440 418L550 590" fill="none" stroke="#2a1d18" stroke-width="3" stroke-linejoin="round"/>
+<line x1="440" y1="418" x2="300" y2="600" stroke="#c9b29a" stroke-width="1" opacity=".5"/>
+<circle cx="440" cy="416" r="4" fill="#d9b07a"/>
+</g>
+<g id="fire" transform="translate(655 598)"></g>
+<g id="chars"></g>
+<g style="mix-blend-mode:screen"><g id="glow"><circle r="330" fill="url(#fireG)"/></g><ellipse cx="655" cy="602" rx="260" ry="36" fill="url(#fireG)"/></g>
+<g id="tf"></g>
+</g>
+<rect width="1280" height="720" fill="url(#vig)"/>
+<rect width="1280" height="720" filter="url(#gr)" opacity=".12" style="mix-blend-mode:overlay"/>
+<rect id="fd" width="1280" height="720" fill="#000"/>
+</svg>
+<div class="cap" id="cap"></div>
+</div>
+<div class="bar"><button id="pp">⏸ Pauza</button><input id="sc" type="range" min="0" max="1000" value="0" aria-label="Vaqt"><span class="tm" id="tm">0:00 / 0:20</span></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',G=i=>document.getElementById(i),
+$=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e},
+cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=x=>(x=cl(x))*x*(3-2*x),lerp=(a,b,u)=>a+(b-a)*u,
+S=(e,tr)=>e.setAttribute('transform',tr),T=20;
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+
+/* ---------- Fon: yulduzlar, togʻlar, qaragʻaylar ---------- */
+for(let i=0;i<110;i++){const c=$('circle',{cx:rnd()*1280,cy:rnd()*430,r:.5+rnd()*1.4,fill:'#fff','fill-opacity':.5+rnd()*.5},G('stars'));if(i%3==0){c.setAttribute('class','tw');c.style.animationDelay=-rnd()*3+'s'}}
+function ridge(g,y0,amp,n,col){const P=[];for(let i=0;i<=n;i++)P.push([i*1280/n,y0-amp*(.25+.75*rnd())*(i%2?1:.55)]);
+let d=`M-40 720L-40 ${P[0][1]}`;P.forEach((p,i)=>{const q=P[i+1];if(q)d+=`Q${p[0]} ${p[1]} ${(p[0]+q[0])/2} ${(p[1]+q[1])/2}`});
+$('path',{d:d+`L1320 ${P[n][1]}L1320 720Z`,fill:col},g)}
+function pine(g,x,y,s,col){let d='';for(let k=0;k<4;k++){const w=(44-k*8)*s,t=y-(k*34+70)*s,b=y-(k*34+8)*s;d+=`M${x-w} ${b}L${x} ${t}L${x+w} ${b}Z`}
+$('path',{d,fill:col},g);$('rect',{x:x-3*s,y:y-10*s,width:6*s,height:12*s,fill:col},g)}
+ridge(G('r1'),420,110,9,'#35276b');ridge(G('r2'),470,90,11,'#231a48');ridge(G('r3'),525,55,8,'#130d25');
+for(let i=0;i<16;i++)pine(G('r3'),rnd()*1280,572,.55+rnd()*.6,'#0f0a1f');
+const tf=G('tf');pine(tf,40,730,2.3,'#06040b');pine(tf,150,735,1.6,'#080510');pine(tf,1245,735,2.6,'#06040b');pine(tf,1120,730,1.5,'#080510');
+
+/* ---------- Olov ---------- */
+const fire=G('fire');
+for(let i=0;i<10;i++){const a=i/10*6.283;$('ellipse',{cx:Math.cos(a)*48,cy:Math.sin(a)*13+4,rx:10,ry:6,fill:i%2?'#4b4254':'#3a3342'},fire)}
+$('rect',{x:-40,y:-6,width:80,height:13,rx:6.5,fill:'#3b2418',transform:'rotate(12)'},fire);
+$('rect',{x:-40,y:-6,width:80,height:13,rx:6.5,fill:'#4a2e1e',transform:'rotate(-12)'},fire);
+const FS=[['#ff6a1f',24,70],['#ffa534',16,52],['#ffe38a',8,32]],FL=FS.map(a=>$('path',{fill:a[0]},fire)),
+SP=[...Array(18)].map(()=>({e:$('circle',{r:1+rnd()*1.5,fill:'#ffc766'},fire),o:rnd()*5,s:.25+rnd()*.35,w:rnd()*50-25})),
+fp=(w,h,t,k)=>{const sw=Math.sin(t*5+k)*w*.35,tip=h*(.92+.1*Math.sin(t*9+k*2));return`M${-w} -2C${-w*1.1} ${-h*.4} ${-w*.3+sw*.4} ${-h*.62} ${sw} ${-tip}C${w*.3+sw*.4} ${-h*.62} ${w*1.1} ${-h*.4} ${w} -2Z`},
+SH=[$('line',{stroke:'#cfd8ff','stroke-width':7,'stroke-linecap':'round'},G('sh')),$('line',{stroke:'#fff','stroke-width':2.5,'stroke-linecap':'round'},G('sh'))];
+
+/* ---------- Skeletli personaj: bugʻimlar bir-biriga ulangan ---------- */
+function limb(p,x,y,l1,l2,w,c,end){
+ const a=$('g',{transform:`translate(${x} ${y})`},p),u=$('g',{},a),st={stroke:c,'stroke-linecap':'round'};
+ $('line',{y2:l1,'stroke-width':w,...st},u);
+ const l=$('g',{},u);$('line',{y2:l2,'stroke-width':w*.92,...st},l);end&&end(l,l2);
+ return(a1,a2)=>{S(u,`rotate(${-a1})`);S(l,`translate(0 ${l1}) rotate(${-a2})`)}}
+function char(o){
+ const root=$('g',{},G('chars')),
+ legs=[-7,7].map(x=>limb(root,x,0,34,34,12,o.pants,(g,L)=>$('ellipse',{cx:7,cy:L+2,rx:11,ry:5.5,fill:'#14101c'},g))),
+ Q=$('g',{},root);
+ if(o.pack)$('rect',{x:-27,y:-64,width:15,height:42,rx:6,fill:o.pack},Q);
+ $('line',{y1:-2,y2:-56,stroke:o.shirt,'stroke-width':26,'stroke-linecap':'round'},Q);
+ $('line',{x1:-13,x2:13,y1:-3,y2:-3,stroke:'#22170f','stroke-width':5},Q);
+ if(o.scarf){$('path',{d:'M-15 -60Q0 -49 15 -60',stroke:o.scarf,'stroke-width':9,fill:'none','stroke-linecap':'round'},Q);$('path',{d:'M9 -55Q18 -44 11 -30',stroke:o.scarf,'stroke-width':7,fill:'none','stroke-linecap':'round'},Q)}
+ const hand=(g,L)=>$('circle',{cy:L+3,r:6,fill:o.skin},g),aL=limb(Q,-12,-50,28,26,9.5,o.shirt,hand),aR=limb(Q,12,-50,28,26,9.5,o.shirt,hand),H=$('g',{},Q);
+ $('circle',{r:19,fill:o.skin},H);
+ const eyes=[3,12].map(x=>$('ellipse',{cx:x,rx:2.4,ry:3.2,fill:'#1a1423'},H));
+ $('circle',{cx:15,cy:8,r:3.4,fill:'#ff8a8a',opacity:.4},H);
+ $('path',{d:'M4 9Q9.5 14.5 15 9',stroke:'#7a3a3a','stroke-width':2,fill:'none','stroke-linecap':'round'},H);
+ if(o.hat==1){$('path',{d:'M-20 -6Q-20 -32 0 -32Q20 -32 20 -6Z',fill:o.hc},H);$('rect',{x:-21,y:-13,width:42,height:8,rx:4,fill:o.hb},H);$('circle',{cy:-33,r:5,fill:o.hb},H)}
+ else{$('ellipse',{cy:-12,rx:27,ry:5.5,fill:o.hb},H);$('path',{d:'M-15 -12L-12 -31Q0 -36 12 -31L15 -12Z',fill:o.hc},H);$('rect',{x:-15,y:-19,width:30,height:5,fill:o.hb},H)}
+ return{set(p){
+  const s1=Math.sin(p.ph),m=p.amp,c1=Math.cos(p.ph),bl=(p.t+o.off)%3.6<.13;
+  S(root,`translate(${p.x} ${p.y}) scale(${p.f*.95} .95)`);
+  legs[0](s1*28*m-3,-Math.max(0,c1)*42*m);legs[1](-s1*28*m+3,-Math.max(0,-c1)*42*m);
+  S(Q,`translate(0 ${Math.sin(p.t*2.1+o.off)*1.2}) rotate(${5*m})`);
+  aL(-s1*24*m-5+p.aL,10);aR(s1*24*m+5+p.aR,10+p.eR);
+  S(H,`translate(0 -80) rotate(${-p.tilt} 0 19)`);
+  eyes.forEach(e=>{e.setAttribute('ry',bl?.4:3.2);e.setAttribute('cy',-p.look*2)})}}}
+
+function dog(){
+ const g=$('g',{},G('chars')),b=$('g',{},g),c='#d9a566',cd='#b57f43';
+ [-17,-9,14,22].forEach(x=>$('line',{x1:x,y1:-12,x2:x,y2:0,stroke:cd,'stroke-width':6,'stroke-linecap':'round'},b));
+ const tail=$('g',{},b);$('line',{x1:-26,y1:-24,x2:-44,y2:-36,stroke:cd,'stroke-width':7,'stroke-linecap':'round'},tail);
+ $('ellipse',{cy:-20,rx:29,ry:14,fill:c},b);$('ellipse',{cx:2,cy:-14,rx:20,ry:7,fill:'#f0cf9c'},b);
+ $('line',{x1:22,y1:-31,x2:27,y2:-17,stroke:'#d94a4a','stroke-width':5,'stroke-linecap':'round'},b);
+ const h=$('g',{},b);$('circle',{r:13,fill:c},h);$('ellipse',{cx:-6,cy:-9,rx:5,ry:9,fill:'#a9733a',transform:'rotate(18)'},h);
+ $('ellipse',{cx:12,cy:4,rx:9,ry:6.5,fill:'#f0cf9c'},h);$('circle',{cx:19,cy:1,r:3,fill:'#2a1a1a'},h);$('circle',{cx:5,cy:-3,r:2.2,fill:'#1a1423'},h);
+ return{set(x,y,f,t,hop,tilt){S(g,`translate(${x} ${y-hop}) scale(${f} 1)`);S(tail,`rotate(${Math.sin(t*14)*18} -26 -24)`);S(h,`translate(30 -34) rotate(${-tilt})`)}}}
+
+const A=char({shirt:'#3d6fb5',pants:'#2b3352',skin:'#f0c39b',hat:1,hc:'#d9604b',hb:'#f3d6a2',pack:'#6f8a4a',off:0}),
+B=char({shirt:'#c4693b',pants:'#392e49',skin:'#d9a07a',hat:2,hc:'#7b5334',hb:'#2a1d12',scarf:'#e0554f',off:1.7}),D=dog(),
+cfg=[[A,-90,575,.3,1,5.3,1],[B,1370,745,.8,-1,6.3,0]];
+
+/* ---------- Vaqt chizigʻi (timeline) ---------- */
+function drive(c,x0,x1,d,f,w0,pt,t){
+ const X=u=>lerp(x0,x1,sm((u-d)/4.6)),x=X(t),amp=cl(Math.abs(X(t+.04)-X(t-.04))/.08/170),
+ w=sm((t-w0)/.4)*(1-sm((t-w0-3)/.4)),L=sm((t-9.4)/.5)*(1-sm((t-13)/.6));
+ c.set({x,y:538,f,t,amp,ph:Math.abs(x-x0)*.055,tilt:13*L,look:L,aL:pt?0:35*L,aR:150*w+(pt?145:25)*L,eR:w*(8+28*Math.sin(t*9))})}
+const C=[[.9,4.9,'Tun choʻkdi. Togʻ etagida ikki yoʻlovchi olov tomon kelmoqda…'],[5.3,8.8,'— Salom, doʻstim! Yoʻl uzoq boʻldimi?'],[9.4,13,'— Qara, yulduz uchdi! Tilak tila…'],[13.6,18.6,'Tun uzun — hikoyalar esa undan ham uzun.']],cp=G('cap');
+let ci=-2,t=0,play=true,last=performance.now();
+
+function R(t){
+ const k=t/T,p=k*2-1;
+ S(G('cam'),`translate(655 470) scale(${1+.09*k}) translate(${-655-p*6} -470)`);
+ [['r1',.4],['r2',.8],['r3',1.3],['tf',2.2]].forEach(([i,m])=>S(G(i),`translate(${-p*14*m} 0)`));
+ S(G('fog'),`translate(${Math.sin(t*.4)*30} 0)`);
+ const f=1+.06*Math.sin(t*13)+.04*Math.sin(t*23+1);
+ S(G('glow'),`translate(655 570) scale(${f})`);G('door').setAttribute('opacity',.8+.15*Math.sin(t*13));
+ FL.forEach((e,i)=>e.setAttribute('d',fp(FS[i][1],FS[i][2],t,i)));
+ SP.forEach(q=>{const u=(t*q.s+q.o)%1;q.e.setAttribute('cx',q.w*u+Math.sin(t*3+q.o*9)*7);q.e.setAttribute('cy',-24-u*210);q.e.setAttribute('opacity',(1-u)*.9)});
+ cfg.forEach(a=>drive(...a,t));
+ const h=(t-10.3)/.6,L=sm((t-9.4)/.5)*(1-sm((t-13)/.6));
+ D.set(700,628,-1,t,h>0&&h<1?Math.sin(h*Math.PI)*24:0,10*L);
+ const u=(t-9.6)/1.8,on=u>0&&u<1,uC=cl(u),hx=lerp(200,880,uC),hy=lerp(70,290,uC),o=Math.sin(uC*Math.PI);
+ SH.forEach((e,i)=>{e.setAttribute('x1',on?hx-136:0);e.setAttribute('y1',on?hy-44:0);e.setAttribute('x2',on?hx:0);e.setAttribute('y2',on?hy:0);e.setAttribute('opacity',on?o*(i?1:.3):0)});
+ const i=C.findIndex(c=>t>=c[0]&&t<c[1]);
+ if(i!==ci){ci=i;if(i<0)cp.style.opacity=0;else{cp.textContent=C[i][2];cp.style.opacity=1}}
+ G('fd').setAttribute('opacity',cl(1-sm(t/.9)+sm(t-19)));
+ G('tm').textContent=`0:${String(t|0).padStart(2,'0')} / 0:20`}
+
+G('pp').onclick=()=>{play=!play;G('pp').textContent=play?'⏸ Pauza':'▶ Oʻynatish'};
+G('sc').oninput=e=>{t=e.target.value/1000*T};
+(function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(play){t=(t+dt)%T;G('sc').value=t/T*1000}R(t);requestAnimationFrame(loop)})(performance.now());
+</script>
+</body>
+</html>

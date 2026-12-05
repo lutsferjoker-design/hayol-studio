@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="crystalCave">
+    <defs>
+      <linearGradient id="hayol_crystalCave_4_stone" x2="0" y2="1"><stop stop-color="#11182b"/><stop offset=".58" stop-color="#263a51"/><stop offset="1" stop-color="#111c2b"/></linearGradient>
+      <linearGradient id="hayol_crystalCave_4_pool" x2="0" y2="1"><stop stop-color="#278e9a"/><stop offset="1" stop-color="#0b344e"/></linearGradient>
+      <linearGradient id="hayol_crystalCave_4_floor" x2="0" y2="1"><stop stop-color="#7d8789"/><stop offset="1" stop-color="#333d52"/></linearGradient>
+      <linearGradient id="hayol_crystalCave_4_crystal" x2="0" y2="1"><stop stop-color="#d8b7ff"/><stop offset=".45" stop-color="#7e94ef"/><stop offset="1" stop-color="#2c4f8d"/></linearGradient>
+      <radialGradient id="hayol_crystalCave_4_glow"><stop stop-color="#8fe4ee" stop-opacity=".55"/><stop offset="1" stop-color="#5abfe7" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hayol_crystalCave_4_fall" x2="1" y2="0"><stop stop-color="#9beff1" stop-opacity="0"/><stop offset=".5" stop-color="#aafaff" stop-opacity=".55"/><stop offset="1" stop-color="#9beff1" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g data-depth=".1"><rect width="1280" height="720" fill="url(#hayol_crystalCave_4_stone)"/>
+      <path d="M0,0L85,74 167,35 265,150 350,62 471,116 593,24 710,124 834,43 941,122 1113,46 1206,121 1280,18V0Z" fill="#0b1729"/>
+      <path d="M0,0V516L118,400 166,473 242,392 332,470 440,405 521,466 642,377 724,428 866,379 960,454 1078,392 1164,444 1280,354V0Z" fill="#1d2c40" opacity=".62"/>
+      <path d="M0,0L81,218 118,0M280,0L320,167 365,0M622,0L681,212 743,0M1015,0L1065,180 1120,0" fill="#37485d" stroke="#101d32" stroke-width="8"/>
+      <path d="M0,442Q200,360 420,433T835,411T1280,436V560H0Z" fill="#355d67" opacity=".38"/>
+      <ellipse cx="701" cy="382" rx="290" ry="176" fill="url(#hayol_crystalCave_4_glow)" opacity=".45"><animate attributeName="opacity" values=".24;.52;.28" dur="9s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <g data-depth=".33">
+      <path d="M0,444 Q160,420 317,442 T680,435 T1007,450 T1280,438V620H0Z" fill="url(#hayol_crystalCave_4_pool)"/>
+      <path d="M15,455q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="3s" repeatCount="indefinite"/></path><path d="M68,477q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="4s" repeatCount="indefinite"/></path><path d="M121,499q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="5s" repeatCount="indefinite"/></path><path d="M174,521q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="6s" repeatCount="indefinite"/></path><path d="M227,543q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="7s" repeatCount="indefinite"/></path><path d="M280,565q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="8s" repeatCount="indefinite"/></path><path d="M333,455q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="9s" repeatCount="indefinite"/></path><path d="M386,477q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="3s" repeatCount="indefinite"/></path><path d="M439,499q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="4s" repeatCount="indefinite"/></path><path d="M492,521q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="5s" repeatCount="indefinite"/></path><path d="M545,543q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="6s" repeatCount="indefinite"/></path><path d="M598,565q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="7s" repeatCount="indefinite"/></path><path d="M651,455q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="8s" repeatCount="indefinite"/></path><path d="M704,477q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="9s" repeatCount="indefinite"/></path><path d="M757,499q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="3s" repeatCount="indefinite"/></path><path d="M810,521q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="4s" repeatCount="indefinite"/></path><path d="M863,543q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="5s" repeatCount="indefinite"/></path><path d="M916,565q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="6s" repeatCount="indefinite"/></path><path d="M969,455q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="7s" repeatCount="indefinite"/></path><path d="M1022,477q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="8s" repeatCount="indefinite"/></path><path d="M1075,499q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="9s" repeatCount="indefinite"/></path><path d="M1128,521q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="3s" repeatCount="indefinite"/></path><path d="M1181,543q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="4s" repeatCount="indefinite"/></path><path d="M1234,565q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="5s" repeatCount="indefinite"/></path><path d="M37,455q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="1" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="6s" repeatCount="indefinite"/></path><path d="M90,477q17,-3 37,0t48,0" fill="none" stroke="#b0eced" stroke-width="2" opacity=".23"><animateTransform attributeName="transform" type="translate" values="-28,0;35,0;-28,0" dur="7s" repeatCount="indefinite"/></path>
+      <path d="M851,272Q920,245 981,272V461H851Z" fill="#31586c" opacity=".78"/>
+      <rect x="894" y="275" width="37" height="217" fill="url(#hayol_crystalCave_4_fall)" opacity=".82"><animate attributeName="opacity" values=".38;.78;.45" dur="2.4s" repeatCount="indefinite"/></rect>
+      <rect x="880" y="275" width="8" height="205" fill="#95ecf5" opacity=".5"><animateTransform attributeName="transform" type="translate" values="0,-20;0,20;0,-20" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="939" y="275" width="7" height="205" fill="#95ecf5" opacity=".36"><animateTransform attributeName="transform" type="translate" values="0,-20;0,20;0,-20" dur="1.8s" repeatCount="indefinite"/></rect>
+      <ellipse cx="914" cy="479" rx="75" ry="14" fill="#8ae2ea" opacity=".34"><animate attributeName="rx" values="60;85;60" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="914" cy="491" rx="105" ry="16" fill="none" stroke="#91dde3" stroke-width="3" opacity=".22"><animate attributeName="rx" values="72;116;72" dur="3.2s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <g data-depth=".58">
+      <path d="M0,582L196,523 362,577 524,520 660,578 800,534 961,580 1117,528 1280,567V720H0Z" fill="url(#hayol_crystalCave_4_floor)"/>
+      <path d="M160,690L338,572 490,592 640,558 795,596 939,579 1115,690Z" fill="#6f7c81" opacity=".8"/>
+      <path d="M417,720L525,594 650,581 768,592 875,720Z" fill="#9ca59b" opacity=".44"/>
+      <path d="M0,620L178,580 301,603 394,578 M889,584L1012,617 1182,585 1280,602" stroke="#a1b7b2" stroke-width="5" opacity=".32" fill="none"/>
+    </g>
+    <g data-depth=".82">
+      <g transform="translate(156,586)"><ellipse cy="-16" rx="154" ry="142" fill="url(#hayol_crystalCave_4_glow)" opacity=".52"><animate attributeName="opacity" values=".3;.67;.3" dur="4.2s" repeatCount="indefinite"/></ellipse>
+        <path d="M-77,4L-53,-134 -20,2Z" fill="#588cc9" stroke="#8fdff0" stroke-width="4"/>
+        <path d="M-39,4L4,-208 45,4Z" fill="url(#hayol_crystalCave_4_crystal)" stroke="#adf3f1" stroke-width="5"/>
+        <path d="M18,8L73,-141 106,7Z" fill="#6f70c8" stroke="#b5b3f4" stroke-width="4"/>
+        <path d="M4,-208L4,-6M4,-208L-14,-4" stroke="#ecfafa" stroke-width="3" opacity=".65"/>
+        <path d="M-53,-134L-51,0M73,-141L71,5" stroke="#d1effe" stroke-width="3" opacity=".56"/>
+      </g>
+      <g transform="translate(1140,585)"><ellipse cy="-16" rx="149" ry="138" fill="url(#hayol_crystalCave_4_glow)" opacity=".45"><animate attributeName="opacity" values=".36;.61;.36" dur="5.1s" repeatCount="indefinite"/></ellipse>
+        <path d="M-97,7L-50,-153 0,8Z" fill="#6783d0" stroke="#b4e6fb" stroke-width="4"/>
+        <path d="M-25,8L33,-224 88,8Z" fill="url(#hayol_crystalCave_4_crystal)" stroke="#a7e8f2" stroke-width="5"/>
+        <path d="M58,8L113,-123 147,8Z" fill="#527cae" stroke="#8fdaed" stroke-width="4"/>
+        <path d="M33,-224L33,8M33,-224L18,8" stroke="#e3f9ff" stroke-width="3" opacity=".62"/>
+      </g>
+      <g transform="translate(60,708)" fill="#90c9be"><rect x="-14" y="-36" width="12" height="40" fill="#678b81"/>
+        <ellipse cx="-10" cy="-35" rx="29" ry="13" fill="#8ddfcf"><animate attributeName="opacity" values=".35;1;.35" dur="3.2s" repeatCount="indefinite"/></ellipse>
+        <rect x="57" y="-23" width="9" height="28" fill="#678b81"/><ellipse cx="62" cy="-23" rx="22" ry="10" fill="#9ddadd"/>
+      </g>
+      <g transform="translate(1200,703)" fill="#90c9be"><rect x="-14" y="-36" width="12" height="40" fill="#678b81"/>
+        <ellipse cx="-10" cy="-35" rx="29" ry="13" fill="#8ddfcf"><animate attributeName="opacity" values=".35;1;.35" dur="4.1s" repeatCount="indefinite"/></ellipse>
+        <rect x="40" y="-25" width="9" height="30" fill="#678b81"/><ellipse cx="44" cy="-25" rx="22" ry="10" fill="#9ddadd"/>
+      </g>
+    </g>
+    <g data-depth="1.1" pointer-events="none">
+      <circle cx="89.8" cy="154.3" r="1.3" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;25.4,-15.4;0,0" dur="7.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="7.4s" repeatCount="indefinite"/>
+    </circle><circle cx="707.9" cy="201.6" r="2.6" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;32.0,-25.8;0,0" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="7.5s" repeatCount="indefinite"/>
+    </circle><circle cx="117.9" cy="320.8" r="1.4" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;16.4,-34.3;0,0" dur="8.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.7s" repeatCount="indefinite"/>
+    </circle><circle cx="983.6" cy="154.4" r="1.4" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;24.6,-34.5;0,0" dur="6.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="6.4s" repeatCount="indefinite"/>
+    </circle><circle cx="887.7" cy="372.4" r="2.8" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;31.3,-34.8;0,0" dur="5.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.1s" repeatCount="indefinite"/>
+    </circle><circle cx="793.8" cy="284.5" r="3.0" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;28.3,-36.8;0,0" dur="5.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.6s" repeatCount="indefinite"/>
+    </circle><circle cx="1215.4" cy="153.2" r="1.5" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;24.0,-17.0;0,0" dur="6.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="6.0s" repeatCount="indefinite"/>
+    </circle><circle cx="247.0" cy="284.1" r="1.3" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;13.0,-19.5;0,0" dur="5.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.9s" repeatCount="indefinite"/>
+    </circle><circle cx="343.4" cy="295.9" r="2.6" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;26.9,-19.5;0,0" dur="8.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.8s" repeatCount="indefinite"/>
+    </circle><circle cx="384.5" cy="550.3" r="2.2" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;18.0,-30.4;0,0" dur="8.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.5s" repeatCount="indefinite"/>
+    </circle><circle cx="669.8" cy="492.0" r="1.6" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;18.5,-16.7;0,0" dur="7.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="7.3s" repeatCount="indefinite"/>
+    </circle><circle cx="1022.1" cy="514.6" r="3.2" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;22.4,-31.1;0,0" dur="5.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.6s" repeatCount="indefinite"/>
+    </circle><circle cx="211.3" cy="367.1" r="2.0" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;28.0,-13.9;0,0" dur="8.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.1s" repeatCount="indefinite"/>
+    </circle><circle cx="140.1" cy="426.7" r="2.8" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;21.3,-12.4;0,0" dur="5.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.1s" repeatCount="indefinite"/>
+    </circle><circle cx="563.0" cy="237.9" r="1.4" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;26.1,-22.6;0,0" dur="6.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="6.0s" repeatCount="indefinite"/>
+    </circle><circle cx="640.7" cy="409.3" r="1.2" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;14.2,-27.8;0,0" dur="5.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.9s" repeatCount="indefinite"/>
+    </circle><circle cx="406.3" cy="439.9" r="1.4" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;23.6,-22.3;0,0" dur="9.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="9.3s" repeatCount="indefinite"/>
+    </circle><circle cx="1016.7" cy="337.4" r="2.2" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;30.0,-19.2;0,0" dur="6.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="6.3s" repeatCount="indefinite"/>
+    </circle><circle cx="106.1" cy="556.2" r="1.6" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;27.8,-26.9;0,0" dur="9.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="9.8s" repeatCount="indefinite"/>
+    </circle><circle cx="463.5" cy="176.2" r="2.5" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;24.6,-29.5;0,0" dur="9.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="9.4s" repeatCount="indefinite"/>
+    </circle><circle cx="730.5" cy="260.2" r="2.3" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;32.2,-31.9;0,0" dur="8.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.4s" repeatCount="indefinite"/>
+    </circle><circle cx="868.3" cy="335.1" r="2.6" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;14.8,-12.5;0,0" dur="5.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.1s" repeatCount="indefinite"/>
+    </circle><circle cx="882.7" cy="424.3" r="1.8" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;14.4,-29.1;0,0" dur="8.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.7s" repeatCount="indefinite"/>
+    </circle><circle cx="538.3" cy="425.0" r="3.0" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;31.7,-12.5;0,0" dur="5.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.9s" repeatCount="indefinite"/>
+    </circle><circle cx="201.9" cy="479.0" r="2.5" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;29.0,-23.5;0,0" dur="5.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.7s" repeatCount="indefinite"/>
+    </circle><circle cx="1234.3" cy="276.0" r="1.2" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;32.4,-36.6;0,0" dur="8.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.5s" repeatCount="indefinite"/>
+    </circle><circle cx="25.0" cy="238.4" r="1.5" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;29.6,-37.3;0,0" dur="8.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.8s" repeatCount="indefinite"/>
+    </circle><circle cx="193.1" cy="207.2" r="3.1" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;31.2,-16.1;0,0" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="7.5s" repeatCount="indefinite"/>
+    </circle><circle cx="282.3" cy="582.7" r="3.1" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;31.9,-16.5;0,0" dur="6.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="6.4s" repeatCount="indefinite"/>
+    </circle><circle cx="326.9" cy="606.3" r="2.3" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;32.8,-12.8;0,0" dur="7.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="7.2s" repeatCount="indefinite"/>
+    </circle><circle cx="203.4" cy="508.2" r="3.1" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;13.3,-19.9;0,0" dur="5.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="5.7s" repeatCount="indefinite"/>
+    </circle><circle cx="385.4" cy="258.6" r="2.1" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;24.1,-26.8;0,0" dur="9.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="9.8s" repeatCount="indefinite"/>
+    </circle><circle cx="102.5" cy="388.8" r="2.8" fill="#b7f6f2" opacity=".34">
+      <animateTransform attributeName="transform" type="translate" values="0,0;23.2,-16.7;0,0" dur="8.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".08;.48;.08" dur="8.9s" repeatCount="indefinite"/>
+    </circle>
+      <circle cx="41.8" cy="197.7" r="1.9" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="4.3s" begin="-2.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="54.7" cy="222.1" r="1.5" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="3.9s" begin="-4.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="34.0" cy="193.7" r="1.7" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.9s" begin="-0.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="887.6" cy="64.6" r="1.8" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.7s" begin="-0.1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="896.3" cy="73.9" r="1.9" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.3s" begin="-3.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="585.5" cy="118.1" r="1.8" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="4.3s" begin="-2.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="453.2" cy="187.3" r="1.9" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="4.2s" begin="-3.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1215.3" cy="68.2" r="1.6" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.7s" begin="-0.3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="789.2" cy="242.3" r="1.6" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.3s" begin="-4.0s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="54.6" cy="209.6" r="1.8" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="3.1s" begin="-3.1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1034.3" cy="229.7" r="1.6" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.9s" begin="-4.0s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1188.2" cy="200.1" r="1.2" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="3.5s" begin="-3.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1023.0" cy="118.8" r="1.8" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="3.0s" begin="-2.1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1240.4" cy="113.2" r="1.2" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.4s" begin="-2.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1038.1" cy="201.3" r="1.9" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.6s" begin="-2.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1064.7" cy="161.2" r="2.0" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.0s" begin="-3.0s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="693.9" cy="66.2" r="1.9" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="2.8s" begin="-0.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="880.4" cy="35.4" r="1.7" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="3.0s" begin="-0.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="1080.1" cy="109.4" r="1.1" fill="#a8f5ff" opacity=".58">
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,290" dur="4.3s" begin="-3.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle>
+      <g fill="#0b1423" opacity=".55"><path d="M495,198q20,-13 40,0q-18,-2 -20,13q-4,-13 -20,-13z"/>
+        <path d="M563,188q17,-13 36,0q-18,-2 -18,10q-3,-10 -18,-10z"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;140,-27;0,0" dur="14s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </svg>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kichik Shaharcha Fojiasi — Aydaxo Tergovi (Hujjatli Film)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #030712;
+      --bg-surface: #0b1329;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --border-color: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(245, 158, 11, 0.4);
+      --accent-blue: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-red: #ef4444;
+      --accent-emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #030712 75%);
+      color: var(--text-main);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    header.movie-header {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .brand-titles h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-titles p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle-group {
+      display: flex;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    /* Scene Chapters Navigation Bar */
+    .chapters-nav {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chapter-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chapter-tab:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--accent-blue);
+    }
+
+    .chapter-tab.active {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: #3b82f6;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+    }
+
+    .chap-num {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+
+    .chap-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chap-time {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Cinema Viewport Container (16:9) */
+    .viewport-container {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #stage-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Cinematic Fade Transition Overlay */
+    .fade-overlay {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 100;
+    }
+
+    .fade-overlay.blackout {
+      opacity: 1;
+    }
+
+    /* Subtitle Overlay Bar */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1080px;
+      background: rgba(10, 15, 30, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 20px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      transition: opacity 0.3s;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* Player Controls Bar */
+    .player-controls {
+      width: 100%;
+      max-width: 1280px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #94a3b8;
+      min-width: 48px;
+    }
+
+    .timeline-track {
+      flex: 1;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-group-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play-big {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      transition: transform 0.1s;
+    }
+
+    .btn-play-big:active {
+      transform: scale(0.95);
+    }
+
+    .btn-ctrl {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 12px;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ctrl:hover {
+      background: #334155;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .chapters-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="movie-header">
+    <div class="brand">
+      <div class="brand-icon">🎬</div>
+      <div class="brand-titles">
+        <h1>Kichik Shaharcha Fojiasi — Aydaxo Tergovi</h1>
+        <p>Hujjatli film · 6 ta sahna · Microsoft Neural TTS ovozli talqini</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="lang-toggle-group">
+        <button class="lang-btn active" id="btn-lang-en">🇺🇸 English</button>
+        <button class="lang-btn" id="btn-lang-uz">🇺🇿 O‘zbekcha</button>
+      </div>
+      <button class="btn-action" id="btn-toggle-sub">💬 Subtitr</button>
+      <button class="btn-action export-btn" id="btn-export-mp4" style="background: linear-gradient(135deg, #ef4444, #dc2626); border-color: #f87171; box-shadow: 0 0 15px rgba(239,68,68,0.4); font-weight: 700; color: #fff;">📹 Videoga aylantirish (MP4)</button>
+      <a href="./watts_investigation_movie.html" class="btn-action" style="border-color:#ef4444; color:#fca5a5;">🎬 10 daq Vatts Filmi</a>
+      <a href="./index.html" class="btn-action">🎨 Hayol Studiyasi</a>
+    </div>
+  </header>
+
+  <!-- 6 Scene Chapters Tabs -->
+  <nav class="chapters-nav">
+    <button class="chapter-tab active" data-scene="0">
+      <span class="chap-num">1-Sahna</span>
+      <span class="chap-title">Moskva shaharchasi</span>
+      <span class="chap-time">0:00 – 0:33</span>
+    </button>
+    <button class="chapter-tab" data-scene="1">
+      <span class="chap-num">2-Sahna</span>
+      <span class="chap-title">Ijara uy, tun</span>
+      <span class="chap-time">0:33 – 0:58</span>
+    </button>
+    <button class="chapter-tab" data-scene="2">
+      <span class="chap-num">3-Sahna</span>
+      <span class="chap-title">Politsiya bo‘limi</span>
+      <span class="chap-time">0:58 – 1:26</span>
+    </button>
+    <button class="chapter-tab" data-scene="3">
+      <span class="chap-num">4-Sahna</span>
+      <span class="chap-title">DNK Laboratoriya</span>
+      <span class="chap-time">1:26 – 2:04</span>
+    </button>
+    <button class="chapter-tab" data-scene="4">
+      <span class="chap-num">5-Sahna</span>
+      <span class="chap-title">Pensilvaniya / Hibs</span>
+      <span class="chap-time">2:04 – 2:36</span>
+    </button>
+    <button class="chapter-tab" data-scene="5">
+      <span class="chap-num">6-Sahna</span>
+      <span class="chap-title">Sud zali va Xotira</span>
+      <span class="chap-time">2:36 – 3:08</span>
+    </button>
+  </nav>
+
+  <!-- 16:9 Viewport Stage -->
+  <div class="viewport-container" id="viewport">
+    <div class="fade-overlay" id="fade-overlay"></div>
+    <div class="subtitle-bar" id="subtitle-bar">Yuklanmoqda...</div>
+    <svg id="stage-svg" viewBox="0 0 1280 720" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Active Scene Content Injected by JS -->
+    </svg>
+  </div>
+
+  <!-- Player Controls -->
+  <div class="player-controls">
+    <div class="progress-row">
+      <span class="time-badge" id="current-time">0:00</span>
+      <div class="timeline-track" id="timeline-track">
+        <div class="timeline-fill" id="timeline-fill"></div>
+      </div>
+      <span class="time-badge" id="total-time">3:08</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="btn-group-left">
+        <button class="btn-play-big" id="play-pause-btn">▶</button>
+        <button class="btn-ctrl" id="prev-scene-btn">⏮ Oldingi sahna</button>
+        <button class="btn-ctrl" id="next-scene-btn">Keyingi sahna ⏭</button>
+        <button class="btn-ctrl" id="restart-scene-btn">↺ Qayta boshlash</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span id="scene-indicator" style="font-size:0.85rem; font-weight:700; color:#38bdf8;">1-Sahna: Moskva shaharchasi</span>
+        <button class="btn-ctrl" id="btn-export-quick" style="border-color:#ef4444; color:#fca5a5;">⬇️ MP4</button>
+        <button class="btn-ctrl" id="fullscreen-btn">⛶ To‘liq ekran</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT VIDEO MODAL -->
+  <div id="export-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(6px);">
+    <div style="background:#0f172a; border:1px solid #334155; border-radius:20px; padding:28px; width:480px; max-width:92%; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7); text-align:center;">
+      <div style="font-size:3rem; margin-bottom:12px;">🎬</div>
+      <h3 style="font-size:1.3rem; font-weight:800; color:#f8fafc; margin-bottom:8px;" id="export-modal-title">Videoga aylantirish (MP4)</h3>
+      <p style="font-size:0.9rem; color:#94a3b8; line-height:1.5; margin-bottom:20px;" id="export-modal-desc">
+        Film to'liq YouTube HD (1280x720) formatda Brian ovozida va animatsiyalari bilan videoga aylantiriladi.
+      </p>
+
+      <div id="export-progress-box" style="display:none; margin-bottom:20px;">
+        <div style="background:#1e293b; border-radius:999px; height:10px; overflow:hidden;">
+          <div id="export-progress-fill" style="width:0%; height:100%; background:linear-gradient(90deg, #38bdf8, #818cf8); transition:width 0.3s;"></div>
+        </div>
+        <p style="font-size:0.85rem; color:#38bdf8; margin-top:8px; font-weight:600;" id="export-progress-text">Video render qilinmoqda... Iltimos kuting...</p>
+      </div>
+
+      <div id="export-modal-actions" style="display:flex; justify-content:center; gap:12px;">
+        <button class="btn-action" id="export-action-btn" style="background:#ef4444; color:#fff; font-weight:700; border-color:#f87171;">Boshlash (Render)</button>
+        <button class="btn-ctrl" id="export-close-btn" style="background:#1e293b; color:#cbd5e1;">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO ELEMENTS -->
+  <audio id="audio-player" preload="auto"></audio>
+
+  <!-- MOVIE DATA & ENGINE SCRIPT -->
+  <script src="./idaho_movie_bundle.js"></script>
+</body>
+</html>
+

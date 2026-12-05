@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bob's Case Files: The Antwerp Diamond Heist (2003) — Hujjatli Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #090d16;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Cinematic Header */
+    .movie-header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    }
+
+    .brand-titles h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-titles p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      padding: 7px 14px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .btn-nav-video,
+    .btn-video-ctrl {
+      background: linear-gradient(135deg, #059669, #10b981) !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav-video:hover,
+    .btn-video-ctrl:hover {
+      background: linear-gradient(135deg, #047857, #059669) !important;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Main Stage Container */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      position: relative;
+    }
+
+    .stage-container {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    #stage-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Pause all SVG CSS animations when the player is paused */
+    #stage-svg.is-paused *,
+    #stage-svg.paused *,
+    #stage-box.is-paused *,
+    #stage-box.paused * {
+      animation-play-state: paused !important;
+    }
+
+    /* Disable conflicting static CSS keyframes so 60 FPS procedural animations run in video player */
+    #stage-svg .anim-bulb-sway,
+    #stage-svg .anim-bulb-light,
+    #stage-svg .anim-rat-live,
+    #stage-svg .anim-rain-layer,
+    #stage-svg .anim-highway-rain {
+      animation: none !important;
+    }
+
+    /* Subtitle Display Overlay - Sleek Compact Netflix Pill */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 620px;
+      padding: 6px 20px;
+      background: rgba(10, 15, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      font-weight: 700;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Blackout Transition */
+    .fade-overlay {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease-in-out;
+      z-index: 30;
+    }
+
+    .fade-overlay.blackout {
+      opacity: 1;
+    }
+
+    /* Player Controls Bar */
+    .player-controls {
+      max-width: 1280px;
+      margin: 0 auto 24px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .time-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #94a3b8;
+      min-width: 48px;
+    }
+
+    .timeline-track {
+      flex: 1;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .controls-left,
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ctrl {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-ctrl:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .btn-play {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #fff;
+      padding: 8px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .btn-play:hover {
+      background: #b91c1c;
+    }
+
+    .scene-title-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.7);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Chapter Tabs Grid */
+    .chapters-panel {
+      max-width: 1280px;
+      margin: 0 auto 32px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chapters-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .chapter-tab {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chapter-tab:hover {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .chapter-tab.active {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.2);
+    }
+
+    .chapter-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chapter-tab .num {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #f87171;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .chapter-tab .title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chapter-tab .time {
+      font-size: 0.73rem;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 3px;
+    }
+
+    .btn-card-dl {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: 1px solid #34d399;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-card-dl:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-card-dl.ready {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    .btn-card-dl.rendering {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #ffffff;
+      animation: pulseRender 1.6s infinite ease-in-out;
+    }
+
+    .btn-card-dl.queued {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .btn-card-dl.queued:hover {
+      background: rgba(51, 65, 85, 0.9);
+      color: #e2e8f0;
+    }
+
+    @keyframes pulseRender {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+        border-color: #38bdf8;
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+        border-color: #93c5fd;
+      }
+    }
+
+    /* Toast Notification for Downloads & Live Render Status */
+    .download-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.25);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 340px;
+      max-width: 440px;
+      animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes toastSlideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="movie-header">
+    <div class="brand">
+      <div class="brand-icon">💎</div>
+      <div class="brand-titles">
+        <h1>BOB’S CASE FILES: THE ANTWERP DIAMOND HEIST</h1>
+        <p>26 KINEMATOGRAFIK KADRLAR · 8.5 DAQIQA TO'LIQ ANIMATSIYA</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="./index.html" class="btn-nav">← Studiyaga qaytish</a>
+      <a href="story-video/audio/antwerp_master_soundtrack.mp3" download class="btn-nav">🎵 Ovoz (MP3)</a>
+      <button class="btn-nav btn-nav-video" id="btn-batch-dl-all">📥 Barcha 26 Ta Kadrni Yuklab Olish (60 FPS)</button>
+    </div>
+  </header>
+
+  <!-- STAGE -->
+  <main class="stage-wrapper">
+    <div class="stage-container" id="stage-box">
+      <svg id="stage-svg" class="paused is-paused" viewBox="0 0 1280 720">
+        <g id="camera-viewport">
+          <g id="stage-bg-layer"></g>
+          <g id="stage-dynamic-layer"></g>
+        </g>
+      </svg>
+      <div class="subtitle-bar" id="subtitle-bar">Yuklanmoqda...</div>
+      <div class="fade-overlay" id="fade-overlay"></div>
+    </div>
+  </main>
+
+  <!-- CONTROLS -->
+  <div class="player-controls">
+    <div class="progress-row">
+      <span class="time-badge" id="current-time">0:00</span>
+      <div class="timeline-track" id="timeline-track">
+        <div class="timeline-fill" id="timeline-fill"></div>
+      </div>
+      <span class="time-badge" id="total-time">8:31</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="controls-left">
+        <button class="btn-ctrl btn-play" id="play-pause-btn">▶ Ijro etish</button>
+        <button class="btn-ctrl" id="btn-prev">⏮ Oldingi</button>
+        <button class="btn-ctrl" id="btn-next">Keyingi ⏭</button>
+        <div class="scene-title-badge" id="scene-indicator">Shot 01: Monday Morning Discovery</div>
+      </div>
+      <div class="controls-right">
+        <button class="btn-ctrl" id="btn-subtitles">💬 Subtitr: ON</button>
+        <button class="btn-ctrl" id="fullscreen-btn">⛶ To‘liq ekran</button>
+        <button class="btn-ctrl btn-shot-dl" id="btn-dl-active-shot"
+          style="background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; font-weight: 700;">📥
+          Joriy Kadrni Yuklab Olish (60 FPS MP4)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="download-toast" class="download-toast"></div>
+
+  <!-- CHAPTERS SELECTOR -->
+  <div class="chapters-panel">
+    <div class="chapters-title">26 Ta Kinematografik Kadrlar (Chapters)</div>
+    <div class="chapters-grid" id="chapters-grid"></div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="audio-player" src="story-video/audio/antwerp_master_soundtrack.mp3" preload="auto"></audio>
+
+  <!-- MODULE RUNTIME -->
+  <script type="module">
+    import { ANTWERP_SCENES, getActiveCueText } from './src/movie/antwerpMovie.ts';
+
+    let manifest = [];
+    try {
+      const res = await fetch('story-video/audio/antwerp_vo/audio_manifest.json');
+      manifest = await res.json();
+    } catch (e) {
+      console.warn('Could not fetch manifest:', e);
+    }
+
+    const timeline = ANTWERP_SCENES.map((scene) => ({
+      ...scene,
+      text: scene.subEn
+    }));
+
+    const TOTAL_DURATION = timeline[timeline.length - 1].endTime;
+
+    const audio = document.getElementById('audio-player');
+    const stageSvg = document.getElementById('stage-svg');
+    const cameraViewport = document.getElementById('camera-viewport');
+    const stageBgLayer = document.getElementById('stage-bg-layer');
+    const stageDynamicLayer = document.getElementById('stage-dynamic-layer');
+    const subtitleBar = document.getElementById('subtitle-bar');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalTimeEl = document.getElementById('total-time');
+    const timelineFill = document.getElementById('timeline-fill');
+    const timelineTrack = document.getElementById('timeline-track');
+    const sceneIndicator = document.getElementById('scene-indicator');
+    const chaptersGrid = document.getElementById('chapters-grid');
+    const btnSubtitles = document.getElementById('btn-subtitles');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const fadeOverlay = document.getElementById('fade-overlay');
+
+    let isPlaying = false;
+    let showSubtitles = true;
+    let currentSceneIdx = -1;
+    let currentMountedSceneIdx = -1;
+    let animFrame = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    totalTimeEl.textContent = formatTime(TOTAL_DURATION);
+
+    // Build chapter cards with direct 60 FPS MP4 download button
+    timeline.forEach((sc, idx) => {
+      const card = document.createElement('div');
+      card.className = `chapter-tab ${idx === 0 ? 'active' : ''}`;
+      const prefix = String(idx + 1).padStart(2, '0');
+      const filename = `${prefix}_${sc.shotId}.mp4`;
+      card.innerHTML = `
+        <div class="chapter-info">
+          <div class="num">SHOT ${prefix}</div>
+          <div class="title">${sc.title.split(': ')[1] || sc.title}</div>
+          <div class="time">${formatTime(sc.startTime)} · ${sc.duration.toFixed(0)}s</div>
+        </div>
+        <button class="btn-card-dl" title="Ushbu kadrni 60 FPS MP4 formatda yuklab olish" data-shot="${idx}">
+          📥 60 FPS
+        </button>
+      `;
+      card.onclick = () => seekTo(sc.startTime);
+
+      const dlBtn = card.querySelector('.btn-card-dl');
+      dlBtn.onclick = (e) => {
+        e.stopPropagation();
+        triggerShotDownload(idx);
+      };
+
+      chaptersGrid.appendChild(card);
+    });
+
+    function updateChaptersUI(activeIdx) {
+      const tabs = chaptersGrid.querySelectorAll('.chapter-tab');
+      tabs.forEach((t, i) => {
+        if (i === activeIdx) t.classList.add('active');
+        else t.classList.remove('active');
+      });
+    }
+
+    function renderScene(idx, t, forceBg = false) {
+      const sc = timeline[idx];
+      if (!sc) return;
+
+      const sceneT = Math.max(0, t - sc.startTime);
+
+      // Re-render procedural background with dynamic time t so lights, mist, dust, cars, and lasers move!
+      const bgOffset = sc.bgTimeOffset || 0;
+      stageBgLayer.innerHTML = sc.bgDef.render(sceneT + bgOffset);
+
+      if (currentMountedSceneIdx !== idx || forceBg) {
+        currentMountedSceneIdx = idx;
+        currentSceneIdx = idx;
+        sceneIndicator.textContent = `Shot ${String(idx + 1).padStart(2, '0')}: ${sc.title.split(': ')[1] || sc.title}`;
+        updateChaptersUI(idx);
+      }
+
+      // Dynamic actor & choreography layer updated on every frame
+      stageDynamicLayer.innerHTML = sc.renderActorsSvg ? sc.renderActorsSvg(sceneT) : '';
+
+      // Keep camera stable 1:1 without artificial shake or background jitter
+      if (cameraViewport) {
+        cameraViewport.removeAttribute('transform');
+      }
+
+      if (showSubtitles) {
+        const cueText = getActiveCueText(sc, sceneT);
+        if (cueText) {
+          subtitleBar.style.display = 'block';
+          subtitleBar.textContent = cueText;
+        } else {
+          subtitleBar.style.display = 'none';
+        }
+      } else {
+        subtitleBar.style.display = 'none';
+      }
+    }
+
+    function tick() {
+      const t = audio.currentTime;
+      const progress = Math.min(100, (t / TOTAL_DURATION) * 100);
+      timelineFill.style.width = `${progress}%`;
+      currentTimeEl.textContent = formatTime(t);
+
+      // Find active scene
+      let activeIdx = 0;
+      for (let i = 0; i < timeline.length; i++) {
+        if (t >= timeline[i].startTime && t < timeline[i].endTime) {
+          activeIdx = i;
+          break;
+        }
+      }
+
+      renderScene(activeIdx, t, false);
+
+      if (isPlaying) {
+        animFrame = requestAnimationFrame(tick);
+      }
+    }
+
+    function play() {
+      audio.play().then(() => {
+        isPlaying = true;
+        // Resume background CSS animations synchronously with video
+        stageSvg.classList.remove('paused', 'is-paused');
+        playPauseBtn.textContent = '⏸ Pauza';
+        animFrame = requestAnimationFrame(tick);
+      }).catch(console.error);
+    }
+
+    function pause() {
+      audio.pause();
+      isPlaying = false;
+      // Freeze background CSS animations immediately when paused
+      stageSvg.classList.add('paused', 'is-paused');
+      playPauseBtn.textContent = '▶ Ijro etish';
+      if (animFrame) cancelAnimationFrame(animFrame);
+    }
+
+    function seekTo(targetTime) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
+      audio.currentTime = clamped;
+
+      let activeIdx = 0;
+      for (let i = 0; i < timeline.length; i++) {
+        if (clamped >= timeline[i].startTime && clamped < timeline[i].endTime) {
+          activeIdx = i;
+          break;
+        }
+      }
+
+      // Force background sync on manual seek
+      renderScene(activeIdx, clamped, true);
+      currentTimeEl.textContent = formatTime(clamped);
+      const progress = Math.min(100, (clamped / TOTAL_DURATION) * 100);
+      timelineFill.style.width = `${progress}%`;
+    }
+
+    playPauseBtn.onclick = () => {
+      if (isPlaying) pause();
+      else play();
+    };
+
+    document.getElementById('btn-prev').onclick = () => {
+      const target = Math.max(0, currentSceneIdx - 1);
+      seekTo(timeline[target].startTime);
+    };
+
+    document.getElementById('btn-next').onclick = () => {
+      const target = Math.min(timeline.length - 1, currentSceneIdx + 1);
+      seekTo(timeline[target].startTime);
+    };
+
+    timelineTrack.onclick = (e) => {
+      const rect = timelineTrack.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      seekTo(pct * TOTAL_DURATION);
+    };
+
+    btnSubtitles.onclick = () => {
+      showSubtitles = !showSubtitles;
+      btnSubtitles.textContent = showSubtitles ? '💬 Subtitr: ON' : '💬 Subtitr: OFF';
+      subtitleBar.style.display = showSubtitles ? 'block' : 'none';
+    };
+
+    fullscreenBtn.onclick = () => {
+      const box = document.getElementById('stage-box');
+      if (!document.fullscreenElement) box.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    // Auto handle audio events & shortcuts
+    audio.addEventListener('ended', () => {
+      pause();
+      seekTo(0);
+    });
+
+    audio.addEventListener('pause', () => {
+      if (isPlaying) pause();
+    });
+
+    audio.addEventListener('play', () => {
+      if (!isPlaying) play();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        if (isPlaying) pause(); else play();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        seekTo(audio.currentTime - 5);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        seekTo(audio.currentTime + 5);
+      }
+    });
+
+    // Toast Notification & Live Render Status System
+    const toast = document.getElementById('download-toast');
+    let toastTimer = null;
+    let renderStatusData = null;
+    let autoDownloadShotIdx = null;
+
+    function showToast(msg, duration = 4500) {
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.style.display = 'flex';
+      toast.innerHTML = msg;
+      if (duration > 0) {
+        toastTimer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+    }
+
+    // Auto-poll render status every 1.5s to display live percentage & auto-download when ready
+    async function fetchRenderStatus() {
+      try {
+        const res = await fetch(`kadirlar_60fps/render_status.json?t=${Date.now()}`);
+        if (res.ok) {
+          renderStatusData = await res.json();
+          updateButtonsStatus();
+          updateLiveToast();
+        }
+      } catch (e) {
+        // quiet ignore network errors during dev
+      }
+    }
+
+    function updateButtonsStatus() {
+      if (!renderStatusData) return;
+      const completed = new Set(renderStatusData.completedShots || []);
+      const active = renderStatusData.activeShot;
+
+      const buttons = chaptersGrid.querySelectorAll('.btn-card-dl');
+      buttons.forEach((btn) => {
+        const idx = parseInt(btn.getAttribute('data-shot'), 10);
+        const sc = timeline[idx];
+        if (!sc) return;
+        const prefix = String(idx + 1).padStart(2, '0');
+        const filename = `${prefix}_${sc.shotId}.mp4`;
+
+        btn.classList.remove('ready', 'rendering', 'queued');
+
+        if (completed.has(filename)) {
+          btn.classList.add('ready');
+          btn.innerHTML = '📥 60 FPS';
+          btn.title = `Kadr ${prefix} tayyor — yuklab olish uchun bosing!`;
+        } else if (active && active.index === idx && active.status === 'rendering') {
+          btn.classList.add('rendering');
+          btn.innerHTML = `⏳ ${active.percent}%`;
+          btn.title = `Kadr ${prefix} render qilinmoqda: ${active.percent}% (${active.currentFrame}/${active.totalFrames})`;
+        } else {
+          btn.classList.add('queued');
+          btn.innerHTML = '⏳ Navbatda';
+          btn.title = `Kadr ${prefix} render navbatida turibdi`;
+        }
+      });
+    }
+
+    function startDownloadFile(url, filename, prefix) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      autoDownloadShotIdx = null;
+
+      showToast(`
+        <div style="display:flex; align-items:center; gap:12px; width:100%;">
+          <span style="font-size:24px;">✅</span>
+          <div style="flex:1;">
+            <div style="font-weight:700; color:#34d399; font-size:14px;">Kadr ${prefix} muvaffaqiyatli yuklab olindi!</div>
+            <div style="font-size:12px; color:#cbd5e1; margin-top:2px;"><b>${filename}</b> (60 FPS Full HD) yuklandi. CapCut loyihangizga bemalol joylashingiz mumkin.</div>
+          </div>
+          <button onclick="document.getElementById('download-toast').style.display='none';" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:14px;">✕</button>
+        </div>
+      `, 6000);
+    }
+
+    function updateLiveToast() {
+      if (toast.style.display === 'flex' && autoDownloadShotIdx !== null) {
+        const sc = timeline[autoDownloadShotIdx];
+        if (!sc) return;
+        const prefix = String(autoDownloadShotIdx + 1).padStart(2, '0');
+        const filename = `${prefix}_${sc.shotId}.mp4`;
+
+        // Check if shot has completed rendering!
+        if (renderStatusData && renderStatusData.completedShots && renderStatusData.completedShots.includes(filename)) {
+          startDownloadFile(`kadirlar_60fps/${filename}`, filename, prefix);
+          return;
+        }
+
+        renderToastContent(autoDownloadShotIdx);
+      }
+    }
+
+    function renderToastContent(idx) {
+      const sc = timeline[idx];
+      const prefix = String(idx + 1).padStart(2, '0');
+      const filename = `${prefix}_${sc.shotId}.mp4`;
+      const title = sc.title.split(': ')[1] || sc.title;
+      const active = renderStatusData ? renderStatusData.activeShot : null;
+
+      if (active && active.index === idx && active.status === 'rendering') {
+        const pct = active.percent || 0;
+        const etaM = Math.floor((active.etaSec || 0) / 60);
+        const etaS = (active.etaSec || 0) % 60;
+        const etaText = etaM > 0 ? `~${etaM} daq. ${etaS} sek.` : `~${etaS} soniya`;
+
+        toast.innerHTML = `
+          <div style="width:100%;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:700; color:#38bdf8; font-size:14px; display:flex; align-items:center; gap:6px;">
+                <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#38bdf8; box-shadow:0 0 8px #38bdf8;"></span>
+                Kadr ${prefix} Render Qilinmoqda
+              </span>
+              <span style="font-weight:800; color:#38bdf8; font-size:16px; font-variant-numeric:tabular-nums;">${pct}%</span>
+            </div>
+            <div style="font-size:12.5px; color:#cbd5e1; margin-bottom:8px;">${title}</div>
+            <div style="width:100%; height:9px; background:rgba(255,255,255,0.12); border-radius:5px; overflow:hidden; margin-bottom:8px;">
+              <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #0284c7, #38bdf8, #818cf8); border-radius:5px; transition:width 0.4s ease-out; box-shadow:0 0 12px rgba(56,189,248,0.7);"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#94a3b8;">
+              <span>Kadrlar: <b style="color:#f1f5f9;">${active.currentFrame} / ${active.totalFrames}</b> (60 FPS)</span>
+              <span>Qolgan vaqt: <b style="color:#38bdf8;">${etaText}</b></span>
+            </div>
+            <div style="font-size:11px; color:#64748b; margin-top:10px; border-top:1px solid rgba(255,255,255,0.08); padding-top:6px; display:flex; justify-content:space-between; align-items:center;">
+              <span>⚡ 100% bo'lgach fayl avtomatik yuklab olinadi</span>
+              <button onclick="document.getElementById('download-toast').style.display='none'; autoDownloadShotIdx=null;" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:12px; padding:2px 4px;">Yopish ✕</button>
+            </div>
+          </div>
+        `;
+      } else if (active && idx > active.index) {
+        const activePct = active.percent || 0;
+        toast.innerHTML = `
+          <div style="width:100%;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:700; color:#f59e0b; font-size:14px;">⏳ Kadr ${prefix} Render Navbatida</span>
+              <button onclick="document.getElementById('download-toast').style.display='none'; autoDownloadShotIdx=null;" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:13px;">✕</button>
+            </div>
+            <div style="font-size:12.5px; color:#f1f5f9; margin-bottom:8px;">${title}</div>
+            <div style="font-size:12px; color:#cbd5e1; background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); line-height:1.5;">
+              Hozirda <b>Kadr ${active.prefix} (${active.title})</b> render qilinmoqda: <b style="color:#38bdf8;">${activePct}%</b>.<br>
+              U yakunlangach, ushbu kadr avtomatik ravishda renderga o'tadi va tayyor bo'lishi bilan yuklab olish boshlanadi!
+            </div>
+          </div>
+        `;
+      } else {
+        toast.innerHTML = `
+          <div style="width:100%;">
+            <div style="font-weight:700; color:#38bdf8; font-size:14px;">⏳ Kadr ${prefix} tekshirilmoqda...</div>
+          </div>
+        `;
+      }
+    }
+
+    // Shot Download Handler (60 FPS H.264 MP4 with Full Audio & Subtitles)
+    async function triggerShotDownload(idx) {
+      const sc = timeline[idx];
+      if (!sc) return;
+      const prefix = String(idx + 1).padStart(2, '0');
+      const filename = `${prefix}_${sc.shotId}.mp4`;
+      const url = `kadirlar_60fps/${filename}`;
+
+      // Check if actively rendering: DO NOT download incomplete file!
+      const isActiveRendering = renderStatusData && renderStatusData.activeShot && renderStatusData.activeShot.index === idx && renderStatusData.activeShot.status === 'rendering';
+
+      if (isActiveRendering) {
+        autoDownloadShotIdx = idx;
+        if (toastTimer) clearTimeout(toastTimer);
+        toast.style.display = 'flex';
+        renderToastContent(idx);
+        return;
+      }
+
+      // Check if already completed in live status
+      if (renderStatusData && renderStatusData.completedShots && renderStatusData.completedShots.includes(filename)) {
+        startDownloadFile(url, filename, prefix);
+        return;
+      }
+
+      // Check via HEAD request as fallback ONLY if not active
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        const cType = res.headers.get('content-type') || '';
+        const cLen = parseInt(res.headers.get('content-length') || '0', 10);
+        const isVideo = !cType.includes('text/html') && (cType.includes('video') || cType.includes('octet-stream') || cLen > 500000);
+
+        if (res.ok && isVideo) {
+          startDownloadFile(url, filename, prefix);
+          return;
+        }
+      } catch (err) {
+        console.warn('Fetch check failed:', err);
+      }
+
+      // If queued or not yet completed, show live percentage toast and register for auto-download
+      autoDownloadShotIdx = idx;
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.style.display = 'flex';
+      renderToastContent(idx);
+    }
+
+    // Active Shot Download Button in Controls
+    const btnDlActiveShot = document.getElementById('btn-dl-active-shot');
+    if (btnDlActiveShot) {
+      btnDlActiveShot.onclick = () => {
+        const activeIdx = currentSceneIdx >= 0 ? currentSceneIdx : 0;
+        triggerShotDownload(activeIdx);
+      };
+    }
+
+    // Batch Download All 26 Shots
+    const btnBatchDl = document.getElementById('btn-batch-dl-all');
+    if (btnBatchDl) {
+      btnBatchDl.onclick = async () => {
+        showToast(`📦 Barcha 26 ta kadrlar ketma-ket yuklab olinmoqda...`);
+        for (let i = 0; i < timeline.length; i++) {
+          await triggerShotDownload(i);
+          await new Promise(r => setTimeout(r, 600));
+        }
+      };
+    }
+
+    // Initial render at t = 0 (paused state)
+    stageSvg.classList.add('paused', 'is-paused');
+    renderScene(0, 0, true);
+
+    // Start live polling of render status
+    fetchRenderStatus();
+    setInterval(fetchRenderStatus, 1500);
+  </script>
+</body>
+
+</html>

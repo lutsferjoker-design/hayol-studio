@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Hayol (Stickman Studio) — Suyakli Animatsiya va Video Dvigateli
+    </title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --text: #f8fafc;
+        --border: #334155;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .studio-header {
+        width: 100%;
+        max-width: 1100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding: 12px 20px;
+        background: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .studio-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .badge {
+        background: #10b981;
+        color: #052e16;
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-weight: 800;
+      }
+
+      .viewport-container {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        border: 2px solid var(--border);
+      }
+      svg#stage {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .controls-panel {
+        width: 100%;
+        max-width: 1100px;
+        margin-top: 16px;
+        padding: 16px 20px;
+        background: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      button,
+      select {
+        background: #334155;
+        color: var(--text);
+        border: 1px solid #475569;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      button:hover,
+      select:hover {
+        background: #475569;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      button.primary:hover {
+        background: var(--accent-hover);
+      }
+      button.record {
+        background: #ef4444;
+        border-color: #ef4444;
+      }
+      button.record:hover {
+        background: #dc2626;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .timeline-box {
+        flex: 1;
+        min-width: 240px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .time-label {
+        font-variant-numeric: tabular-nums;
+        font-size: 0.9rem;
+        min-width: 85px;
+        text-align: right;
+        color: #94a3b8;
+      }
+
+      #statusText {
+        width: 100%;
+        font-size: 0.85rem;
+        color: #38bdf8;
+        margin-top: 4px;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="studio-header">
+      <div class="studio-title">
+        <span>✨ Hayol (Stickman Studio)</span>
+        <span class="badge">PRO ENGINE</span>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8">
+        1920×1080 Full HD · 60 FPS Tweening · WebM/PNG/SVG Export
+      </div>
+    </div>
+
+    <!-- ASOSIY VEKTOR SAHNA (1920x1080) -->
+    <div class="viewport-container">
+      <svg
+        id="stage"
+        viewBox="0 0 1920 1080"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Osmon va yer gradiyentlari -->
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="55%" stop-color="#1e1b4b" />
+            <stop offset="100%" stop-color="#7c2d12" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="0.75" cy="0.35" r="0.35">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="1" />
+            <stop offset="30%" stop-color="#f97316" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14532d" />
+            <stop offset="100%" stop-color="#052e16" />
+          </linearGradient>
+          <!-- Qilich va zirh gradiyentlari -->
+          <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e2e8f0" />
+            <stop offset="50%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#94a3b8" />
+          </linearGradient>
+          <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#1d4ed8" />
+          </linearGradient>
+          <linearGradient id="capeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ef4444" />
+            <stop offset="100%" stop-color="#991b1b" />
+          </linearGradient>
+        </defs>
+
+        <!-- 1. FON QATLAMI (Background Layer) -->
+        <rect width="1920" height="1080" fill="url(#skyGrad)" />
+        <circle cx="1440" cy="380" r="450" fill="url(#sunGlow)" />
+        <circle cx="1440" cy="380" r="110" fill="#fef08a" />
+
+        <!-- Uzoqdagi tog'lar -->
+        <path
+          d="M0,800 L320,480 L640,720 L1050,390 L1480,680 L1720,520 L1920,690 L1920,1080 L0,1080 Z"
+          fill="#1e1b4b"
+          opacity="0.85"
+        />
+        <path
+          d="M0,840 L480,580 L890,770 L1320,510 L1920,780 L1920,1080 L0,1080 Z"
+          fill="#0f172a"
+          opacity="0.9"
+        />
+
+        <!-- Maysazor yer -->
+        <path
+          d="M0,830 Q960,790 1920,840 L1920,1080 L0,1080 Z"
+          fill="url(#groundGrad)"
+        />
+        <ellipse
+          cx="960"
+          cy="885"
+          rx="180"
+          ry="22"
+          fill="#000000"
+          opacity="0.45"
+          id="charShadow"
+        />
+
+        <!-- 2. PERSONAJ QATLAMI (Hierarchical Skeletal Rig) -->
+        <!-- Root nuqtasi: X=960, Y=700 (Tos suyagi markazi) -->
+        <g id="rigRoot" transform="translate(960, 700)">
+          <!-- Plash (Cape - orqa fonda) -->
+          <g id="jointCape" transform="translate(-10, -110)">
+            <path
+              d="M0,0 Q-90,120 -130,240 Q-50,220 15,230 Z"
+              fill="url(#capeGrad)"
+            />
+          </g>
+
+          <!-- CHAP OYOQ (Orqa oyoq) -->
+          <g id="jointLegL" transform="translate(-15, 0)">
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="95"
+              stroke="#1e293b"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <!-- Chap tizza -->
+            <g id="jointShinL" transform="translate(0, 95)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="90"
+                stroke="#334155"
+                stroke-width="22"
+                stroke-linecap="round"
+              />
+              <path
+                d="M-12,85 L32,85 Q40,95 25,100 L-15,100 Z"
+                fill="#0f172a"
+              />
+            </g>
+          </g>
+
+          <!-- CHAP QO'L (Orqa qo'l + Qalqon) -->
+          <g id="jointArmL" transform="translate(-20, -110)">
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="75"
+              stroke="#1e3a8a"
+              stroke-width="22"
+              stroke-linecap="round"
+            />
+            <g id="jointForearmL" transform="translate(0, 75)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="70"
+                stroke="#f8fafc"
+                stroke-width="18"
+                stroke-linecap="round"
+              />
+              <!-- Qalqon (Prop) -->
+              <g transform="translate(0, 65)">
+                <path
+                  d="M-35,-45 Q0,-60 35,-45 L30,25 Q0,65 -30,25 Z"
+                  fill="#1e293b"
+                  stroke="#f59e0b"
+                  stroke-width="6"
+                />
+                <circle cx="0" cy="-5" r="12" fill="#f59e0b" />
+              </g>
+            </g>
+          </g>
+
+          <!-- TANA (Torso / Zirh) -->
+          <g id="jointTorso" transform="translate(0, 0)">
+            <path
+              d="M-38,-125 L38,-125 L26,10 L-26,10 Z"
+              fill="url(#armorGrad)"
+              stroke="#93c5fd"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <!-- Kamar -->
+            <rect
+              x="-30"
+              y="-12"
+              width="60"
+              height="18"
+              rx="4"
+              fill="#78350f"
+              stroke="#f59e0b"
+              stroke-width="3"
+            />
+
+            <!-- BOSH VA DUBULG'A -->
+            <g id="jointHead" transform="translate(0, -135)">
+              <circle
+                cx="0"
+                cy="-35"
+                r="38"
+                fill="#fde68a"
+                stroke="#1e293b"
+                stroke-width="5"
+              />
+              <!-- Dubulg'a -->
+              <path
+                d="M-40,-40 Q0,-85 40,-40 L35,-15 L-35,-15 Z"
+                fill="#475569"
+                stroke="#cbd5e1"
+                stroke-width="4"
+              />
+              <path
+                d="M0,-75 Q35,-110 75,-85 Q45,-60 15,-65 Z"
+                fill="#ef4444"
+              />
+              <!-- Ko'zlar (Botir nigoh) -->
+              <circle cx="14" cy="-32" r="5" fill="#0f172a" />
+              <path
+                d="M4,-42 L24,-38"
+                stroke="#0f172a"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- O'NG QO'L (Old qo'l + Qilich) -->
+            <g id="jointArmR" transform="translate(22, -110)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="75"
+                stroke="#2563eb"
+                stroke-width="24"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="0"
+                cy="0"
+                r="18"
+                fill="#64748b"
+                stroke="#cbd5e1"
+                stroke-width="3"
+              />
+              <!-- O'ng tirsak -->
+              <g id="jointForearmR" transform="translate(0, 75)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="70"
+                  stroke="#fde68a"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <!-- QILICH (Prop: O'ng bilakka ulangan) -->
+                <g id="propSword" transform="translate(0, 68) rotate(75)">
+                  <!-- Dastasi -->
+                  <rect
+                    x="-6"
+                    y="-10"
+                    width="12"
+                    height="36"
+                    rx="4"
+                    fill="#78350f"
+                  />
+                  <circle cx="0" cy="28" r="9" fill="#f59e0b" />
+                  <!-- Garda -->
+                  <rect
+                    x="-28"
+                    y="-16"
+                    width="56"
+                    height="10"
+                    rx="4"
+                    fill="#f59e0b"
+                  />
+                  <!-- Tig'i (Blade) -->
+                  <polygon
+                    points="-11,-16 11,-16 8,-195 0,-225 -8,-195"
+                    fill="url(#bladeGrad)"
+                    stroke="#64748b"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="0"
+                    y1="-20"
+                    x2="0"
+                    y2="-185"
+                    stroke="#94a3b8"
+                    stroke-width="3"
+                  />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- O'NG OYOQ (Old oyoq) -->
+          <g id="jointLegR" transform="translate(15, 0)">
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="95"
+              stroke="#334155"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <!-- O'ng tizza -->
+            <g id="jointShinR" transform="translate(0, 95)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="90"
+                stroke="#475569"
+                stroke-width="22"
+                stroke-linecap="round"
+              />
+              <path
+                d="M-12,85 L34,85 Q42,95 27,100 L-15,100 Z"
+                fill="#1e293b"
+              />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BOSHQARUV PANELI -->
+    <div class="controls-panel">
+      <div class="btn-group">
+        <button id="btnPlay" class="primary">⏸ Pauza</button>
+        <select id="selectAction">
+          <option value="heroic_slash">
+            ⚔️ Qilich sermash va sakrash (Combo)
+          </option>
+          <option value="idle_breathe">🛡️ Nafas olish (Idle)</option>
+          <option value="victory_jump">🏆 G‘alaba sakrashi</option>
+        </select>
+      </div>
+
+      <div class="timeline-box">
+        <input type="range" id="timelineSlider" min="0" max="1000" value="0" />
+        <span class="time-label" id="timeDisplay">0.00 / 3.00s</span>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnExportSVG">📄 SVG yuklash</button>
+        <button id="btnExportPNG">🖼️ Rasm (PNG) yuklash</button>
+        <button id="btnExportVideo" class="record">
+          🎥 Video (WebM) yuklash
+        </button>
+      </div>
+      <div id="statusText">
+        Tayyor. Har bir bo‘g‘in real vaqtda interpolatsiya qilinmoqda.
+      </div>
+    </div>
+
+    <script>
+      // ============================================================================
+      // 1. SKELET VA POZA INTERFEYSI (Rig & Pose System)
+      // ============================================================================
+      const joints = {
+        root: document.getElementById("rigRoot"),
+        shadow: document.getElementById("charShadow"),
+        torso: document.getElementById("jointTorso"),
+        head: document.getElementById("jointHead"),
+        cape: document.getElementById("jointCape"),
+        armL: document.getElementById("jointArmL"),
+        forearmL: document.getElementById("jointForearmL"),
+        armR: document.getElementById("jointArmR"),
+        forearmR: document.getElementById("jointForearmR"),
+        sword: document.getElementById("propSword"),
+        legL: document.getElementById("jointLegL"),
+        shinL: document.getElementById("jointShinL"),
+        legR: document.getElementById("jointLegR"),
+        shinR: document.getElementById("jointShinR"),
+      };
+
+      // Standart bo'g'in koordinatalari (Local Pivot Offsets)
+      const OFFSETS = {
+        torso: [0, 0],
+        head: [0, -135],
+        cape: [-10, -110],
+        armL: [-20, -110],
+        forearmL: [0, 75],
+        armR: [22, -110],
+        forearmR: [0, 75],
+        sword: [0, 68],
+        legL: [-15, 0],
+        shinL: [0, 95],
+        legR: [15, 0],
+        shinR: [0, 95],
+      };
+
+      // Pozani SVG elementlariga qo'llash funksiyasi
+      function applyPose(pose) {
+        const rx = 960 + (pose.rootX || 0);
+        const ry = 700 + (pose.rootY || 0);
+        joints.root.setAttribute("transform", `translate(${rx}, ${ry})`);
+
+        // Sakraganda soyani kichraytirish
+        const shadowScale = Math.max(0.4, 1 + (pose.rootY || 0) / 400);
+        joints.shadow.setAttribute("cx", rx);
+        joints.shadow.setAttribute("rx", 180 * shadowScale);
+        joints.shadow.setAttribute("opacity", 0.45 * shadowScale);
+
+        for (const key of Object.keys(OFFSETS)) {
+          const [ox, oy] = OFFSETS[key];
+          const angle = pose[key] ?? 0;
+          joints[key].setAttribute(
+            "transform",
+            `translate(${ox}, ${oy}) rotate(${angle})`,
+          );
+        }
+      }
+
+      // ============================================================================
+      // 2. KALIT KADRLAR KATALOGI (Pose Registry / Keyframes)
+      // ============================================================================
+      const ANIMATIONS = {
+        heroic_slash: {
+          duration: 3.0,
+          keys: [
+            {
+              t: 0.0,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 5,
+                head: -3,
+                cape: 8,
+                armL: 25,
+                forearmL: -40,
+                armR: -35,
+                forearmR: -45,
+                sword: 75,
+                legL: 20,
+                shinL: 15,
+                legR: -20,
+                shinR: 10,
+              },
+            },
+            // Kuch yig'ish (Anticipation)
+            {
+              t: 0.6,
+              pose: {
+                rootX: -30,
+                rootY: 25,
+                torso: -12,
+                head: 10,
+                cape: 25,
+                armL: 45,
+                forearmL: -65,
+                armR: 110,
+                forearmR: -95,
+                sword: 40,
+                legL: 45,
+                shinL: 45,
+                legR: -35,
+                shinR: 40,
+              },
+            },
+            // Yuqoriga sakrash va qilich ko'tarish
+            {
+              t: 1.2,
+              pose: {
+                rootX: 40,
+                rootY: -140,
+                torso: 15,
+                head: -10,
+                cape: -35,
+                armL: -40,
+                forearmL: -30,
+                armR: -155,
+                forearmR: -25,
+                sword: 15,
+                legL: -25,
+                shinL: 65,
+                legR: 45,
+                shinR: 20,
+              },
+            },
+            // Kuchli zarba (Slash Down)
+            {
+              t: 1.65,
+              pose: {
+                rootX: 110,
+                rootY: 18,
+                torso: 28,
+                head: -18,
+                cape: -45,
+                armL: 55,
+                forearmL: -20,
+                armR: -25,
+                forearmR: 15,
+                sword: 115,
+                legL: 50,
+                shinL: 20,
+                legR: -55,
+                shinR: 55,
+              },
+            },
+            // Zarbadan keyingi muvozanat
+            {
+              t: 2.2,
+              pose: {
+                rootX: 110,
+                rootY: 22,
+                torso: 22,
+                head: -12,
+                cape: -15,
+                armL: 40,
+                forearmL: -30,
+                armR: -15,
+                forearmR: 10,
+                sword: 105,
+                legL: 45,
+                shinL: 25,
+                legR: -50,
+                shinR: 50,
+              },
+            },
+            // Dastlabki holatga qaytish
+            {
+              t: 3.0,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 5,
+                head: -3,
+                cape: 8,
+                armL: 25,
+                forearmL: -40,
+                armR: -35,
+                forearmR: -45,
+                sword: 75,
+                legL: 20,
+                shinL: 15,
+                legR: -20,
+                shinR: 10,
+              },
+            },
+          ],
+        },
+        idle_breathe: {
+          duration: 2.4,
+          keys: [
+            {
+              t: 0.0,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 3,
+                head: -2,
+                cape: 6,
+                armL: 20,
+                forearmL: -35,
+                armR: -25,
+                forearmR: -40,
+                sword: 75,
+                legL: 15,
+                shinL: 10,
+                legR: -15,
+                shinR: 10,
+              },
+            },
+            {
+              t: 1.2,
+              pose: {
+                rootX: 0,
+                rootY: 8,
+                torso: 6,
+                head: 3,
+                cape: 16,
+                armL: 26,
+                forearmL: -42,
+                armR: -18,
+                forearmR: -32,
+                sword: 80,
+                legL: 22,
+                shinL: 18,
+                legR: -22,
+                shinR: 18,
+              },
+            },
+            {
+              t: 2.4,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 3,
+                head: -2,
+                cape: 6,
+                armL: 20,
+                forearmL: -35,
+                armR: -25,
+                forearmR: -40,
+                sword: 75,
+                legL: 15,
+                shinL: 10,
+                legR: -15,
+                shinR: 10,
+              },
+            },
+          ],
+        },
+        victory_jump: {
+          duration: 2.0,
+          keys: [
+            {
+              t: 0.0,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 0,
+                head: 0,
+                cape: 5,
+                armL: 20,
+                forearmL: -30,
+                armR: -20,
+                forearmR: -30,
+                sword: 75,
+                legL: 15,
+                shinL: 10,
+                legR: -15,
+                shinR: 10,
+              },
+            },
+            {
+              t: 0.4,
+              pose: {
+                rootX: 0,
+                rootY: 30,
+                torso: 15,
+                head: 10,
+                cape: 15,
+                armL: 45,
+                forearmL: -60,
+                armR: 45,
+                forearmR: -60,
+                sword: 60,
+                legL: 45,
+                shinL: 50,
+                legR: -45,
+                shinR: 50,
+              },
+            },
+            {
+              t: 1.0,
+              pose: {
+                rootX: 0,
+                rootY: -160,
+                torso: -10,
+                head: -15,
+                cape: -35,
+                armL: -135,
+                forearmL: -15,
+                armR: -145,
+                forearmR: -10,
+                sword: 25,
+                legL: 35,
+                shinL: 45,
+                legR: -35,
+                shinR: 45,
+              },
+            },
+            {
+              t: 1.6,
+              pose: {
+                rootX: 0,
+                rootY: 25,
+                torso: 12,
+                head: 5,
+                cape: -10,
+                armL: 30,
+                forearmL: -40,
+                armR: -30,
+                forearmR: -40,
+                sword: 75,
+                legL: 40,
+                shinL: 45,
+                legR: -40,
+                shinR: 45,
+              },
+            },
+            {
+              t: 2.0,
+              pose: {
+                rootX: 0,
+                rootY: 0,
+                torso: 0,
+                head: 0,
+                cape: 5,
+                armL: 20,
+                forearmL: -30,
+                armR: -20,
+                forearmR: -30,
+                sword: 75,
+                legL: 15,
+                shinL: 10,
+                legR: -15,
+                shinR: 10,
+              },
+            },
+          ],
+        },
+      };
+
+      // ============================================================================
+      // 3. INTERPOLYATSIYA (TWEENING) DVIGATELI
+      // ============================================================================
+      const easeInOutCubic = (x) =>
+        x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+      function samplePose(keys, time) {
+        if (time <= keys[0].t) return keys[0].pose;
+        const last = keys[keys.length - 1];
+        if (time >= last.t) return last.pose;
+
+        const i = keys.findIndex((k) => k.t > time);
+        const a = keys[i - 1];
+        const b = keys[i];
+        const rawU = (time - a.t) / (b.t - a.t);
+        const u = easeInOutCubic(rawU);
+
+        const out = {};
+        const allProps = new Set([
+          ...Object.keys(a.pose),
+          ...Object.keys(b.pose),
+        ]);
+        for (const prop of allProps) {
+          const from = a.pose[prop] ?? 0;
+          const to = b.pose[prop] ?? from;
+          out[prop] = from + (to - from) * u;
+        }
+        return out;
+      }
+
+      // ============================================================================
+      // 4. TIMELINE VA O'YNATISH LOGIKASI (Playback Controller)
+      // ============================================================================
+      let currentAnim = ANIMATIONS.heroic_slash;
+      let isPlaying = true;
+      let currentTime = 0;
+      let lastTimestamp = performance.now();
+
+      const slider = document.getElementById("timelineSlider");
+      const timeDisplay = document.getElementById("timeDisplay");
+      const btnPlay = document.getElementById("btnPlay");
+      const selectAction = document.getElementById("selectAction");
+      const statusText = document.getElementById("statusText");
+
+      function updateFrame(now) {
+        const dt = (now - lastTimestamp) / 1000;
+        lastTimestamp = now;
+
+        if (isPlaying) {
+          currentTime = (currentTime + dt) % currentAnim.duration;
+          slider.value = Math.round(
+            (currentTime / currentAnim.duration) * 1000,
+          );
+        }
+
+        const pose = samplePose(currentAnim.keys, currentTime);
+        applyPose(pose);
+        timeDisplay.textContent = `${currentTime.toFixed(2)} / ${currentAnim.duration.toFixed(2)}s`;
+
+        requestAnimationFrame(updateFrame);
+      }
+
+      btnPlay.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        btnPlay.textContent = isPlaying ? "⏸ Pauza" : "▶️ O‘ynatish";
+      });
+
+      slider.addEventListener("input", (e) => {
+        isPlaying = false;
+        btnPlay.textContent = "▶️ O‘ynatish";
+        currentTime = (Number(e.target.value) / 1000) * currentAnim.duration;
+        applyPose(samplePose(currentAnim.keys, currentTime));
+      });
+
+      selectAction.addEventListener("change", (e) => {
+        currentAnim = ANIMATIONS[e.target.value];
+        currentTime = 0;
+        isPlaying = true;
+        btnPlay.textContent = "⏸ Pauza";
+      });
+
+      requestAnimationFrame(updateFrame);
+
+      // ============================================================================
+      // 5. RASM (SVG / PNG) VA VIDEO (WebM) EKSPORT QILISH TIZIMI
+      // ============================================================================
+      const svgStage = document.getElementById("stage");
+
+      function serializeSVG() {
+        const serializer = new XMLSerializer();
+        let source = serializer.serializeToString(svgStage);
+        if (
+          !source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)
+        ) {
+          source = source.replace(
+            /^<svg/,
+            '<svg xmlns="http://www.w3.org/2000/svg"',
+          );
+        }
+        return source;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // 5.1. SVG Eksport
+      document.getElementById("btnExportSVG").addEventListener("click", () => {
+        const svgString = serializeSVG();
+        const blob = new Blob([svgString], {
+          type: "image/svg+xml;charset=utf-8",
+        });
+        downloadBlob(blob, `hayol-frame-${Date.now()}.svg`);
+        statusText.textContent =
+          "✅ Vektor rasm (.svg) muvaffaqiyatli yuklandi!";
+      });
+
+      // SVG'ni HTML5 Canvas'ga chizish yordamchisi
+      function renderSVGToCanvas(canvas, ctx) {
+        return new Promise((resolve) => {
+          const svgString = serializeSVG();
+          const img = new Image();
+          const svgBlob = new Blob([svgString], {
+            type: "image/svg+xml;charset=utf-8",
+          });
+          const url = URL.createObjectURL(svgBlob);
+          img.onload = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.src = url;
+        });
+      }
+
+      // 5.2. Yuqori aniqlikdagi PNG Rasm Eksporti (1920x1080)
+      document
+        .getElementById("btnExportPNG")
+        .addEventListener("click", async () => {
+          statusText.textContent = "⏳ 1920x1080 PNG rasm tayyorlanmoqda...";
+          const canvas = document.createElement("canvas");
+          canvas.width = 1920;
+          canvas.height = 1080;
+          const ctx = canvas.getContext("2d");
+          await renderSVGToCanvas(canvas, ctx);
+          canvas.toBlob((blob) => {
+            downloadBlob(blob, `hayol-scene-${Date.now()}.png`);
+            statusText.textContent =
+              "✅ Full HD rasm (.png) muvaffaqiyatli yuklandi!";
+          }, "image/png");
+        });
+
+      // 5.3. To'liq Silliq Video (WebM) Eksporti
+      const btnVideo = document.getElementById("btnExportVideo");
+      btnVideo.addEventListener("click", async () => {
+        btnVideo.disabled = true;
+        const prevPlayState = isPlaying;
+        isPlaying = false;
+
+        const fps = 30;
+        const duration = currentAnim.duration;
+        const totalFrames = Math.ceil(duration * fps);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1280; // Tezkor render uchun 720p HD (xohlasangiz 1920x1080 qiling)
+        canvas.height = 720;
+        const ctx = canvas.getContext("2d");
+
+        const stream = canvas.captureStream(fps);
+        const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+          ? "video/webm;codecs=vp9"
+          : "video/webm";
+
+        const recorder = new MediaRecorder(stream, {
+          mimeType,
+          videoBitsPerSecond: 8_000_000,
+        });
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const videoBlob = new Blob(chunks, { type: "video/webm" });
+          downloadBlob(videoBlob, `hayol-animation-${Date.now()}.webm`);
+          statusText.textContent = "🎬 Video (.webm) muvaffaqiyatli saqlandi!";
+          btnVideo.disabled = false;
+          isPlaying = prevPlayState;
+        };
+
+        recorder.start();
+
+        // Kadrlar bo'yicha aniq render sikli
+        for (let f = 0; f <= totalFrames; f++) {
+          const t = (f / totalFrames) * duration;
+          applyPose(samplePose(currentAnim.keys, t));
+          await renderSVGToCanvas(canvas, ctx);
+          statusText.textContent = `🎥 Video yozilmoqda: ${Math.round((f / totalFrames) * 100)}% (${f}/${totalFrames} kadr)`;
+          await new Promise((r) => setTimeout(r, 1000 / fps));
+        }
+
+        recorder.stop();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\clip_act_01.mp4'
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\clip_act_02.mp4'
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\clip_act_03.mp4'
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\clip_act_04.mp4'
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\clip_act_05.mp4'

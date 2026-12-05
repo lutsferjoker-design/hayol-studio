@@ -1,0 +1,2 @@
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\s01.mp4'
+file 'C:\Users\lutsf\OneDrive\Desktop\hayol\story-video\clips\s02.mp4'

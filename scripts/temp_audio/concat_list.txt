@@ -1,0 +1,6 @@
+file '../../story-video/audio/en_scene1_timed.mp3'
+file '../../story-video/audio/en_scene2_timed.mp3'
+file '../../story-video/audio/en_scene3_timed.mp3'
+file '../../story-video/audio/en_scene4_timed.mp3'
+file '../../story-video/audio/en_scene5_timed.mp3'
+file '../../story-video/audio/en_scene6_timed.mp3'

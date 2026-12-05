@@ -1,0 +1,31 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+*.log
+vite.config.js.timestamp-*
+
+# Environment & secrets
+.env*
+!.env.example
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+
+# Local runtime & temporary files
+agent_user_prompt.json
+temp_renders/
+bg-check/
+
+# Heavy local media (kept on disk, excluded from GitHub)
+bob 6969/
+ovoz/
+story-video/audio/
+*.mp4
+*.m4a
+*.wav
+
+# Local agent metadata
+.agents/

@@ -1,0 +1,6 @@
+file '../../story-video/audio/en_scene1_natural.mp3'
+file '../../story-video/audio/en_scene2_natural.mp3'
+file '../../story-video/audio/en_scene3_natural.mp3'
+file '../../story-video/audio/en_scene4_natural.mp3'
+file '../../story-video/audio/en_scene5_natural.mp3'
+file '../../story-video/audio/en_scene6_natural.mp3'

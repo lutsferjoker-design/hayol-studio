@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Hayol Studio 2.0 — Jangchi va Ajdar (To‘liq Multfilm Dvigateli)
+    </title>
+    <style>
+      :root {
+        --bg: #090d16;
+        --panel: #131c2e;
+        --panel-light: #1e293b;
+        --accent: #3b82f6;
+        --danger: #ef4444;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 14px;
+      }
+
+      .header {
+        width: 100%;
+        max-width: 1280px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        background: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .title-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+      .badge {
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        color: #fff;
+        font-size: 0.72rem;
+        padding: 4px 10px;
+        border-radius: 99px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .workspace {
+        width: 100%;
+        max-width: 1280px;
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 12px;
+      }
+      @media (max-width: 1024px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .viewport {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid var(--border);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      }
+      svg#stage {
+        width: 100%;
+        height: 100%;
+        display: block;
+        user-select: none;
+      }
+
+      /* Inspector / 3-Rejim Paneli */
+      .inspector {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 560px;
+        overflow-y: auto;
+      }
+      .inspector h3 {
+        font-size: 0.95rem;
+        color: #38bdf8;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 6px;
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .slider-row {
+        display: grid;
+        grid-template-columns: 95px 1fr 42px;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+      }
+      .slider-row span.val {
+        text-align: right;
+        color: var(--warning);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      input[type="range"] {
+        accent-color: var(--accent);
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .toolbar {
+        width: 100%;
+        max-width: 1280px;
+        margin-top: 12px;
+        padding: 14px 18px;
+        background: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .btn-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      button,
+      select {
+        background: var(--panel-light);
+        color: var(--text);
+        border: 1px solid #475569;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      button:hover,
+      select:hover {
+        background: #334155;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      button.record {
+        background: var(--danger);
+        border-color: var(--danger);
+      }
+      button.voice {
+        background: var(--success);
+        border-color: var(--success);
+        color: #052e16;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .timeline-wrap {
+        flex: 1;
+        min-width: 220px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .time-text {
+        font-size: 0.85rem;
+        color: var(--muted);
+        min-width: 85px;
+        font-variant-numeric: tabular-nums;
+      }
+      #statusBanner {
+        width: 100%;
+        font-size: 0.82rem;
+        color: #38bdf8;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="title-area">
+        <span>🎬 Hayol Studio 2.0</span>
+        <span class="badge">3-in-1: Ajdar Jangi + Lip-Sync + Studio Poser</span>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--muted)">
+        1920×1080 · Kamera Harakati · Uchqun Fizikasi · WebM Video
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- ASOSIY SAHNA -->
+      <div class="viewport">
+        <svg
+          id="stage"
+          viewBox="0 0 1920 1080"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#070a14" />
+              <stop offset="50%" stop-color="#1e1b4b" />
+              <stop offset="85%" stop-color="#7c2d12" />
+              <stop offset="100%" stop-color="#451a03" />
+            </linearGradient>
+            <radialGradient id="bloodMoon" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="35%" stop-color="#f97316" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+            <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+            <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#7dd3fc" />
+            </linearGradient>
+            <linearGradient id="dragonSkin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dc2626" />
+              <stop offset="60%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+            <linearGradient id="dragonWingGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="fireGrad" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="25%" stop-color="#fde047" />
+              <stop offset="65%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="shieldMagic" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+              <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- KINEMATOGRAFIK KAMERA GURUHI -->
+          <g id="cameraRig" transform="translate(0,0) scale(1)">
+            <!-- 1. FON QATLAMI -->
+            <rect width="1920" height="1080" fill="url(#skyGrad)" />
+            <circle cx="960" cy="400" r="520" fill="url(#bloodMoon)" />
+            <circle cx="960" cy="400" r="115" fill="#fef9c3" opacity="0.9" />
+
+            <!-- Qoyali tog'lar va qal'a silueti -->
+            <path
+              d="M0,780 L240,460 L520,690 L880,380 L1240,700 L1580,420 L1920,720 L1920,1080 L0,1080 Z"
+              fill="#0f172a"
+              opacity="0.88"
+            />
+            <path
+              d="M0,840 L390,590 L760,760 L1190,540 L1650,770 L1920,640 L1920,1080 L0,1080 Z"
+              fill="#090d16"
+            />
+
+            <!-- Jang maydoni (Yer) -->
+            <path
+              d="M0,850 Q960,805 1920,860 L1920,1080 L0,1080 Z"
+              fill="url(#groundGrad)"
+            />
+            <path
+              d="M0,855 Q960,810 1920,865"
+              fill="none"
+              stroke="#f97316"
+              stroke-width="3"
+              opacity="0.35"
+            />
+
+            <!-- Soyalar -->
+            <ellipse
+              id="heroShadow"
+              cx="600"
+              cy="895"
+              rx="150"
+              ry="20"
+              fill="#000"
+              opacity="0.55"
+            />
+            <ellipse
+              id="dragonShadow"
+              cx="1380"
+              cy="910"
+              rx="220"
+              ry="26"
+              fill="#000"
+              opacity="0.4"
+            />
+
+            <!-- 2. BOTIR JANGCHI (Suyakli Rig + Lip-Sync Og'iz) -->
+            <g id="heroRoot" transform="translate(600, 700)">
+              <!-- Plash -->
+              <g id="j_cape" transform="translate(-12, -115)">
+                <path
+                  d="M0,0 Q-95,110 -145,235 Q-55,215 15,225 Z"
+                  fill="#dc2626"
+                />
+              </g>
+
+              <!-- Chap oyoq -->
+              <g id="j_legL" transform="translate(-16, 0)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="95"
+                  stroke="#1e293b"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                />
+                <g id="j_shinL" transform="translate(0, 95)">
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="90"
+                    stroke="#334155"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M-12,85 L32,85 Q40,95 25,100 L-15,100 Z"
+                    fill="#0f172a"
+                  />
+                </g>
+              </g>
+
+              <!-- Tana (Zirh) -->
+              <g id="j_torso" transform="translate(0, 0)">
+                <path
+                  d="M-38,-128 L38,-128 L26,12 L-26,12 Z"
+                  fill="url(#armorGrad)"
+                  stroke="#bae6fd"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="-30"
+                  y="-12"
+                  width="60"
+                  height="18"
+                  rx="4"
+                  fill="#78350f"
+                  stroke="#f59e0b"
+                  stroke-width="3"
+                />
+
+                <!-- Bosh va Lip-Sync Og'iz -->
+                <g id="j_head" transform="translate(0, -138)">
+                  <circle
+                    cx="0"
+                    cy="-35"
+                    r="38"
+                    fill="#fde68a"
+                    stroke="#1e293b"
+                    stroke-width="5"
+                  />
+                  <!-- Dubulg'a -->
+                  <path
+                    d="M-42,-42 Q0,-88 42,-42 L35,-16 L-35,-16 Z"
+                    fill="#334155"
+                    stroke="#94a3b8"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M-5,-78 Q40,-118 85,-88 Q50,-60 15,-65 Z"
+                    fill="#ef4444"
+                  />
+                  <!-- Ko'z va qosh -->
+                  <circle cx="15" cy="-34" r="5" fill="#0f172a" />
+                  <path
+                    d="M4,-45 L26,-39"
+                    stroke="#0f172a"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                  />
+                  <!-- LIP-SYNC OG'IZ (ovozga qarab ry o'zgaradi) -->
+                  <ellipse
+                    id="heroMouth"
+                    cx="16"
+                    cy="-16"
+                    rx="8"
+                    ry="2"
+                    fill="#7f1d1d"
+                    stroke="#0f172a"
+                    stroke-width="2"
+                  />
+                </g>
+
+                <!-- Chap qo'l + Qalqon + Sehrli Qobiq -->
+                <g id="j_armL" transform="translate(-20, -112)">
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="75"
+                    stroke="#1e3a8a"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                  />
+                  <g id="j_forearmL" transform="translate(0, 75)">
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="68"
+                      stroke="#fde68a"
+                      stroke-width="18"
+                      stroke-linecap="round"
+                    />
+                    <g transform="translate(0, 65)">
+                      <path
+                        d="M-32,-45 Q0,-62 32,-45 L28,28 Q0,65 -28,28 Z"
+                        fill="#0f172a"
+                        stroke="#f59e0b"
+                        stroke-width="6"
+                      />
+                      <circle cx="0" cy="-5" r="12" fill="#38bdf8" />
+                      <!-- Sehrli himoya gumbazi -->
+                      <circle
+                        id="magicShieldBubble"
+                        cx="20"
+                        cy="-10"
+                        r="190"
+                        fill="url(#shieldMagic)"
+                        stroke="#7dd3fc"
+                        stroke-width="4"
+                        stroke-dasharray="18 10"
+                        opacity="0"
+                      />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- O'ng qo'l + Nurli Qilich -->
+                <g id="j_armR" transform="translate(22, -112)">
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="75"
+                    stroke="#2563eb"
+                    stroke-width="24"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="18"
+                    fill="#475569"
+                    stroke="#cbd5e1"
+                    stroke-width="3"
+                  />
+                  <g id="j_forearmR" transform="translate(0, 75)">
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="70"
+                      stroke="#fde68a"
+                      stroke-width="18"
+                      stroke-linecap="round"
+                    />
+                    <g id="j_sword" transform="translate(0, 68) rotate(75)">
+                      <rect
+                        x="-6"
+                        y="-10"
+                        width="12"
+                        height="36"
+                        rx="4"
+                        fill="#78350f"
+                      />
+                      <circle cx="0" cy="28" r="9" fill="#f59e0b" />
+                      <rect
+                        x="-30"
+                        y="-16"
+                        width="60"
+                        height="10"
+                        rx="4"
+                        fill="#f59e0b"
+                      />
+                      <polygon
+                        points="-12,-16 12,-16 9,-210 0,-245 -9,-210"
+                        fill="url(#bladeGrad)"
+                        stroke="#38bdf8"
+                        stroke-width="2.5"
+                      />
+                      <!-- Qilich kesish izi (Slash Trail) -->
+                      <path
+                        id="swordTrail"
+                        d="M0,-240 Q-190,-120 -240,80 Q-110,-60 0,-150 Z"
+                        fill="#38bdf8"
+                        opacity="0"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- O'ng oyoq -->
+              <g id="j_legR" transform="translate(16, 0)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="95"
+                  stroke="#334155"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                />
+                <g id="j_shinR" transform="translate(0, 95)">
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="90"
+                    stroke="#475569"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M-12,85 L34,85 Q42,95 27,100 L-15,100 Z"
+                    fill="#1e293b"
+                  />
+                </g>
+              </g>
+            </g>
+
+            <!-- 3. QIZIL AJDAR (Suyakli Bos-Personaj + Olov Purkash) -->
+            <g id="dragonRoot" transform="translate(1380, 480)">
+              <!-- Orqa qanot -->
+              <g id="d_wingBack" transform="translate(-20, -40)">
+                <path
+                  d="M0,0 L-120,-190 L-260,-130 Q-190,-30 -150,40 Q-70,10 0,0 Z"
+                  fill="#7f1d1d"
+                  stroke="#450a0a"
+                  stroke-width="5"
+                />
+              </g>
+
+              <!-- Dumi -->
+              <g id="d_tail" transform="translate(95, 75)">
+                <path
+                  d="M0,0 Q130,45 240,-35 Q160,95 10,40 Z"
+                  fill="url(#dragonSkin)"
+                  stroke="#450a0a"
+                  stroke-width="4"
+                />
+                <polygon
+                  points="240,-35 275,-60 260,-15 225,-20"
+                  fill="#f59e0b"
+                />
+              </g>
+
+              <!-- Ajdar Tanasi -->
+              <path
+                d="M-75,-50 Q20,-90 105,65 Q25,135 -85,65 Q-110,5 -75,-50 Z"
+                fill="url(#dragonSkin)"
+                stroke="#450a0a"
+                stroke-width="5"
+              />
+              <!-- Qorin tangachalari -->
+              <path
+                d="M-78,-20 Q-30,65 55,85"
+                fill="none"
+                stroke="#fbbf24"
+                stroke-width="14"
+                stroke-dasharray="14 8"
+                stroke-linecap="round"
+              />
+
+              <!-- Bo'yin va Bosh -->
+              <g id="d_neck" transform="translate(-65, -35)">
+                <path
+                  d="M0,0 Q-65,-75 -115,-65 L-95,-15 Q-45,-15 0,30 Z"
+                  fill="url(#dragonSkin)"
+                />
+                <g id="d_head" transform="translate(-110, -55)">
+                  <!-- Yuqori jag' va shoxlar -->
+                  <path
+                    d="M20,-25 L-95,-10 L-75,20 L25,15 Z"
+                    fill="url(#dragonSkin)"
+                    stroke="#450a0a"
+                    stroke-width="4"
+                  />
+                  <path d="M5,-22 L75,-75 L35,-12 Z" fill="#fbbf24" />
+                  <circle cx="-25" cy="-8" r="8" fill="#fef08a" />
+                  <circle cx="-27" cy="-8" r="3" fill="#000" />
+                  <!-- Pastki jag' (Olov purkaganda ochiladi) -->
+                  <g id="d_jaw" transform="translate(5, 15)">
+                    <path
+                      d="M0,0 L-80,15 L-65,32 L15,18 Z"
+                      fill="#7f1d1d"
+                      stroke="#450a0a"
+                      stroke-width="3"
+                    />
+                  </g>
+
+                  <!-- AJDAR OLOVI (Fire Breath Cone) -->
+                  <g
+                    id="dragonFireGroup"
+                    opacity="0"
+                    transform="translate(-85, 8)"
+                  >
+                    <polygon
+                      points="0,0 -680,140 -620,260 -720,310 0,25"
+                      fill="url(#fireGrad)"
+                    />
+                    <circle
+                      cx="-580"
+                      cy="210"
+                      r="65"
+                      fill="#fde047"
+                      opacity="0.75"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Oldingi asosiy qanot -->
+              <g id="d_wing" transform="translate(10, -45)">
+                <path
+                  d="M0,0 L-85,-230 L-310,-160 Q-230,-40 -195,55 Q-110,-10 -55,45 Q-20,10 0,0 Z"
+                  fill="url(#dragonWingGrad)"
+                  stroke="#f59e0b"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </g>
+
+            <!-- 4. DINAMIK UCHQUN VA OLOV ZARRACHALARI QATLAMI -->
+            <g id="particlesLayer"></g>
+          </g>
+
+          <!-- 5. KINO EKRANI CHiziqlari (Letterbox) VA SUBTITRLAR (UI Overlay) -->
+          <rect
+            x="0"
+            y="0"
+            width="1920"
+            height="75"
+            fill="#000"
+            opacity="0.85"
+          />
+          <rect
+            x="0"
+            y="1005"
+            width="1920"
+            height="75"
+            fill="#000"
+            opacity="0.85"
+          />
+          <text
+            id="subtitleText"
+            x="960"
+            y="1055"
+            text-anchor="middle"
+            fill="#fef08a"
+            font-size="34"
+            font-weight="700"
+            font-family="Segoe UI, sans-serif"
+            letter-spacing="0.5"
+          >
+            "Ey olovli ajdar! Yurtimga qadam bosishingga yo‘l qo‘ymayman!"
+          </text>
+        </svg>
+      </div>
+
+      <!-- O'NG TOMON: 3-REJIM (Qo'lda Poza Yasash va JSON Eksport) -->
+      <div class="inspector">
+        <h3>
+          <span>🛠️ 3-Rejim: Bo‘g‘in Boshqaruvi</span>
+          <span id="modeIndicator" style="color: #10b981">AVTO</span>
+        </h3>
+        <p style="font-size: 0.76rem; color: var(--muted); line-height: 1.35">
+          Slayderlarni sursangiz, animatsiya to‘xtab
+          <b>Qo‘lda Tahrirlash</b> rejimiga o‘tadi va tayyor JSON poza
+          chiqaradi.
+        </p>
+
+        <div id="slidersContainer"></div>
+
+        <button
+          id="btnCopyPose"
+          style="margin-top: auto; background: #0284c7; border-color: #0ea5e9"
+        >
+          📋 Hozirgi Pozani JSON qilib nusxalash
+        </button>
+      </div>
+    </div>
+
+    <!-- PASTKI BOSHQARUV PANELI -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPlay" class="primary">⏸ Pauza</button>
+        <button id="btnSpeak" class="voice">
+          🔊 Ovozlashtirish + Lip-Sync
+        </button>
+      </div>
+
+      <div class="timeline-wrap">
+        <input type="range" id="timelineSlider" min="0" max="1000" value="0" />
+        <span class="time-text" id="timeLabel">0.00 / 5.00s</span>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnExportPNG">🖼️ 1080p Rasm (PNG)</button>
+        <button id="btnExportVideo" class="record">
+          🎥 To‘liq Multfilmni Yuklash (WebM)
+        </button>
+      </div>
+
+      <div id="statusBanner">
+        ✅ Kinematografik sahna faol: Jangchi va Ajdar to‘qnashuvi (60 FPS).
+      </div>
+    </div>
+
+    <script>
+      // =========================================================================
+      // 1. SAHNA BO'G'INLARI VA OFFSETS
+      // =========================================================================
+      const el = (id) => document.getElementById(id);
+      const cameraRig = el("cameraRig");
+      const heroRoot = el("heroRoot");
+      const dragonRoot = el("dragonRoot");
+      const heroShadow = el("heroShadow");
+      const dragonShadow = el("dragonShadow");
+      const heroMouth = el("heroMouth");
+      const shieldBubble = el("magicShieldBubble");
+      const swordTrail = el("swordTrail");
+      const dragonFire = el("dragonFireGroup");
+      const subtitleText = el("subtitleText");
+      const particlesLayer = el("particlesLayer");
+
+      const HERO_OFFSETS = {
+        torso: [0, 0],
+        head: [0, -138],
+        cape: [-12, -115],
+        armL: [-20, -112],
+        forearmL: [0, 75],
+        armR: [22, -112],
+        forearmR: [0, 75],
+        sword: [0, 68],
+        legL: [-16, 0],
+        shinL: [0, 95],
+        legR: [16, 0],
+        shinR: [0, 95],
+      };
+
+      const DRAGON_OFFSETS = {
+        neck: [-65, -35],
+        head: [-110, -55],
+        jaw: [5, 15],
+        wing: [10, -45],
+        wingBack: [-20, -40],
+        tail: [95, 75],
+      };
+
+      // =========================================================================
+      // 2. 5 SONIYALIK EPIK KINEMATOGRAFIK SENARIY (Keyframes)
+      // =========================================================================
+      const MOVIE_DURATION = 5.0;
+
+      const MOVIE_KEYS = [
+        // 0.0s: Jangchi chaqiriq tashlaydi, Ajdar osmonda qanot qoqadi
+        {
+          t: 0.0,
+          state: {
+            hx: 0,
+            hy: 0,
+            torso: 4,
+            head: -4,
+            cape: 8,
+            armL: 20,
+            forearmL: -35,
+            armR: -30,
+            forearmR: -45,
+            sword: 75,
+            legL: 18,
+            shinL: 12,
+            legR: -18,
+            shinR: 12,
+            dx: 0,
+            dy: 0,
+            d_neck: 5,
+            d_head: 0,
+            d_jaw: 0,
+            d_wing: -15,
+            d_wingBack: -5,
+            d_tail: 10,
+            fire: 0,
+            shield: 0,
+            slash: 0,
+            camX: 0,
+            camY: 0,
+            camScale: 1,
+          },
+        },
+        // 0.9s: Ajdar yuqoriga ko'tarilib olov yig'adi, Jangchi qalqonini oldinga tutadi
+        {
+          t: 0.9,
+          state: {
+            hx: -20,
+            hy: 15,
+            torso: -8,
+            head: 6,
+            cape: 20,
+            armL: -55,
+            forearmL: -25,
+            armR: 35,
+            forearmR: -60,
+            sword: 85,
+            legL: 35,
+            shinL: 30,
+            legR: -30,
+            shinR: 25,
+            dx: 30,
+            dy: -65,
+            d_neck: -18,
+            d_head: 15,
+            d_jaw: -8,
+            d_wing: 42,
+            d_wingBack: 30,
+            d_tail: -18,
+            fire: 0,
+            shield: 0.3,
+            slash: 0,
+            camX: -40,
+            camY: -10,
+            camScale: 1.03,
+          },
+        },
+        // 1.3s: AJDAR OLOV PURKAYDI! Jangchining sehrli qalqoni yonadi
+        {
+          t: 1.3,
+          state: {
+            hx: -45,
+            hy: 22,
+            torso: -14,
+            head: 10,
+            cape: 45,
+            armL: -75,
+            forearmL: -10,
+            armR: 50,
+            forearmR: -70,
+            sword: 95,
+            legL: 45,
+            shinL: 40,
+            legR: -40,
+            shinR: 35,
+            dx: -20,
+            dy: -20,
+            d_neck: 15,
+            d_head: -12,
+            d_jaw: 32,
+            d_wing: -35,
+            d_wingBack: -25,
+            d_tail: 22,
+            fire: 1,
+            shield: 1,
+            slash: 0,
+            camX: -85,
+            camY: -25,
+            camScale: 1.07,
+          },
+        },
+        // 2.2s: Olov davom etadi, Jangchi kuch yig'adi
+        {
+          t: 2.2,
+          state: {
+            hx: -55,
+            hy: 28,
+            torso: -10,
+            head: 8,
+            cape: 50,
+            armL: -70,
+            forearmL: -15,
+            armR: 95,
+            forearmR: -95,
+            sword: 45,
+            legL: 50,
+            shinL: 45,
+            legR: -45,
+            shinR: 45,
+            dx: -10,
+            dy: -35,
+            d_neck: 12,
+            d_head: -8,
+            d_jaw: 28,
+            d_wing: 30,
+            d_wingBack: 20,
+            d_tail: -12,
+            fire: 0.85,
+            shield: 0.95,
+            slash: 0,
+            camX: -70,
+            camY: -20,
+            camScale: 1.06,
+          },
+        },
+        // 2.9s: JANGCHI OSMONGA SAKRAYDI (Slow-mo Zoom)
+        {
+          t: 2.9,
+          state: {
+            hx: 240,
+            hy: -210,
+            torso: 18,
+            head: -12,
+            cape: -40,
+            armL: 35,
+            forearmL: -40,
+            armR: -155,
+            forearmR: -20,
+            sword: 10,
+            legL: -30,
+            shinL: 70,
+            legR: 50,
+            shinR: 25,
+            dx: -30,
+            dy: 10,
+            d_neck: -10,
+            d_head: 14,
+            d_jaw: 10,
+            d_wing: -25,
+            d_wingBack: -15,
+            d_tail: 15,
+            fire: 0,
+            shield: 0,
+            slash: 0.2,
+            camX: -180,
+            camY: 45,
+            camScale: 1.14,
+          },
+        },
+        // 3.45s: HAL QILUVCHI QILICH ZARBASI! Ajdar orqaga uloqtiriladi
+        {
+          t: 3.45,
+          state: {
+            hx: 470,
+            hy: -30,
+            torso: 32,
+            head: -20,
+            cape: -50,
+            armL: 65,
+            forearmL: -20,
+            armR: -15,
+            forearmR: 15,
+            sword: 118,
+            legL: 50,
+            shinL: 25,
+            legR: -55,
+            shinR: 55,
+            dx: 95,
+            dy: 65,
+            d_neck: -35,
+            d_head: 35,
+            d_jaw: 25,
+            d_wing: 48,
+            d_wingBack: 38,
+            d_tail: -35,
+            fire: 0,
+            shield: 0,
+            slash: 1,
+            camX: -240,
+            camY: -35,
+            camScale: 1.18,
+          },
+        },
+        // 4.2s: Jangchi yerga tushadi, Ajdar muvozanatni tiklaydi
+        {
+          t: 4.2,
+          state: {
+            hx: 320,
+            hy: 20,
+            torso: 18,
+            head: -8,
+            cape: -10,
+            armL: 35,
+            forearmL: -30,
+            armR: -5,
+            forearmR: 5,
+            sword: 100,
+            legL: 40,
+            shinL: 30,
+            legR: -45,
+            shinR: 45,
+            dx: 40,
+            dy: -15,
+            d_neck: -8,
+            d_head: 5,
+            d_jaw: 5,
+            d_wing: -20,
+            d_wingBack: -10,
+            d_tail: 12,
+            fire: 0,
+            shield: 0,
+            slash: 0,
+            camX: -90,
+            camY: -10,
+            camScale: 1.05,
+          },
+        },
+        // 5.0s: Dastlabki holatga silliq qaytish (Loop)
+        {
+          t: 5.0,
+          state: {
+            hx: 0,
+            hy: 0,
+            torso: 4,
+            head: -4,
+            cape: 8,
+            armL: 20,
+            forearmL: -35,
+            armR: -30,
+            forearmR: -45,
+            sword: 75,
+            legL: 18,
+            shinL: 12,
+            legR: -18,
+            shinR: 12,
+            dx: 0,
+            dy: 0,
+            d_neck: 5,
+            d_head: 0,
+            d_jaw: 0,
+            d_wing: -15,
+            d_wingBack: -5,
+            d_tail: 10,
+            fire: 0,
+            shield: 0,
+            slash: 0,
+            camX: 0,
+            camY: 0,
+            camScale: 1,
+          },
+        },
+      ];
+
+      // Vaqt bo'yicha o'zbekcha subtitrlar
+      const SUBTITLES = [
+        {
+          from: 0.0,
+          to: 1.1,
+          text: '⚔️ Botir: "Ey olovli ajdar! Yurtimga qadam bosishingga yo‘l qo‘ymayman!"',
+        },
+        {
+          from: 1.1,
+          to: 2.5,
+          text: "🐉 Ajdar bor kuchi bilan olov purkaydi — Sehrli qalqon alangani to‘sadi!",
+        },
+        {
+          from: 2.5,
+          to: 3.7,
+          text: '⚡ Botir: "Nurli qilich zarbasini qabul qil! Olg‘a!"',
+        },
+        {
+          from: 3.7,
+          to: 5.0,
+          text: "🏆 Hal qiluvchi zarba! Yovuz ajdar orqaga chekinadi.",
+        },
+      ];
+
+      // =========================================================================
+      // 3. INTERPOLYATSIYA (TWEENING) VA SAHNANI YANGILASH
+      // =========================================================================
+      const easeInOut = (x) =>
+        x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+      function sampleMovieState(time) {
+        if (time <= MOVIE_KEYS[0].t) return { ...MOVIE_KEYS[0].state };
+        const last = MOVIE_KEYS[MOVIE_KEYS.length - 1];
+        if (time >= last.t) return { ...last.state };
+
+        const idx = MOVIE_KEYS.findIndex((k) => k.t > time);
+        const a = MOVIE_KEYS[idx - 1];
+        const b = MOVIE_KEYS[idx];
+        const u = easeInOut((time - a.t) / (b.t - a.t));
+
+        const out = {};
+        for (const k of Object.keys(a.state)) {
+          out[k] = a.state[k] + (b.state[k] - a.state[k]) * u;
+        }
+        return out;
+      }
+
+      // 45 ta uchqun zarrachalarini yaratish (Particle System)
+      const particles = Array.from({ length: 45 }, (_, i) => {
+        const c = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle",
+        );
+        c.setAttribute("r", String(2 + (i % 5)));
+        c.setAttribute("fill", i % 2 === 0 ? "#fde047" : "#f97316");
+        particlesLayer.appendChild(c);
+        return { el: c, seed: i * 37.3 };
+      });
+
+      let isSpeakingSynth = false;
+      let currentState = { ...MOVIE_KEYS[0].state };
+
+      function renderState(s, timeSec) {
+        currentState = s;
+
+        // Kamera va Zilzila (Screen Shake)
+        const shake =
+          s.fire > 0.5 || s.slash > 0.6 ? Math.sin(timeSec * 55) * 8 : 0;
+        cameraRig.setAttribute(
+          "transform",
+          `translate(${s.camX + shake}, ${s.camY + shake * 0.6}) scale(${s.camScale})`,
+        );
+
+        // Jangchi joylashuvi va soyasi
+        const hx = 600 + s.hx;
+        const hy = 700 + s.hy;
+        heroRoot.setAttribute("transform", `translate(${hx}, ${hy})`);
+        const hScale = Math.max(0.35, 1 + s.hy / 350);
+        heroShadow.setAttribute("cx", hx);
+        heroShadow.setAttribute("rx", 150 * hScale);
+
+        for (const [joint, [ox, oy]] of Object.entries(HERO_OFFSETS)) {
+          el(`j_${joint}`).setAttribute(
+            "transform",
+            `translate(${ox}, ${oy}) rotate(${s[joint] || 0})`,
+          );
+        }
+
+        // Ajdar joylashuvi va bo'g'inlari
+        const dx = 1380 + s.dx;
+        const dy = 480 + s.dy;
+        dragonRoot.setAttribute("transform", `translate(${dx}, ${dy})`);
+        dragonShadow.setAttribute("cx", dx);
+
+        for (const [joint, [ox, oy]] of Object.entries(DRAGON_OFFSETS)) {
+          el(`d_${joint}`).setAttribute(
+            "transform",
+            `translate(${ox}, ${oy}) rotate(${s[`d_${joint}`] || 0})`,
+          );
+        }
+
+        // Maxsus effektlar (Olov, Qalqon, Qilich izi)
+        dragonFire.setAttribute("opacity", Math.max(0, Math.min(1, s.fire)));
+        shieldBubble.setAttribute(
+          "opacity",
+          Math.max(0, Math.min(1, s.shield)),
+        );
+        swordTrail.setAttribute("opacity", Math.max(0, Math.min(1, s.slash)));
+
+        // LIP-SYNC (Og'iz qimirlatish: dialog vaqtida yoki TTS ovoz chiqqanda)
+        const inSpeechWindow =
+          (timeSec >= 0.1 && timeSec <= 1.0) ||
+          (timeSec >= 2.5 && timeSec <= 3.4) ||
+          isSpeakingSynth;
+        const mouthOpen = inSpeechWindow
+          ? 2 + Math.abs(Math.sin(timeSec * 24)) * 9
+          : 2;
+        heroMouth.setAttribute("ry", mouthOpen.toFixed(1));
+
+        // Uchqunlarni harakatlantirish
+        particles.forEach((p, idx) => {
+          const px = 1920 - ((timeSec * 220 + p.seed * 19) % 1920);
+          const py =
+            880 -
+            ((timeSec * 140 + p.seed * 31) % 820) +
+            Math.sin(timeSec * 5 + idx) * 25;
+          p.el.setAttribute("cx", px.toFixed(1));
+          p.el.setAttribute("cy", py.toFixed(1));
+          p.el.setAttribute("opacity", (0.35 + (idx % 5) * 0.12).toFixed(2));
+        });
+
+        // Subtitrni yangilash
+        const sub = SUBTITLES.find(
+          (item) => timeSec >= item.from && timeSec <= item.to,
+        );
+        if (sub) subtitleText.textContent = sub.text;
+      }
+
+      // =========================================================================
+      // 4. 3-REJIM: INTERAKTIV SLAYDERLAR VA JSON POZA GENERATORI
+      // =========================================================================
+      const SLIDER_JOINTS = [
+        { key: "torso", label: "Tana (Torso)", min: -45, max: 45 },
+        { key: "head", label: "Bosh (Head)", min: -40, max: 40 },
+        { key: "armR", label: "O‘ng Yelka", min: -170, max: 120 },
+        { key: "forearmR", label: "O‘ng Tirsak", min: -120, max: 60 },
+        { key: "sword", label: "Qilich Burchagi", min: -45, max: 140 },
+        { key: "armL", label: "Chap Yelka", min: -140, max: 90 },
+        { key: "legR", label: "O‘ng Oyoq", min: -80, max: 80 },
+        { key: "legL", label: "Chap Oyoq", min: -80, max: 80 },
+        { key: "d_wing", label: "Ajdar Qanoti", min: -50, max: 60 },
+        { key: "d_jaw", label: "Ajdar Jag‘i", min: -10, max: 40 },
+      ];
+
+      const slidersContainer = el("slidersContainer");
+      const sliderInputs = {};
+
+      SLIDER_JOINTS.forEach(({ key, label, min, max }) => {
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        row.innerHTML = `
+        <span>${label}</span>
+        <input type="range" min="${min}" max="${max}" value="0" data-joint="${key}">
+        <span class="val" id="val_${key}">0°</span>
+      `;
+        slidersContainer.appendChild(row);
+        const input = row.querySelector("input");
+        sliderInputs[key] = input;
+
+        input.addEventListener("input", () => {
+          isPlaying = false;
+          el("btnPlay").textContent = "▶️ O‘ynatish";
+          el("modeIndicator").textContent = "QO‘LDA";
+          el("modeIndicator").style.color = "#f59e0b";
+          currentState[key] = Number(input.value);
+          el(`val_${key}`).textContent = `${input.value}°`;
+          renderState(currentState, currentTime);
+        });
+      });
+
+      function syncSlidersWithState(s) {
+        SLIDER_JOINTS.forEach(({ key }) => {
+          const val = Math.round(s[key] || 0);
+          sliderInputs[key].value = val;
+          el(`val_${key}`).textContent = `${val}°`;
+        });
+      }
+
+      el("btnCopyPose").addEventListener("click", () => {
+        const cleanPose = {};
+        SLIDER_JOINTS.forEach(({ key }) => {
+          cleanPose[key] = Math.round(currentState[key] || 0);
+        });
+        const jsonStr = JSON.stringify(cleanPose, null, 2);
+        navigator.clipboard?.writeText(jsonStr);
+        el("statusBanner").textContent =
+          `📋 JSON Poza nusxalandi: ${JSON.stringify(cleanPose)}`;
+      });
+
+      // =========================================================================
+      // 5. OVOZLASHTIRISH (Web Speech API + Lip-Sync)
+      // =========================================================================
+      el("btnSpeak").addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          el("statusBanner").textContent =
+            "⚠️ Brauzeringizda Web Speech API mavjud emas.";
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(
+          "Ey olovli ajdar! Yurtimga qadam bosishingga yo'l qo'ymayman! Nurli qilich zarbasini qabul qil!",
+        );
+        utter.lang = "tr-TR"; // O'zbek talaffuziga eng yaqin fonetik ovoz (agar uz-UZ bo'lmasa)
+        utter.pitch = 0.85;
+        utter.rate = 0.95;
+
+        utter.onstart = () => {
+          isSpeakingSynth = true;
+          el("statusBanner").textContent =
+            "🔊 Qahramon gapirmoqda (Lip-Sync faol)...";
+        };
+        utter.onend = () => {
+          isSpeakingSynth = false;
+          el("statusBanner").textContent = "✅ Ovozli nutq yakunlandi.";
+        };
+        window.speechSynthesis.speak(utter);
+      });
+
+      // =========================================================================
+      // 6. PLAYBACK LOOP VA RASM / VIDEO EKSPORT
+      // =========================================================================
+      let isPlaying = true;
+      let currentTime = 0;
+      let lastTick = performance.now();
+      const timelineSlider = el("timelineSlider");
+
+      function loop(now) {
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+
+        if (isPlaying) {
+          currentTime = (currentTime + dt) % MOVIE_DURATION;
+          timelineSlider.value = Math.round(
+            (currentTime / MOVIE_DURATION) * 1000,
+          );
+          const s = sampleMovieState(currentTime);
+          renderState(s, currentTime);
+          syncSlidersWithState(s);
+        }
+
+        el("timeLabel").textContent =
+          `${currentTime.toFixed(2)} / ${MOVIE_DURATION.toFixed(2)}s`;
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+
+      el("btnPlay").addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        el("btnPlay").textContent = isPlaying ? "⏸ Pauza" : "▶️ O‘ynatish";
+        el("modeIndicator").textContent = isPlaying ? "AVTO" : "PAUZA";
+        el("modeIndicator").style.color = isPlaying ? "#10b981" : "#f59e0b";
+      });
+
+      timelineSlider.addEventListener("input", (e) => {
+        isPlaying = false;
+        el("btnPlay").textContent = "▶️ O‘ynatish";
+        currentTime = (Number(e.target.value) / 1000) * MOVIE_DURATION;
+        const s = sampleMovieState(currentTime);
+        renderState(s, currentTime);
+        syncSlidersWithState(s);
+      });
+
+      // SVG -> Canvas Render
+      const svgStage = el("stage");
+      function serializeSVG() {
+        let src = new XMLSerializer().serializeToString(svgStage);
+        if (!src.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+          src = src.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        return src;
+      }
+
+      function drawFrameToCanvas(canvas, ctx) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          const blob = new Blob([serializeSVG()], {
+            type: "image/svg+xml;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          img.onload = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.src = url;
+        });
+      }
+
+      function downloadBlob(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      el("btnExportPNG").addEventListener("click", async () => {
+        el("statusBanner").textContent =
+          "⏳ 1920x1080 Full HD rasm tayyorlanmoqda...";
+        const c = document.createElement("canvas");
+        c.width = 1920;
+        c.height = 1080;
+        await drawFrameToCanvas(c, c.getContext("2d"));
+        c.toBlob((b) => {
+          downloadBlob(b, `hayol-jang-${Date.now()}.png`);
+          el("statusBanner").textContent = "✅ Full HD PNG rasm yuklandi!";
+        }, "image/png");
+      });
+
+      el("btnExportVideo").addEventListener("click", async () => {
+        const btn = el("btnExportVideo");
+        btn.disabled = true;
+        isPlaying = false;
+
+        const fps = 30;
+        const totalFrames = Math.ceil(MOVIE_DURATION * fps);
+        const c = document.createElement("canvas");
+        c.width = 1280;
+        c.height = 720;
+        const ctx = c.getContext("2d");
+
+        const stream = c.captureStream(fps);
+        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+          ? "video/webm;codecs=vp9"
+          : "video/webm";
+        const rec = new MediaRecorder(stream, {
+          mimeType: mime,
+          videoBitsPerSecond: 10_000_000,
+        });
+        const chunks = [];
+        rec.ondataavailable = (e) => {
+          if (e.data.size > 0) chunks.push(e.data);
+        };
+
+        rec.onstop = () => {
+          downloadBlob(
+            new Blob(chunks, { type: "video/webm" }),
+            `hayol-epik-jang-${Date.now()}.webm`,
+          );
+          el("statusBanner").textContent =
+            "🎬 5 soniyalik HD Multfilm (.webm) muvaffaqiyatli yuklandi!";
+          btn.disabled = false;
+          isPlaying = true;
+        };
+
+        rec.start();
+        for (let f = 0; f <= totalFrames; f++) {
+          const t = (f / totalFrames) * MOVIE_DURATION;
+          renderState(sampleMovieState(t), t);
+          await drawFrameToCanvas(c, ctx);
+          el("statusBanner").textContent =
+            `🎥 Multfilm yozilmoqda: ${Math.round((f / totalFrames) * 100)}% (${f}/${totalFrames} kadr)`;
+          await new Promise((r) => setTimeout(r, 1000 / fps));
+        }
+        rec.stop();
+      });
+    </script>
+  </body>
+</html>

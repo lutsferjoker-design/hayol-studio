@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Qism: Oq Uy va Prezident Donald Trump Nutqi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    }
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .stage > svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .subtitle-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(10, 15, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      letter-spacing: 0.3px;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-timer {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      font-weight: 700;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene-badge">🎬 4-Qism: Oq Uy va Prezident Donald Trump Nutqi</div>
+    <div class="scene-timer">12.0s</div>
+    <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Oval Office Velvet & Gold -->
+      <linearGradient id="s4_ovalBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="50%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+
+      <!-- Presidential Gold Seal -->
+      <linearGradient id="s4_goldSeal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="30%" stop-color="#f59e0b"/>
+        <stop offset="70%" stop-color="#d97706"/>
+        <stop offset="100%" stop-color="#78350f"/>
+      </linearGradient>
+
+      <!-- Camera Flash Light Burst -->
+      <radialGradient id="s4_camFlash" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="40%" stop-color="#ffffff" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <style>
+      @keyframes s4_flash1 { 0%, 92%, 100% { opacity: 0; } 95% { opacity: 0.95; } }
+      @keyframes s4_flash2 { 0%, 88%, 100% { opacity: 0; } 91% { opacity: 0.9; } }
+      @keyframes s4_flag_wave { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.96) skewY(1deg); } }
+      @keyframes s4_trump_speech { 0%, 100% { transform: translate(640, 480) rotate(0deg); } 40% { transform: translate(640, 474px) rotate(-1deg); } 70% { transform: translate(640, 476px) rotate(1deg); } }
+      @keyframes s4_gold_shimmer { 0%, 100% { filter: drop-shadow(0 0 6px #f59e0b); } 50% { filter: drop-shadow(0 0 18px #fef08a); } }
+
+      .s4-flash-1 { animation: s4_flash1 2.2s infinite; }
+      .s4-flash-2 { animation: s4_flash2 1.8s infinite -0.9s; }
+      .s4-flag { transform-origin: top left; animation: s4_flag_wave 4s ease-in-out infinite; }
+      .s4-trump { animation: s4_trump_speech 3.5s ease-in-out infinite; }
+      .s4-seal { animation: s4_gold_shimmer 3s ease-in-out infinite; }
+    </style>
+
+    <rect width="1280" height="720" fill="url(#s4_ovalBg)"/>
+
+    <!-- Royal Drapes & Arch Pillars -->
+    <path d="M0,0 L240,0 L180,560 L0,560 Z" fill="#1e1b4b" opacity="0.9"/>
+    <path d="M1280,0 L1040,0 L1100,560 L1280,560 Z" fill="#1e1b4b" opacity="0.9"/>
+    <!-- Gold Tassels -->
+    <line x1="200" y1="0" x2="160" y2="400" stroke="#f59e0b" stroke-width="4"/>
+    <circle cx="160" cy="400" r="10" fill="#f59e0b"/>
+    <line x1="1080" y1="0" x2="1120" y2="400" stroke="#f59e0b" stroke-width="4"/>
+    <circle cx="1120" cy="400" r="10" fill="#f59e0b"/>
+
+    <!-- Giant US Flags flanking podium -->
+    <!-- Left US Flag -->
+    <g class="s4-flag" transform="translate(180, 160)">
+      <rect x="0" y="0" width="16" height="420" fill="#94a3b8"/>
+      <polygon points="8,-8 16,0 8,8 0,0" fill="#f59e0b"/>
+      <!-- Flag cloth -->
+      <g transform="translate(16, 20)">
+        <rect x="0" y="0" width="160" height="110" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+        <rect x="0" y="0" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="20" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="40" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="60" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="80" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="100" width="160" height="10" fill="#dc2626"/>
+        <!-- Blue Canton -->
+        <rect x="0" y="0" width="70" height="60" fill="#1e3a8a"/>
+        <text x="35" y="36" font-size="28" fill="#ffffff" text-anchor="middle">★</text>
+      </g>
+    </g>
+
+    <!-- Right US Flag -->
+    <g class="s4-flag" transform="translate(940, 160)">
+      <rect x="0" y="0" width="16" height="420" fill="#94a3b8"/>
+      <polygon points="8,-8 16,0 8,8 0,0" fill="#f59e0b"/>
+      <g transform="translate(16, 20)">
+        <rect x="0" y="0" width="160" height="110" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+        <rect x="0" y="0" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="20" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="40" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="60" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="80" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="100" width="160" height="10" fill="#dc2626"/>
+        <rect x="0" y="0" width="70" height="60" fill="#1e3a8a"/>
+        <text x="35" y="36" font-size="28" fill="#ffffff" text-anchor="middle">★</text>
+      </g>
+    </g>
+
+    <!-- Wall Crest (Great Seal of the US) -->
+    <g class="s4-seal" transform="translate(640, 180)">
+      <circle cx="0" cy="0" r="55" fill="none" stroke="url(#s4_goldSeal)" stroke-width="5"/>
+      <circle cx="0" cy="0" r="45" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+      <!-- Eagle & Stars -->
+      <polygon points="0,-35 4,-20 18,-20 6,-10 10,6 0,-2 -10,6 -6,-10 -18,-20 -4,-20" fill="url(#s4_goldSeal)"/>
+      <text x="0" y="32" font-size="10" font-family="sans-serif" font-weight="900" fill="#fef08a" text-anchor="middle" letter-spacing="2">UNITED STATES</text>
+    </g>
+
+    <!-- Press Flash Bursts -->
+    <circle class="s4-flash-1" cx="340" cy="520" r="280" fill="url(#s4_camFlash)"/>
+    <circle class="s4-flash-2" cx="900" cy="510" r="260" fill="url(#s4_camFlash)"/>
+
+    <!-- CHARACTER: PREZIDENT DONALD TRUMP (Center behind podium) -->
+    <g class="s4-trump" transform="translate(640, 480) scale(1.05)">
+      
+    <g id="s4_trump_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Kostyum to'q ko'k / qora gradienti (Navy Presidential Suit) -->
+        <linearGradient id="s4_trump_suitNavy" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="50%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#020617"/>
+        </linearGradient>
+
+        <!-- Mashhur yorqin qizil ipak galstuk (Signature Long Red Silk Tie) -->
+        <linearGradient id="s4_trump_redTieGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#f87171"/>
+          <stop offset="25%" stop-color="#ef4444"/>
+          <stop offset="70%" stop-color="#dc2626"/>
+          <stop offset="100%" stop-color="#991b1b"/>
+        </linearGradient>
+
+        <!-- Mashhur tillarang soch gradienti (Golden Pompadour Swoop) -->
+        <linearGradient id="s4_trump_goldHairGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="30%" stop-color="#facc15"/>
+          <stop offset="70%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#ca8a04"/>
+        </linearGradient>
+
+        <!-- Oltin manjet va qalam metalli (Presidential Gold Shine) -->
+        <linearGradient id="s4_trump_goldPenGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="40%" stop-color="#fbbf24"/>
+          <stop offset="80%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </linearGradient>
+
+        <!-- Teri rangi (Quyoshda qoraygan / Tanned Complexion) -->
+        <linearGradient id="s4_trump_trumpSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffedd5"/>
+          <stop offset="40%" stop-color="#fed7aa"/>
+          <stop offset="80%" stop-color="#fb923c"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+
+        <!-- Prezident farmoni papkasi (Executive Order Leather Dossier) -->
+        <linearGradient id="s4_trump_orderFolder" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e3a8a"/>
+          <stop offset="60%" stop-color="#172554"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Dazmollangan kostyum shimi va sayqallangan qora tufli) -->
+      <g id="s4_trump_legL" transform="translate(-16, 0)">
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.8"/>
+        <!-- Dazmol chizig'i (Pressed trouser crease) -->
+        <line x1="0" y1="8" x2="0" y2="90" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+
+        <g id="s4_trump_shinL" transform="translate(0, 95)">
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.8"/>
+          <line x1="0" y1="8" x2="0" y2="85" stroke="#334155" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="11" fill="#0f172a"/>
+
+          <g id="s4_trump_footL" transform="translate(0, 95)">
+            <!-- Sayqallangan qora charm oksford tufli (Polished black oxford shoe) -->
+            <path d="M-12,-6 L11,-6 L26,10 L23,17 L-13,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-13" y="14" width="39" height="4" rx="1.5" fill="#18181b"/>
+            <!-- Tufli uchidagi nur yaltirashi (Toe shine) -->
+            <path d="M12,4 Q18,6 20,10" stroke="#71717a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s4_trump_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.8"/>
+        <line x1="0" y1="8" x2="0" y2="90" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+
+        <g id="s4_trump_shinR" transform="translate(0, 95)">
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.8"/>
+          <line x1="0" y1="8" x2="0" y2="85" stroke="#334155" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="11" fill="#0f172a"/>
+
+          <g id="s4_trump_footR" transform="translate(0, 95)">
+            <path d="M-12,-6 L11,-6 L26,10 L23,17 L-13,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-13" y="14" width="39" height="4" rx="1.5" fill="#18181b"/>
+            <path d="M12,4 Q18,6 20,10" stroke="#71717a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. GAVDA: PREZIDENT KOSTYUMI, OQ KO'YLAK, UZUN QIZIL GALSTUK VA AQSH NISHONI -->
+      <g id="s4_trump_torso" transform="translate(0, 0)">
+
+        <!-- 3a. CHAP QO'L (GAVDANING ORQASIDA: PREZIDENT FARMONI PAPKASI) -->
+        <g id="s4_trump_armL" transform="translate(-24, -110)">
+          <circle cx="0" cy="0" r="13" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+
+          <g id="s4_trump_forearmL" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="10" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.2"/>
+            <path d="M-10,0 L10,0 L8.5,58 L-8.5,58 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+            <!-- Oq ko'ylak manjeti (White dress shirt cuff) -->
+            <rect x="-9" y="52" width="18" height="6" rx="1" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+            <!-- Oltin manjet tugmasi (Gold cufflink) -->
+            <circle cx="5" cy="55" r="1.6" fill="url(#s4_trump_goldPenGrad)"/>
+
+            <g id="s4_trump_wristL" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s4_trump_trumpSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s4_trump_trumpSkin)"/>
+
+              <!-- PROP: IMZOLANGAN PREZIDENT FARMONI (SIGNED EXECUTIVE ORDER FOLDER) -->
+              <g id="s4_trump_propL" transform="translate(0, 10)">
+                <!-- Ko'k charm muqovali papka -->
+                <rect x="-16" y="-6" width="32" height="42" rx="2" fill="url(#s4_trump_orderFolder)" stroke="#1e3a8a" stroke-width="1.2"/>
+                <!-- Oq farmon varag'i (Executive Order document) -->
+                <rect x="-13" y="-2" width="26" height="34" rx="1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+                <!-- AQSH Prezident Oltin Muhri (Gold Presidential Seal) -->
+                <circle cx="0" cy="6" r="4.5" fill="none" stroke="url(#s4_trump_goldPenGrad)" stroke-width="0.9"/>
+                <polygon points="0,3.5 1,5.5 3,5.5 1.5,7 2,9 0,8 -2,9 -1.5,7 -3,5.5 -1,5.5" fill="url(#s4_trump_goldPenGrad)"/>
+                <!-- "EXECUTIVE ORDER" sarlavhasi -->
+                <line x1="-9" y1="13" x2="9" y2="13" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="-9" y1="17" x2="6" y2="17" stroke="#475569" stroke-width="0.8"/>
+                <line x1="-9" y1="20" x2="9" y2="20" stroke="#64748b" stroke-width="0.8"/>
+                <!-- Qora qalin marker bilan qo'yilgan mashhur imzo (Signature) -->
+                <path d="M-8,26 L-5,23 L-3,27 L0,22 L3,27 L6,23 L9,26" stroke="#000000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. ASOSIY GAVDA: KOSTYUM, OQ KO'YLAK, UZUN QIZIL GALSTUK VA AQSH BAYROG'I NISHONI -->
+        <g id="s4_trump_torsoBody">
+          <!-- Kostyum orqa/yon qatlami -->
+          <path d="M-28,-115 L28,-115 L23,-3 L-23,-3 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.8"/>
+
+          <!-- Oq ko'ylak V-shakli (Crisp white shirt) -->
+          <polygon points="-13,-115 13,-115 7,-30 -7,-30" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+          <!-- Kostyum yoqalari (Sharp suit lapels) -->
+          <!-- Chap yoqa -->
+          <path d="M-28,-115 L-10,-115 L-6,-50 L-18,-60 L-26,-115 Z" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
+          <!-- O'ng yoqa -->
+          <path d="M28,-115 L10,-115 L6,-50 L18,-60 L26,-115 Z" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
+
+          <!-- Ko'ylak yoqasi (Crisp dress shirt collar tips) -->
+          <polygon points="-12,-115 -4,-98 0,-106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <polygon points="12,-115 4,-98 0,-106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+          <!-- AQSH BAYROG'I LAPEL PIN NISHONI (AMERICAN FLAG LAPEL PIN ON LEFT CHEST) -->
+          <g transform="translate(-16, -88)">
+            <rect x="0" y="0" width="8" height="5.5" rx="0.8" fill="#ffffff" stroke="url(#s4_trump_goldPenGrad)" stroke-width="0.8"/>
+            <!-- Qizil va oq chiziqlar -->
+            <rect x="0" y="0" width="8" height="1" fill="#ef4444"/>
+            <rect x="0" y="2" width="8" height="1" fill="#ef4444"/>
+            <rect x="0" y="4" width="8" height="1.5" fill="#ef4444"/>
+            <!-- Ko'k kanton va yulduzlar maydoni -->
+            <rect x="0" y="0" width="3.5" height="3" fill="#1e3a8a"/>
+            <circle cx="1.7" cy="1.5" r="0.6" fill="#ffffff"/>
+          </g>
+
+          <!-- KO'KRAK CHO'NTAGI VA OQ RO'MOLCHA (POCKET SQUARE) -->
+          <line x1="8" y1="-75" x2="18" y2="-75" stroke="#020617" stroke-width="1.5"/>
+          <polygon points="10,-75 12,-79 16,-75" fill="#ffffff"/>
+
+          <!-- MASHHUR UZUN QIZIL GALSTUK (SIGNATURE EXTRA-LONG RED TIE) -->
+          <g id="s4_trump_tie">
+            <!-- Galstuk tuguni -->
+            <polygon points="-4,-105 4,-105 3,-95 -3,-95" fill="url(#s4_trump_redTieGrad)" stroke="#7f1d1d" stroke-width="0.8"/>
+            <!-- Galstukning asosiy uzun qismi (Kamar tagiga qadar cho'zilgan) -->
+            <path d="M-3,-95 L3,-95 L5.5,12 L0,20 L-5.5,12 Z" fill="url(#s4_trump_redTieGrad)" stroke="#7f1d1d" stroke-width="1"/>
+            <!-- Ipak mato yaltirashi (Silk highlight crease) -->
+            <path d="M-1,-93 L-1,14" stroke="#fca5a5" stroke-width="0.9" fill="none" opacity="0.65"/>
+          </g>
+
+          <!-- Kostyum tugmalari (Polished buttons) -->
+          <circle cx="0" cy="-45" r="1.6" fill="#020617" stroke="#334155" stroke-width="0.6"/>
+          <circle cx="0" cy="-25" r="1.6" fill="#020617" stroke="#334155" stroke-width="0.6"/>
+
+          <!-- Qora charm kamar va oltin to'qa (Belt with Gold Buckle) -->
+          <rect x="-22" y="-12" width="44" height="12" rx="2" fill="#09090b" stroke="#000000" stroke-width="1.2"/>
+          <rect x="-5.5" y="-13" width="11" height="14" rx="2" fill="none" stroke="url(#s4_trump_goldPenGrad)" stroke-width="1.2"/>
+        </g>
+
+        <!-- 3c. BOSH: OLTI RANG POMPADUR SOCH, QUYOSHDA QORAYGAN YUZ VA JAG' -->
+        <g id="s4_trump_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-8" y="0" width="16" height="20" fill="url(#s4_trump_trumpSkin)" stroke="#c2410c" stroke-width="0.8"/>
+
+          <!-- Yuz konturi -->
+          <path d="M-19,-24 C-19,-40 19,-40 19,-24 C19,-6 15,8 0,11 C-15,8 -19,-6 -19,-24 Z" fill="url(#s4_trump_trumpSkin)" stroke="#c2410c" stroke-width="1.2"/>
+
+          <!-- Quloqlar -->
+          <circle cx="-19" cy="-14" r="4.5" fill="url(#s4_trump_trumpSkin)" stroke="#c2410c" stroke-width="0.8"/>
+          <circle cx="19" cy="-14" r="4.5" fill="url(#s4_trump_trumpSkin)" stroke="#c2410c" stroke-width="0.8"/>
+
+          <!-- Ko'z atrofidagi xos ochroq rang (Signature lighter eye circles) -->
+          <ellipse cx="-8" cy="-14" rx="6" ry="4" fill="#ffedd5" opacity="0.6"/>
+          <ellipse cx="8" cy="-14" rx="6" ry="4" fill="#ffedd5" opacity="0.6"/>
+
+          <!-- Qoshlar (Expressive, signature tilted blonde/tan brows) -->
+          <path d="M-14,-20 Q-8,-26 -2,-21" stroke="#eab308" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M2,-21 Q8,-26 14,-20" stroke="#eab308" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- Ko'zlar (Sharp, focused eyes) -->
+          <ellipse cx="-8" cy="-14" rx="3.8" ry="2.6" fill="#ffffff" stroke="#1c1917" stroke-width="0.9"/>
+          <circle cx="-7.5" cy="-14" r="1.8" fill="#0284c7"/>
+          <circle cx="-7" cy="-15" r="0.7" fill="#ffffff"/>
+
+          <ellipse cx="8" cy="-14" rx="3.8" ry="2.6" fill="#ffffff" stroke="#1c1917" stroke-width="0.9"/>
+          <circle cx="8.5" cy="-14" r="1.8" fill="#0284c7"/>
+          <circle cx="9" cy="-15" r="0.7" fill="#ffffff"/>
+
+          <!-- Burun -->
+          <path d="M0,-18 L2.5,-6 L-2.5,-4" stroke="#c2410c" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- LIP-SYNC / JAG' (MOVABLE JAW FOR SPEECHES & ORATORY) -->
+          <g id="s4_trump_jaw" transform="translate(0, 0)">
+            <!-- Mashhur ochiq gapirish og'zi / nutq lablari -->
+            <path d="M-7,3 Q0,8 7,3" stroke="#9a3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M-5,4 Q0,8 5,4" fill="#881337"/>
+            <rect x="-3" y="3" width="6" height="2" rx="0.5" fill="#ffffff"/>
+            <!-- Qat'iy iyak chizig'i -->
+            <path d="M-4,8 Q0,10.5 4,8" stroke="#c2410c" stroke-width="1" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- MASHHUR OLTIN SOCH TURMAGI (SIGNATURE GOLDEN SWOOP POMPADOUR) -->
+          <g id="s4_trump_hair" transform="translate(0, -22)">
+            <!-- Sochning orqa va yon qatlamlari -->
+            <path d="M-23,-6 Q-26,-26 0,-28 Q26,-26 23,-6 C25,2 22,10 20,12 C18,7 18,-6 14,-14 C0,-18 -14,-14 -18,-6 C-22,7 -20,12 -23,-6 Z" fill="url(#s4_trump_goldHairGrad)" stroke="#b45309" stroke-width="1"/>
+
+            <!-- Sochning mashhur oldinga va yonga qarab qayrilgan qismi (The Famous Swoop) -->
+            <path d="M-25,-10 C-22,-32 8,-36 24,-24 C28,-20 28,-10 24,-4 C16,-12 4,-18 -8,-16 C-16,-14 -22,-6 -25,-10 Z" fill="url(#s4_trump_goldHairGrad)" stroke="#ca8a04" stroke-width="1.2"/>
+
+            <!-- Oldingi soch tolalari va hajm (Hair volume & fringe strands) -->
+            <path d="M-21,-14 Q-4,-24 18,-14" stroke="#fef08a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M-18,-8 Q-2,-18 14,-8" stroke="#fef08a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M-15,-2 Q-1,-12 10,-3" stroke="#fde047" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: OLTIN PREZIDENTLIK QALAMI / BOSH BARMOQ) -->
+        <g id="s4_trump_armR" transform="translate(24, -110)">
+          <circle cx="0" cy="0" r="13" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+
+          <g id="s4_trump_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="10" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.2"/>
+            <path d="M-10,0 L10,0 L8.5,58 L-8.5,58 Z" fill="url(#s4_trump_suitNavy)" stroke="#020617" stroke-width="1.5"/>
+            <!-- Oq ko'ylak manjeti -->
+            <rect x="-9" y="52" width="18" height="6" rx="1" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+            <circle cx="-5" cy="55" r="1.6" fill="url(#s4_trump_goldPenGrad)"/>
+
+            <g id="s4_trump_wristR" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s4_trump_trumpSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s4_trump_trumpSkin)"/>
+
+              <!-- PROP: OLTIN PREZIDENTLIK QALAMI VA BOSH BARMOQ (GOLD SIGNING PEN & THUMBS UP) -->
+              <g id="s4_trump_propR" transform="translate(0, 10)">
+                <!-- Oltin prezidentlik ruchkasi (Presidential Gold Signature Pen) -->
+                <path d="M-2.5,-16 L2.5,-16 L1.8,24 L-1.8,24 Z" fill="url(#s4_trump_goldPenGrad)" stroke="#78350f" stroke-width="0.8"/>
+                <!-- Ruchka uchi va qopqog'i -->
+                <polygon points="-1.8,24 1.8,24 0,30" fill="#09090b"/>
+                <rect x="-3" y="-12" width="6" height="5" rx="1" fill="url(#s4_trump_goldPenGrad)" stroke="#78350f" stroke-width="0.6"/>
+                <line x1="2.5" y1="-12" x2="2.5" y2="-2" stroke="#78350f" stroke-width="1.2"/>
+
+                <!-- Bosh barmoq ifodasi (Thumbs up thumb) -->
+                <path d="M3,0 Q7,-6 10,-3 Q12,2 8,5 Z" fill="url(#s4_trump_trumpSkin)" stroke="#c2410c" stroke-width="0.8"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+      </g>
+    </g>
+  
+    </g>
+
+    <!-- Presidential Walnut Podium (Front overlay) -->
+    <g transform="translate(640, 520)">
+      <!-- Main Podium Column -->
+      <path d="M-110,30 L110,30 L90,200 L-90,200 Z" fill="#3b1907" stroke="#1c0b02" stroke-width="4"/>
+      <!-- Podium Top Slanted Desk -->
+      <polygon points="-130,10 130,10 120,40 -120,40" fill="#582910" stroke="#1c0b02" stroke-width="3"/>
+      <!-- Gold Eagle Emblem on Podium -->
+      <circle cx="0" cy="95" r="28" fill="url(#s4_goldSeal)" stroke="#3b1907" stroke-width="2"/>
+      <polygon points="0,78 3,88 12,88 5,94 8,104 0,98 -8,104 -5,94 -12,88 -3,88" fill="#1c0b02"/>
+      <!-- Microphones attached to podium -->
+      <line x1="-30" y1="10" x2="-20" y2="-20" stroke="#000000" stroke-width="3"/>
+      <circle cx="-20" cy="-20" r="4.5" fill="#475569"/>
+      <line x1="30" y1="10" x2="20" y2="-20" stroke="#000000" stroke-width="3"/>
+      <circle cx="20" cy="-20" r="4.5" fill="#475569"/>
+    </g>
+  </svg>
+    <div class="subtitle-bar">Prezident Donald Trump minbarga chiqib qat‘iy nutq so‘zladi: "Bu buyuk qahramonlar ittifoqi! Biz shaharni va butun dunyoni yana buyuk qilamiz, believe me!"</div>
+  </div>
+</body>
+</html>

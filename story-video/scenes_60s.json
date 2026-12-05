@@ -1,0 +1,32 @@
+[
+  {
+    "html": "scenes/s01_city_night.html",
+    "text": "Tungi megapolis shahrida taksi haydovchisi mijoz kutayotganda, ko‘chada yurgan donishmand daydi kutilmaganda yerda yotgan sirli xaritani topib oldi!",
+    "duration": 12,
+    "title": "1-Qism: Tungi Megapolis va Sirli Xarita"
+  },
+  {
+    "html": "scenes/s02_police_noir.html",
+    "text": "Patrul politsiyasi va Maxfiy Detektiv darhol yetib keldi. \"Bu oddiy qog‘oz emas, bu shahar ostidagi afsonaviy xazina xaritasi!\" — dedi detektiv.",
+    "duration": 12,
+    "title": "2-Qism: Politsiya Patruli va Maxfiy Detektiv Tergovi"
+  },
+  {
+    "html": "scenes/s03_lab_chef.html",
+    "text": "Xarita olimning laboratoriyasiga keltirildi. Olim kimyoviy sirni yechib yangi energiya kashf qildi, mohir oshpaz esa qahramonlarni shohona taom bilan quvvatlantirdi!",
+    "duration": 12,
+    "title": "3-Qism: Maxfiy Laboratoriya va Oshpazning Ziyofati"
+  },
+  {
+    "html": "scenes/s04_trump_whitehouse.html",
+    "text": "Prezident Donald Trump minbarga chiqib qat‘iy nutq so‘zladi: \"Bu buyuk qahramonlar ittifoqi! Biz shaharni va butun dunyoni yana buyuk qilamiz, believe me!\"",
+    "duration": 12,
+    "title": "4-Qism: Oq Uy va Prezident Donald Trump Nutqi"
+  },
+  {
+    "html": "scenes/s05_grand_finale.html",
+    "text": "Va nihoyat barcha qahramonlar birlashdi! Qudratli ajdaho do‘stga aylandi, shahar uzra bayramona mushaklar chaqnadi. Buyuk ertak davom etadi!",
+    "duration": 12,
+    "title": "5-Qism: Afsonaviy Yakun — Qahramonlar va Ajdaho Birlashuvi"
+  }
+]

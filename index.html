@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stickman Studio — Sahna yaratish</title>
+  <meta name="description"
+    content="Sahnani tasvirlang, personaj va buyumlarni joylashtiring, rasmingizni tahrirlang." />
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('stickman_studio_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path d="m16 3 5 5-12 12-6 1 1-6Z M14 5l5 5" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z M20 2v4 M18 4h4" />
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <path d="m8 4-5 5 5 5 M3 9h11a7 7 0 0 1 0 14" />
+      </symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24">
+        <path d="m16 4 5 5-5 5 M21 9H10a7 7 0 0 0 0 14" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14 M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m7 10 5 5 5-5" />
+      </symbol>
+      <symbol id="i-library" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h16 M4 17h16" />
+        <circle cx="9" cy="7" r="3" />
+        <circle cx="16" cy="17" r="3" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12 M6 18 18 6" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16 m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M16 8V3H3v13h5" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M15 3h6v6m0-6-7 7M9 21H3v-6m0 6 7-7M21 9V3h-6m6 6-6-6M3 15v6h6m-6-6 6 6" />
+      </symbol>
+      <symbol id="i-compress" viewBox="0 0 24 24">
+        <path d="M4 14h6v6m0-6-7 7M20 10h-6V4m0 6 7-7" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="navbar">
+    <a class="brand" href="./" aria-label="Stickman Studio bosh sahifasi">
+      <span class="brand-icon"><svg class="icon">
+          <use href="#i-pencil" />
+        </svg></span>
+      <span><strong>Stickman Studio</strong><span class="brand-sub">Tasavvurdan rasmga</span></span>
+    </a>
+    <nav class="top-tabs" aria-label="Ish rejimi">
+      <button class="top-tab" id="tab-created-projects" style="display:inline-flex; align-items:center; gap:8px; color:#f3e8ff; border:1px solid rgba(168,85,247,0.5); background:linear-gradient(135deg, rgba(168,85,247,0.28), rgba(99,102,241,0.22)); font-weight:700; padding:6px 14px; border-radius:10px; cursor:pointer;" title="Yaratilgan barcha loyihalar va sahnalashtirish doskasi">
+        <span>📁 Yaratilgan loyihalar</span>
+        <span style="font-size:0.7rem; background:linear-gradient(135deg,#a855f7,#ec4899); color:#fff; padding:2px 8px; border-radius:99px; font-weight:800;" id="created-projects-count-badge">1 ta</span>
+      </button>
+      <button class="top-tab" id="tab-created-videos" style="display:inline-flex; align-items:center; gap:6px; color:#f59e0b; border-color:rgba(245,158,11,0.5); background:rgba(245,158,11,0.14); font-weight:700;" title="Oldin yaratilgan barcha videolar va filmlarni ko‘rish">
+        <span>🎬 Yaratilgan videolar</span>
+        <span style="font-size:0.68rem; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; padding:2px 7px; border-radius:99px; font-weight:800;" id="created-videos-badge">16 ta</span>
+      </button>
+      <button class="top-tab" id="tab-tts" style="display:inline-flex; align-items:center; gap:6px; color:#60a5fa; border-color:rgba(59,130,246,0.4); background:rgba(59,130,246,0.12);" title="Microsoft Neural TTS ovoz studiyasini ochish">
+        <span>🎙️ Ovoz (Neural TTS)</span>
+        <span style="font-size:0.65rem; background:linear-gradient(135deg,#2563eb,#3b82f6); color:#fff; padding:2px 6px; border-radius:99px; font-weight:800;">TTS</span>
+      </button>
+    </nav>
+    <div class="header-actions">
+      <div class="history-actions">
+        <button class="btn-icon" id="undo-btn" title="Orqaga (Ctrl+Z)" aria-label="Orqaga"><svg class="icon">
+            <use href="#i-undo" />
+          </svg></button>
+        <button class="btn-icon" id="redo-btn" title="Oldinga (Ctrl+Y)" aria-label="Oldinga"><svg class="icon">
+            <use href="#i-redo" />
+          </svg></button>
+      </div>
+      <button class="btn-secondary" id="new-scene-btn"><svg class="icon">
+          <use href="#i-plus" />
+        </svg><span>Yangi</span></button>
+      <button class="btn-secondary" id="open-image-gallery-btn" aria-haspopup="dialog"
+        aria-controls="image-gallery-dialog"><svg class="icon">
+          <use href="#i-library" />
+        </svg><span>Rasmlar</span><span class="gallery-count" id="image-gallery-count">0</span></button>
+      <details class="file-menu">
+        <summary class="btn-secondary">Loyiha <svg class="icon small">
+            <use href="#i-chevron" />
+          </svg></summary>
+        <div class="menu-popover">
+          <button id="save-current-image-btn">Joriy rasmni galereyaga saqlash</button>
+          <button id="save-json-btn">Loyihani saqlash <span>JSON</span></button>
+          <button id="load-json-btn">Loyihani ochish</button>
+          <button id="export-svg-btn">SVG yuklab olish</button>
+          <button id="export-video-menu-btn">Video (MP4) yuklab olish</button>
+          <button id="open-technical-btn">Texnik ma’lumotlar</button>
+        </div>
+      </details>
+      <input type="file" id="load-json-file" accept=".json" hidden />
+      <button class="btn-secondary" id="export-video-btn"
+        title="30 FPS silliq WebM multfilm video yuklab olish"><svg class="icon">
+          <use href="#i-spark" />
+        </svg><span>Video (WebM)</span></button>
+      <button class="btn-primary" id="export-png-btn"><svg class="icon">
+          <use href="#i-download" />
+        </svg><span>PNG</span></button>
+      <div class="theme-switch" role="group" aria-label="Interfeys rangi">
+        <button type="button" class="btn-icon" data-theme-choice="light" title="Yorug‘ rejim" aria-label="Yorug‘ rejim"
+          aria-pressed="true"><svg class="icon">
+            <use href="#i-sun" />
+          </svg></button>
+        <button type="button" class="btn-icon" data-theme-choice="dark" title="Qorong‘i rejim"
+          aria-label="Qorong‘i rejim" aria-pressed="false"><svg class="icon">
+            <use href="#i-moon" />
+          </svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div class="studio-panel" id="prompt-studio" data-library-open="true" data-inspector-open="true">
+      <button class="panel-scrim" aria-label="Yon panelni yopish" hidden></button>
+      <aside class="panel left library-panel" aria-label="Rasm kutubxonasi">
+        <div class="sidebar-heading">
+          <div>
+            <h2>Kutubxona</h2>
+            <p>Tanlang va sahnaga qo‘shing</p>
+          </div><span class="sidebar-mark"><svg class="icon">
+              <use href="#i-library" />
+            </svg></span>
+        </div>
+        <div id="asset-library-container"></div>
+        <p class="library-tip">Personajlar, buyumlar va manzaralarni qayta ishlating.</p>
+      </aside>
+
+      <section class="workspace" aria-label="Sahna va prompt">
+        <div class="canvas-toolbar">
+          <div class="toolbar-group">
+            <button class="btn-icon" id="library-toggle-btn" title="Kutubxonani ochish yoki yopish"
+              aria-label="Kutubxona" aria-pressed="true"><svg class="icon">
+                <use href="#i-library" />
+              </svg></button>
+            <span class="toolbar-divider"></span>
+            <label class="canvas-size-label" for="canvas-size-select">Sahna o‘lchami</label><select
+              id="canvas-size-select" class="canvas-size-select" aria-label="Sahna o‘lchami"></select><span
+              class="canvas-dimensions" id="canvas-dimensions">1280 × 720</span>
+            <button type="button" class="btn-secondary-sm" id="btn-return-storyboard" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(99,102,241,0.25)); border:1px solid #a855f7; color:#f3e8ff; font-weight:700; padding:4px 10px; border-radius:8px;" title="Loyihaning barcha kadrlar doskasiga qaytish">
+              <span>📋 Kadrlar Doskasi</span>
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn-icon" id="zoom-out-btn" title="Kichraytirish" aria-label="Kichraytirish"><svg
+                class="icon small">
+                <use href="#i-minus" />
+              </svg></button>
+            <output id="zoom-value" aria-live="polite">100%</output>
+            <button class="btn-icon" id="zoom-in-btn" title="Kattalashtirish" aria-label="Kattalashtirish"><svg
+                class="icon small">
+                <use href="#i-plus" />
+              </svg></button>
+            <button class="btn-secondary-sm" id="zoom-fit-btn" title="Ekranga sig‘dirish">Sig‘dirish</button>
+            <button class="btn-secondary-sm" id="zoom-100-btn" title="100% haqiqiy o‘lcham">100%</button>
+            <button class="btn-icon" id="canvas-maximize-btn" title="Kengaytirilgan ko‘rinish" aria-label="Kengaytirilgan ko‘rinish"><svg
+                class="icon small">
+                <use href="#i-expand" />
+              </svg></button>
+            <span class="toolbar-divider"></span>
+            <button class="btn-icon" id="inspector-toggle-btn" title="Tahrirlash panelini ochish yoki yopish"
+              aria-label="Tahrirlash paneli" aria-pressed="true"><svg class="icon">
+                <use href="#i-sliders" />
+              </svg></button>
+          </div>
+        </div>
+        <div class="canvas-surface" id="canvas-surface">
+          <div class="canvas-stage">
+            <div class="canvas-sheet">
+              <div class="canvas-frame" id="canvas-container"></div>
+              <div class="canvas-empty" id="canvas-empty">
+                <svg class="empty-illustration" viewBox="0 0 160 120" aria-hidden="true">
+                  <rect x="18" y="18" width="124" height="84" rx="12" fill="#faf8ff" stroke="#e6dcfa"
+                    stroke-dasharray="5 5" />
+                  <path d="M34 85h92" stroke="#e6dcfa" stroke-width="2" />
+                  <g stroke="#51465f" stroke-width="3" stroke-linecap="round" fill="white">
+                    <circle cx="80" cy="43" r="14" />
+                    <path d="M80 57v23 m0-15-21 9 m21-9 18-15 M80 80l-14 17 M80 80l14 17" />
+                    <path d="M74 46q6 5 12 0" stroke-width="2" />
+                  </g>
+                  <circle cx="75" cy="40" r="1.5" fill="#51465f" />
+                  <circle cx="85" cy="40" r="1.5" fill="#51465f" />
+                  <path d="m121 14 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#8b5cf6" />
+                </svg>
+                <h3>Tasavvuringiz shu yerda boshlanadi</h3>
+                <p>Sahnani pastda tasvirlang yoki<br />kutubxonadan personaj qo‘shing.</p>
+                <button class="btn-secondary-sm" id="focus-prompt-btn">Birinchi sahnani yozish <svg class="icon small">
+                    <use href="#i-arrow" />
+                  </svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="workspace-status"><span class="status-dot"></span><span class="ai-progress-spinner"
+            aria-hidden="true"></span><span id="canvas-status" role="status" aria-live="polite">Sahnani tasvirlang yoki
+            kutubxonadan tanlang.</span><span id="ai-generation-elapsed" aria-hidden="true" hidden></span><span
+            class="canvas-ratio">16:9</span></div>
+
+        <section class="prompt-composer" id="prompt-view" aria-label="Sahna yaratish">
+          <div class="composer-heading"><label for="scene-prompt">Qanday video yaratamiz?</label><span>O‘zbekcha yoki
+              inglizcha yozing</span></div>
+          <textarea id="scene-prompt" class="prompt-textarea" rows="2" spellcheck="false"
+            placeholder="Qanday video yaratamiz? Masalan: O'rmonda ajdarho bilan jang qilayotgan botir ritsar, tog'lar va qal'a..."></textarea>
+          <div class="composer-bottom">
+            <div class="composer-options">
+              <button class="engine-button" id="open-ai-settings-btn" title="AI va ulanish sozlamalari"
+                aria-haspopup="dialog"><span class="engine-dot"></span><span
+                  id="composer-engine-label">Qoidalar</span><svg class="icon small">
+                  <use href="#i-chevron" />
+                </svg></button>
+              <select id="composer-model-select" aria-label="AI modelini tanlash" hidden></select>
+              <details class="generation-mode-picker">
+                <summary class="option-button">Katalogdan tanlash <svg class="icon small">
+                    <use href="#i-chevron" />
+                  </svg></summary>
+                <div class="menu-popover"><button class="mode-btn active" data-mode="catalog">Katalogdan
+                    tanlash</button><button class="mode-btn" data-mode="ai-draw">AI chizsin · harakatli</button>
+                </div>
+              </details>
+              <span class="option-button storybook-style-label"
+                title="Barcha yangi sahnalar yagona chizish uslubida yaratiladi">Ertak uslubi · doimiy</span>
+              <details class="examples-menu">
+                <summary class="option-button">Namunalar <svg class="icon small">
+                    <use href="#i-chevron" />
+                  </svg></summary>
+                <div class="menu-popover"><button class="example-btn"
+                    data-prompt="Oldinda nayza ushlab turgan xursand qirol, uning orqasida sakkizta askar, o’ng tomonda qal’a, uzoqda tog’lar.">Qirol
+                    va askarlar</button><button class="example-btn"
+                    data-prompt="A happy scientist stands in a laboratory holding a flask.">Laboratoriyadagi
+                    olim</button><button class="example-btn"
+                    data-prompt="A fierce warrior attacks with a sword. Three soldiers run behind him on a battlefield.">Jang
+                    maydoni</button><button class="example-btn"
+                    data-prompt="A confident king stands proud. Six soldiers march behind him. Mountains fill the horizon.">Tog’lar
+                    orasidagi safar</button><button id="animated-sample-btn">Yulduzli tun · harakatli namuna</button>
+                </div>
+              </details>
+            </div>
+            <div class="prompt-actions">
+              <button class="btn-icon" id="clear-prompt-btn" title="Promptni tozalash" aria-label="Promptni tozalash">
+                <svg class="icon"><use href="#i-trash" /></svg>
+              </button>
+              <button type="button" class="btn-secondary" id="prompt-tts-btn" title="Ovoz berish (Microsoft TTS) panelini ochish" style="display:inline-flex; align-items:center; gap:5px; padding:7px 12px; font-size:0.85rem; font-weight:600; border-color:rgba(59,130,246,0.4); color:#60a5fa;">
+                🎙️ Ovoz
+              </button>
+              <button type="button" class="btn-secondary" id="btn-quick-new-project" title="Yangi video loyiha yaratish (kadrlar sonini tanlash)" style="display:inline-flex; align-items:center; gap:5px; padding:7px 12px; font-size:0.85rem; font-weight:700; border-color:rgba(168,85,247,0.4); color:#c084fc;">
+                ➕ Yangi Loyiha
+              </button>
+              <button type="button" class="btn-generate btn-generate-video" id="generate-video-btn" title="Ushbu kadrni yozilgan prompt bo‘yicha sahnalashtirish va yangilash (Ctrl+Enter)" style="background:linear-gradient(135deg, #a855f7, #6366f1); border-color:#c084fc; font-weight:800;">
+                <svg class="icon"><use href="#i-spark" /></svg><span id="generate-video-btn-label">✨ Kadrni Sahnalashtirish</span>
+              </button>
+              <button id="generate-btn" style="display:none;" aria-hidden="true"></button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="panel right inspector-sidebar" aria-label="Sahna tahriri">
+        <div class="inspector-tabs" role="tablist" aria-label="Tahrirlash bo‘limlari">
+          <button class="inspector-tab active" id="properties-tab" role="tab" aria-selected="true"
+            aria-controls="properties-view" tabindex="0">Xususiyatlar</button>
+          <button class="inspector-tab" id="rig-tab" role="tab" aria-selected="false"
+            aria-controls="rig-view" tabindex="-1">Bo‘g‘inlar (Rig)</button>
+          <button class="inspector-tab" id="layers-tab" role="tab" aria-selected="false"
+            aria-controls="layers-view" tabindex="-1">Qatlamlar <span id="layers-count">0</span></button>
+        </div>
+        <div id="properties-view" role="tabpanel" aria-labelledby="properties-tab">
+          <div id="inspector-container"></div>
+        </div>
+        <div id="rig-view" role="tabpanel" aria-labelledby="rig-tab" hidden>
+          <div id="pose-inspector-container"></div>
+        </div>
+        <div id="layers-view" role="tabpanel" aria-labelledby="layers-tab" hidden>
+          <p class="panel-desc">Elementni tanlang yoki ko‘rinishini o‘zgartiring.</p>
+          <div class="layers-list" id="layers-list"></div>
+        </div>
+        <p class="inspector-tip">Elementni rasm ustida sudrab ko‘chiring.</p>
+      </aside>
+    </div>
+
+    <!-- 📋 KADRLAR DOSKASI (STORYBOARD GRID - IMAGE 2 WORKSPACE) -->
+    <div id="storyboard-studio" class="hidden" style="display:none;"></div>
+
+    <div class="studio-panel hidden" id="manual-studio">
+
+      <!-- LEFT: Manual controls (original controls kept intact) -->
+      <aside class="panel left">
+        <div class="panel-section">
+          <div class="panel-title">Tafsilot darajasi</div>
+          <div class="level-grid">
+            <button class="level-btn" data-level="1">1</button>
+            <button class="level-btn" data-level="2">2</button>
+            <button class="level-btn active" data-level="3">3</button>
+            <button class="level-btn" data-level="4">4</button>
+            <button class="level-btn" data-level="5">5</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Tayyor sahnalar</div>
+          <div class="demo-grid">
+            <button class="demo-btn active" id="demo1-btn">Salomlashish</button>
+            <button class="demo-btn" id="demo2-btn">Yugurish</button>
+            <button class="demo-btn" id="demo3-btn">Qirol</button>
+            <button class="demo-btn" id="demo4-btn">Otliq jangchi</button>
+            <button class="demo-btn" id="demo5-btn">Olim</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Personaj</div>
+
+          <div class="control-group">
+            <label for="char-type-select">Personaj turi</label>
+            <select id="char-type-select">
+              <option value="sherlock">Sherlok Xolms (Detektiv)</option>
+              <option value="warrior">Ritsar (Jangchi)</option>
+              <option value="schoolgirl">Maktab O‘quvchisi (Qiz bola)</option>
+              <option value="schoolboy">Maktab O‘quvchisi (O‘g‘il bola)</option>
+              <option value="frost_zombie">Muz Zombi (Qor Murdasi)</option>
+              <option value="toxic_zombie">Toksik Zombi (Mutant)</option>
+              <option value="police_officer">Politsiya Xodimi</option>
+              <option value="trump">Donald Trump</option>
+              <option value="chef">Usta Oshpaz</option>
+              <option value="soldier">Harbiy Askar</option>
+              <option value="taxi_driver">Taksi Haydovchisi</option>
+              <option value="daydi">Daydi (Street Wanderer)</option>
+              <option value="noir_detective">Maxfiy Detektiv (Noir)</option>
+              <option value="scientist">Olim (Laboratoriya)</option>
+              <option value="zombie">Tirik Murda (Zombi)</option>
+              <option value="pirate">Qaroqchi (Pirate)</option>
+              <option value="king">Qirol (Shoh)</option>
+
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="pose-select">Personaj holati</label>
+            <select id="pose-select">
+              <option value="stand">Turish</option>
+              <option value="walk">Yurish</option>
+              <option value="run">Yugurish</option>
+              <option value="jump">Sakrash</option>
+              <option value="sit">O‘tirish</option>
+              <option value="wave">Qo‘l silkitish</option>
+              <option value="point">Ko‘rsatish</option>
+              <option value="scared">Qo‘rqish</option>
+              <option value="angry">Jahldor</option>
+              <option value="happy">Xursand</option>
+              <option value="celebrate">Bayram qilish</option>
+              <option value="attackSword">Hujum</option>
+              <option value="holdSpear">Nayza ushlash</option>
+              <option value="rideHorse">Ot minish</option>
+              <option value="scientistPose">Tajriba</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="expression-select">Yuz ifodasi</label>
+            <select id="expression-select">
+              <option value="neutral">Oddiy</option>
+              <option value="happy">Xursand</option>
+              <option value="laughing">Kulayotgan</option>
+              <option value="sad">Xafa</option>
+              <option value="angry">Jahldor</option>
+              <option value="scared">Qo‘rqish</option>
+              <option value="surprised">Hayron</option>
+              <option value="confident">Ishonchli</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Kiyim va buyumlar</div>
+
+          <div class="control-group">
+            <label for="clothes-select">Kiyim</label>
+            <select id="clothes-select">
+              <option value="none">Yo‘q</option>
+              <option value="shirt">Ko‘ylak va shim</option>
+              <option value="boots">Etik</option>
+              <option value="cape">Plash</option>
+              <option value="kingRobe">Qirol libosi</option>
+              <option value="armor">Sovut</option>
+              <option value="helmet">Dubulg‘a</option>
+              <option value="labCoat">Laboratoriya xalati</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="prop-select">Qo‘ldagi buyum</label>
+            <select id="prop-select">
+              <option value="none">Yo‘q</option>
+              <option value="sword">Qilich</option>
+              <option value="spear">Nayza</option>
+              <option value="shield">Qalqon</option>
+              <option value="flask">Kolba</option>
+              <option value="testTube">Probirka</option>
+              <option value="book">Kitob</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Manzara va uslub</div>
+
+          <div class="control-group">
+            <label for="bg-select">Fon</label>
+            <select id="bg-select">
+              <option value="grassField">Maysazor (Harakatli shamol)</option>
+              <option value="mountains">Tog‘lar (Harakatli yulduzlar)</option>
+              <option value="battlefield">Jang maydoni (Harakatli tutun)</option>
+              <option value="laboratory">Laboratoriya (Harakatli lampalar)</option>
+              <option value="room">Xona (Harakatli quyosh nurlari)</option>
+              <option value="classroom">Sinfxona (Maktab - soat va chang)</option>
+              <option value="arcticTundra">Qahraton Tundra (Muzlik & Qor bo‘roni)</option>
+              <option value="toxicZone">Toksik Zombi Hududi (Zaharli qaynash)</option>
+              <option value="londonStreet">Tumanli London Ko‘chasi (Miltillovchi fonar)</option>
+              <option value="castleHall">Qasr Taxt Zali (Miltillovchi mash’alalar)</option>
+              <option value="policeCity">Tungi Politsiya Shahri (Politsiya chiroqlari)</option>
+              <option value="neonHighway">Neon Magistral (Kiber avtomobillar)</option>
+              <option value="chefKitchen">Restoran Oshxonasi (Qaynayotgan bug‘lar)</option>
+              <option value="militaryCamp">Harbiy Baza (Aylanuvchi projektor)</option>
+              <option value="quantumLab">Kvant Ilmiy Markazi (Lazer va zarrachalar)</option>
+              <option value="streetAlley">Tungi Tor Ko‘cha (Miltillovchi neon)</option>
+              <option value="ovalOffice">Oq Uy Oval Kabineti (Hilpirayotgan bayroq)</option>
+              <option value="pirateCove">Qaroqchilar Kemasi & Tungi Dengiz</option>
+              <option value="white">Oddiy Oq Fon</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Rasm uslubi</label>
+            <div class="style-grid">
+              <button class="style-btn active" data-style="clean">Sodda</button>
+              <button class="style-btn" data-style="ink">Siyoh</button>
+              <button class="style-btn" data-style="cartoon">Multfilm</button>
+              <button class="style-btn" data-style="pencil">Qalam</button>
+              <button class="style-btn" data-style="storybook">Ertak illyustratsiyasi</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: Manual canvas -->
+      <section class="canvas-viewport">
+        <div class="canvas-frame" id="canvas-container-manual"></div>
+        <div class="canvas-tip">Personajni sudrab ko‘chiring</div>
+      </section>
+
+      <!-- RIGHT: Transform panel -->
+      <aside class="panel right">
+        <div class="panel-section">
+          <div class="panel-title">Joylashuv</div>
+
+          <div class="control-group">
+            <label>Gorizontal joylashuv</label>
+            <div class="range-container">
+              <input type="range" id="pos-x" min="0" max="1280" value="640" />
+              <span class="val-badge" id="pos-x-val">640</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Vertikal joylashuv</label>
+            <div class="range-container">
+              <input type="range" id="pos-y" min="0" max="720" value="450" />
+              <span class="val-badge" id="pos-y-val">450</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>O‘lcham</label>
+            <div class="range-container">
+              <input type="range" id="scale" min="0.5" max="3.0" step="0.1" value="1.0" />
+              <span class="val-badge" id="scale-val">1.0</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Burilish</label>
+            <div class="range-container">
+              <input type="range" id="rotation" min="-180" max="180" step="5" value="0" />
+              <span class="val-badge" id="rotation-val">0°</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="flip-x" /> Akslantirish
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Chiziq va ranglar</div>
+
+          <div class="control-group">
+            <label>Chiziq qalinligi</label>
+            <div class="range-container">
+              <input type="range" id="line-width" min="1" max="10" step="0.5" value="3" />
+              <span class="val-badge" id="line-width-val">3</span>
+            </div>
+          </div>
+
+          <div class="color-picker-row">
+            <label>Chiziq rangi</label>
+            <input type="color" id="stroke-color" value="#000000" />
+          </div>
+
+          <div class="color-picker-row">
+            <label>Ichki rang</label>
+            <input type="color" id="fill-color" value="#ffffff" />
+          </div>
+        </div>
+
+        <details class="manual-json">
+          <summary>Sahna kodi (JSON)</summary>
+          <div class="panel-section">
+            <div class="panel-title">
+              <span>Sahna JSON</span>
+              <button class="btn-secondary" id="apply-json-btn"
+                style="padding:2px 8px; font-size:0.75rem;">Qo‘llash</button>
+            </div>
+            <textarea class="json-textarea" id="json-viewer" aria-label="Qo‘lda tahrirlash sahnasi JSON"
+              spellcheck="false"></textarea>
+          </div>
+        </details>
+
+        <div class="panel-section" style="flex-direction: row; gap:8px;">
+          <button class="btn-secondary" id="randomize-btn" style="flex:1;">Tasodifiy</button>
+          <button class="btn-secondary" id="reset-btn" style="flex:1;">Qaytarish</button>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <dialog id="image-gallery-dialog" class="studio-dialog image-gallery-dialog" aria-labelledby="image-gallery-title">
+    <div class="dialog-heading">
+      <div>
+        <h2 id="image-gallery-title">Saqlangan rasmlar</h2>
+        <p>Rasmlar ushbu brauzerda saqlanadi. Tahrirlash uchun rasmni ish maydoniga ochib, tavsifini o‘zgartirib qayta
+          yarating.</p>
+      </div><button class="btn-icon" data-close-dialog aria-label="Galereyani yopish"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div id="image-gallery-status" class="gallery-status" role="status"></div>
+    <div id="image-gallery-grid" class="image-gallery-grid"></div>
+  </dialog>
+  <dialog id="ai-settings-dialog" class="studio-dialog" aria-labelledby="settings-dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <h2 id="settings-dialog-title">AI sozlamalari</h2>
+        <p>Sahna yaratish usulini tanlang</p>
+      </div><button class="btn-icon" data-close-dialog aria-label="Sozlamalarni yopish"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div id="ai-settings-container"></div>
+  </dialog>
+  <dialog id="video-gallery-dialog" class="studio-dialog video-gallery-dialog" aria-labelledby="video-gallery-title" style="max-width:1120px; width:95%; border-radius:14px; border:1px solid #334155; background:#0b1120; color:#f8fafc; box-shadow:0 25px 50px -12px rgba(0,0,0,0.75); padding:20px;">
+    <div class="dialog-heading" style="border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
+      <div>
+        <h2 id="video-gallery-title" style="display:flex; align-items:center; gap:8px;">
+          <span>🎬 Yaratilgan Videolar Studiyasi</span>
+          <span style="font-size:0.7rem; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; padding:2px 8px; border-radius:99px; font-weight:800;">16 TA VIDEO</span>
+        </h2>
+        <p style="color:#94a3b8; font-size:0.85rem; margin:3px 0 0 0;">Oldin yaratilgan to‘liq filmlar, 60fps kadrlar seriyasi va animatsiya kliplarini tomosha qilish va yuklab olish</p>
+      </div><button class="btn-icon" data-close-dialog aria-label="Videolar galereyasini yopish"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div id="video-gallery-container"></div>
+  </dialog>
+  <dialog id="tts-dialog" class="studio-dialog tts-dialog" aria-labelledby="tts-dialog-title" style="max-width:720px; width:95%; border-radius:12px; border:1px solid #334155; background:#0b1120; color:#f8fafc; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7);">
+    <div class="dialog-heading" style="border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:12px;">
+      <div>
+        <h2 id="tts-dialog-title" style="display:flex; align-items:center; gap:8px;">
+          <span>🎙️ Hayol Ovoz Studiyasi (Microsoft Edge Neural TTS)</span>
+        </h2>
+        <p style="color:#94a3b8; font-size:0.85rem; margin:2px 0 0 0;">Microsoft Edge Neural ovozlar orqali personajga tez va emotsiyali gapirtiring</p>
+      </div><button class="btn-icon" data-close-dialog aria-label="Ovoz panelini yopish"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div id="tts-container"></div>
+  </dialog>
+  <dialog id="projects-gallery-dialog" class="studio-dialog projects-gallery-dialog" aria-labelledby="projects-gallery-title" style="max-width:1160px; width:95%; border-radius:16px; border:1px solid #334155; background:#0b1120; color:#f8fafc; box-shadow:0 25px 50px -12px rgba(0,0,0,0.8); padding:0; overflow:hidden;">
+    <div id="projects-gallery-container"></div>
+  </dialog>
+  <dialog id="technical-dialog" class="studio-dialog technical-dialog" aria-labelledby="technical-dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <h2 id="technical-dialog-title">Texnik ma’lumotlar</h2>
+        <p>Sahna tuzilishi va tahlil natijalari</p>
+      </div><button class="btn-icon" data-close-dialog aria-label="Texnik ma’lumotlarni yopish"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div class="panel-section">
+      <div class="panel-title">Sahna JSON <button class="btn-secondary-sm" id="copy-json-btn">Nusxalash</button></div>
+      <textarea class="json-textarea" id="scene-json-out" readonly spellcheck="false"
+        aria-label="Sahna JSON"></textarea>
+    </div>
+    <div class="panel-title debug-heading">Tahlil <button class="btn-secondary-sm" id="toggle-debug-btn"
+        aria-expanded="false">Ko‘rsatish</button></div>
+    <div class="debug-block" id="debug-block" style="display:none;">
+      <div class="debug-section">
+        <div class="debug-label">Prompt tahlili</div>
+        <pre class="debug-pre" id="debug-intent">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Topilgan elementlar</div>
+        <pre class="debug-pre" id="debug-matched">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Muqobil elementlar</div>
+        <pre class="debug-pre" id="debug-fallback">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Yaratilgan elementlar</div>
+        <pre class="debug-pre" id="debug-generated">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Topilmagan elementlar</div>
+        <pre class="debug-pre" id="debug-missing">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Sahna tuzilishi</div>
+        <pre class="debug-pre" id="debug-scene">—</pre>
+      </div>
+      <div class="debug-section">
+        <div class="debug-label">Izohlar</div>
+        <pre class="debug-pre" id="debug-notes">—</pre>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="projects-gallery-dialog" class="studio-dialog projects-gallery-dialog" aria-labelledby="projects-gallery-title" style="max-width:1160px; width:95%; border-radius:16px; border:1px solid #334155; background:#0b1120; color:#f8fafc; box-shadow:0 25px 50px -12px rgba(0,0,0,0.8); padding:0; overflow:hidden;">
+    <div id="projects-gallery-container"></div>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

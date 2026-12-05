@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detektiv kanal – Opening</title>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--ink:#e8e6df;--red:#c1121f;--amber:#f2b705;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:"Courier New",ui-monospace,monospace}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}
+.stage{width:min(100%,1100px);aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+input,button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #3a4260;background:#12162a;color:var(--ink)}
+button{background:var(--red);border-color:var(--red);cursor:pointer;font-weight:700}
+.sil{fill:#030409;stroke:#3a4678;stroke-width:2}
+.ttext{font:900 120px Impact,'Arial Black',sans-serif;letter-spacing:6px;text-anchor:middle}
+@keyframes flick{0%,100%{opacity:.75}40%{opacity:.1}60%{opacity:.8}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(760px)}}
+@keyframes unb{from{opacity:1}to{opacity:0}}
+@keyframes fl{0%{opacity:0}8%{opacity:.9}20%{opacity:.1}32%{opacity:.7}100%{opacity:0}}
+@keyframes lamp{0%,100%{opacity:.85}45%{opacity:.85}50%{opacity:.25}55%{opacity:.95}}
+@keyframes rise{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{opacity:0;transform:rotate(-14deg)}20%{opacity:.9}100%{opacity:.9;transform:rotate(34deg)}}
+@keyframes beamout{to{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+@keyframes tinL{from{transform:translateX(-1700px)}to{transform:none}}
+@keyframes tinR{from{transform:translateX(1700px)}to{transform:none}}
+@keyframes tout{from{opacity:1}to{opacity:0;transform:translateY(-260px)}}
+@keyframes slam{from{opacity:0;transform:scale(2.4)}to{opacity:1;transform:scale(1)}}
+@keyframes gl{0%,92%{transform:translate(0)}93%{transform:translate(-7px,2px)}95%{transform:translate(6px,-2px)}97%{transform:translate(-3px,0)}100%{transform:translate(0)}}
+@keyframes mag{0%{opacity:0;transform:translateX(-200px)}15%,85%{opacity:1}100%{opacity:0;transform:translateX(1300px)}}
+.blk,.flash,.beam,.det,.chalk>*,.mark,.t1,.t2,.ttl,.und,.tag,.mg{opacity:0}
+.blk{opacity:1}
+.chalk>*{opacity:1;stroke-dasharray:1;stroke-dashoffset:1}
+.und{opacity:1;stroke-dasharray:1;stroke-dashoffset:1}
+.t1{transform:translateX(-1700px);opacity:1}
+.t2{transform:translateX(1700px);opacity:1}
+.ttl{transform-origin:640px 360px}
+.play .rain line{animation:fall .8s linear infinite}
+.play .blk{animation:unb 1s .1s both}
+.play .flash{animation:fl 1.2s .9s both}
+.play .lamp{animation:lamp 3s 1s infinite}
+.play .det{animation:rise 1.2s 1.4s both}
+.play .beam{animation:sweep 2.4s 2.6s ease-in-out both,beamout .6s 6.4s forwards}
+.play .chalk>*{animation:draw 1.6s 3.8s ease-out forwards}
+.play .mark{animation:pop .3s 5.3s both}
+.play .t1{animation:tinL .7s 5s cubic-bezier(.2,.8,.2,1) both,tout .5s 6.6s ease-in forwards}
+.play .t2{animation:tinR .7s 5.25s cubic-bezier(.2,.8,.2,1) both,tout .5s 6.6s ease-in forwards}
+.play .ttl{animation:slam .5s 6.7s cubic-bezier(.2,1.6,.3,1) both}
+.play .gl1,.play .gl2{animation:gl 2.4s 7.4s steps(1) infinite}
+.play .gl2{animation-delay:7.6s}
+.play .und{animation:draw .6s 7.3s ease-out forwards}
+.play .tag{animation:pop .8s 7.9s both}
+.play .mg{animation:mag 2.2s 7.6s ease-in-out both}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080c1a"/><stop offset="1" stop-color="#2a1524"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#f2b705" stop-opacity=".55"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#7f95ff" stop-opacity=".25"/><stop offset="1" stop-color="#7f95ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b705" stop-opacity=".3"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></linearGradient>
+<linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0"><stop offset="0" stop-color="#fff4cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff4cf" stop-opacity=".08"/></linearGradient>
+<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<circle cx="230" cy="130" r="120" fill="url(#halo)"/><circle cx="230" cy="130" r="48" fill="#d9dbe6" opacity=".85"/>
+<g id="city"></g>
+<rect y="600" width="1280" height="120" fill="#08090e"/>
+<ellipse cx="1105" cy="670" rx="100" ry="14" fill="#f2b705" opacity=".2"/>
+<g class="lamp" opacity=".85"><circle cx="1105" cy="238" r="130" fill="url(#glow)"/><polygon points="1105,246 1030,600 1180,600" fill="url(#cone)"/></g>
+<path d="M1135 600V248Q1135 232 1112 232H1096" stroke="#05060a" stroke-width="9" fill="none"/>
+<ellipse cx="300" cy="470" rx="170" ry="190" fill="url(#halo)"/>
+<g class="chalk" fill="none" stroke="#f1f1ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<circle pathLength="1" cx="560" cy="650" r="20"/><path pathLength="1" d="M582 650H740"/>
+<path pathLength="1" d="M620 650L640 622L682 612"/><path pathLength="1" d="M620 650L650 684L692 694"/>
+<path pathLength="1" d="M740 650L800 636L850 640"/><path pathLength="1" d="M740 650L805 672L860 688"/>
+</g>
+<g class="mark"><polygon points="880,690 920,690 912,662 888,662" fill="#f2b705"/><text x="900" y="686" font-size="20" font-weight="700" text-anchor="middle" fill="#111">1</text></g>
+<g transform="translate(300 600)"><g class="det">
+<rect class="sil" x="-38" y="-34" width="28" height="34"/><rect class="sil" x="10" y="-34" width="28" height="34"/>
+<path class="sil" d="M-34-250L34-250L64-205L72-30L-72-30L-64-205Z"/>
+<path d="M48-215L112-196" stroke="#030409" stroke-width="22" stroke-linecap="round"/>
+<rect x="106" y="-206" width="26" height="14" rx="3" fill="#2a2d3a"/>
+<circle class="sil" cx="0" cy="-276" r="24"/>
+<ellipse class="sil" cx="0" cy="-292" rx="50" ry="9"/>
+<path class="sil" d="M-28-292L-24-328Q0-336 24-328L28-292Z"/>
+<circle cx="26" cy="-268" r="3" fill="#ff5a1f" style="animation:flick 1.2s infinite"/>
+</g></g>
+<g transform="translate(412 405)"><g class="beam"><polygon points="0,-8 800,-170 800,150 0,8" fill="url(#bm)"/></g></g>
+<g class="rain" id="rain"></g>
+<g transform="rotate(-8 640 360)"><g class="t1"><rect x="-100" y="300" width="1500" height="56" fill="#f2b705"/><text id="tp1" x="0" y="338" font-size="26" font-weight="700" fill="#111" textLength="1400" lengthAdjust="spacing"></text></g></g>
+<g transform="rotate(6 640 360)"><g class="t2"><rect x="-100" y="400" width="1500" height="56" fill="#f2b705"/><text id="tp2" x="0" y="438" font-size="26" font-weight="700" fill="#111" textLength="1400" lengthAdjust="spacing"></text></g></g>
+<g class="ttl">
+<text class="ttext gl1" x="640" y="360" fill="#ff1e3c" opacity=".7"></text>
+<text class="ttext gl2" x="640" y="360" fill="#19e3ff" opacity=".6"></text>
+<text class="ttext" id="tm" x="640" y="360" fill="#e8e6df"></text>
+</g>
+<line class="und" pathLength="1" x1="340" y1="398" x2="940" y2="398" stroke="#c1121f" stroke-width="6"/>
+<text class="tag" id="tag" x="640" y="450" font-size="26" letter-spacing="8" text-anchor="middle" fill="#f2b705"></text>
+<g transform="translate(0 340)"><g class="mg"><circle cx="0" cy="0" r="72" fill="#ffffff10" stroke="#d9d4c0" stroke-width="10"/><path d="M52 52L112 112" stroke="#6b4a2b" stroke-width="16" stroke-linecap="round"/></g></g>
+<rect class="flash" width="1280" height="720" fill="#dfe6ff"/>
+<rect width="1280" height="720" fill="url(#vg)"/>
+<rect class="blk" width="1280" height="720" fill="#000"/>
+</svg>
+</div>
+<div class="ctl">
+<input id="name" value="NOIR CASES" maxlength="24" aria-label="Kanal nomi">
+<input id="tg" value="HAR BIR JINOYAT IZ QOLDIRADI" maxlength="40" aria-label="Shior" size="30">
+<button id="go">▶ Ovoz bilan ijro</button>
+</div>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const mk=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const city=$('#city');let x=-20;
+while(x<1300){const w=70+rnd()*90|0,h=140+rnd()*260|0;
+mk(city,'rect',{x,y:600-h,width:w,height:h+10,fill:'#0f1424'});
+for(let wy=600-h+16;wy<570;wy+=26)for(let wx=x+10;wx<x+w-14;wx+=22)if(rnd()<.14){
+const r=mk(city,'rect',{x:wx,y:wy,width:8,height:12,fill:'#f2b705',opacity:.75});
+r.style.animation='flick '+(2+rnd()*4)+'s '+rnd()*3+'s infinite'}
+x+=w+4}
+const rain=$('#rain');
+for(let i=0;i<110;i++){const X=rnd()*1300|0,l=mk(rain,'line',{x1:X,y1:0,x2:X-6,y2:22,stroke:'#b8c4ff','stroke-opacity':.25+rnd()*.3});
+l.style.animationDuration=.5+rnd()*.5+'s';l.style.animationDelay=rnd()+'s'}
+const tp='JINOYAT JOYI • KIRISH MUMKIN EMAS • JINOYAT JOYI • KIRISH MUMKIN EMAS • JINOYAT JOYI';
+$('#tp1').textContent=$('#tp2').textContent=tp;
+let ac=null;
+function sound(){
+ac=new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,g=ac.createGain();g.gain.value=.8;g.connect(ac.destination);
+const nb=d=>{const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b};
+const noise=(at,d,ty,f,v0,v1,to)=>{const s=ac.createBufferSource();s.buffer=nb(d);const fl=ac.createBiquadFilter();fl.type=ty;fl.frequency.setValueAtTime(f,t+at);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+at+d);const e=ac.createGain();e.gain.setValueAtTime(v0,t+at);e.gain.exponentialRampToValueAtTime(v1,t+at+d);s.connect(fl);fl.connect(e);e.connect(g);s.start(t+at)};
+const osc=(at,d,ty,f0,f1,v)=>{const o=ac.createOscillator(),e=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t+at);o.frequency.exponentialRampToValueAtTime(f1,t+at+d);e.gain.setValueAtTime(v,t+at);e.gain.exponentialRampToValueAtTime(.001,t+at+d);o.connect(e);e.connect(g);o.start(t+at);o.stop(t+at+d)};
+noise(0,13,'highpass',3000,.06,.06);
+noise(.9,2.5,'lowpass',400,.9,.001,60);
+osc(.2,6.5,'sawtooth',50,75,.06);
+noise(5,.5,'bandpass',500,.25,.01,4000);noise(5.25,.5,'bandpass',500,.25,.01,4000);
+osc(6.7,1.4,'sine',110,32,.9);noise(6.7,.8,'lowpass',250,.7,.001);
+osc(7.9,1.4,'triangle',880,880,.1)}
+function play(snd){
+const st=$('#stage');st.classList.remove('play');void st.getBoundingClientRect();
+const n=($('#name').value||'DETEKTIV').toUpperCase();
+document.querySelectorAll('.ttext').forEach(e=>{e.textContent=n;e.style.fontSize=Math.min(130,980/(n.length*.62))+'px'});
+$('#tag').textContent=$('#tg').value.toUpperCase();
+if(ac){ac.close().catch(()=>{});ac=null}
+st.classList.add('play');if(snd)sound()}
+$('#go').onclick=()=>play(true);
+$('#name').oninput=$('#tg').oninput=()=>play(false);
+play(false);
+</script>
+</body>
+</html>

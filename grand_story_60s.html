@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qahramonlar Afsonasi — 60 Soniyalik Grand Hikoya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060813;
+      --bg-surface: #0f1527;
+      --bg-card: rgba(22, 30, 52, 0.7);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-glow: rgba(251, 191, 36, 0.35);
+      --accent-gold: #fbbf24;
+      --accent-amber: #f59e0b;
+      --accent-blue: #38bdf8;
+      --accent-crimson: #f43f5e;
+      --accent-emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #151d38 0%, #060813 65%);
+      color: var(--text-main);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+    }
+
+    /* Top App Header */
+    header.movie-header {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+    }
+
+    .brand-titles h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-titles p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-pill {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--accent-gold);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-action.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border: none;
+      color: #000;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+    }
+    .btn-action.gold:hover {
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    /* Main Player Stage Container */
+    .player-container {
+      width: 100%;
+      max-width: 1280px;
+      background: #000;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(251, 191, 36, 0.12);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-viewport {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .stage-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      transition: opacity 0.4s ease;
+    }
+
+    .video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    /* Subtitle Overlay */
+    .subtitle-overlay {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(10, 15, 30, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 14px;
+      padding: 14px 28px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.85), 0 0 25px rgba(251, 191, 36, 0.25);
+      backdrop-filter: blur(12px);
+      z-index: 50;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle-overlay .act-tag {
+      color: var(--accent-gold);
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Player Controls Bar */
+    .controls-bar {
+      background: rgba(15, 21, 39, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(16px);
+      z-index: 60;
+    }
+
+    /* Timeline Slider */
+    .timeline-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .timeline-track-container {
+      position: relative;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      cursor: pointer;
+      overflow: visible;
+    }
+
+    .timeline-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #38bdf8);
+      border-radius: 6px;
+      width: 0%;
+      position: relative;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+      transition: width 0.1s linear;
+    }
+
+    .timeline-handle {
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* Chapter markers on timeline */
+    .act-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0 2px;
+    }
+
+    /* Primary Control Buttons */
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .left-controls, .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ctrl {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ctrl:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.06);
+    }
+
+    .btn-ctrl.play-btn {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      color: #000;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+    }
+
+    .btn-ctrl.play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.6);
+    }
+
+    .time-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.5px;
+    }
+
+    .view-mode-toggle {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2px;
+    }
+
+    .view-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-mode-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    /* Act Cards Grid */
+    .acts-grid {
+      width: 100%;
+      max-width: 1280px;
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .act-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .act-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 20px rgba(251, 191, 36, 0.15);
+    }
+
+    .act-card.active {
+      border-color: var(--accent-gold);
+      background: rgba(30, 42, 74, 0.85);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.3);
+    }
+
+    .act-card.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .act-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .act-num {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+    }
+
+    .act-dur {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .act-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .act-chars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .char-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .act-card.active .char-tag {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.3);
+      color: #fef08a;
+    }
+
+    /* Cast Showcase Footer */
+    .cast-section {
+      width: 100%;
+      max-width: 1280px;
+      margin-top: 40px;
+      background: rgba(15, 21, 39, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .cast-section h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .cast-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cast-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cast-emoji {
+      font-size: 22px;
+    }
+
+    .cast-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .cast-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .subtitle-overlay {
+        font-size: 15px;
+        padding: 10px 16px;
+        bottom: 12px;
+      }
+      .brand-titles h1 {
+        font-size: 19px;
+      }
+      .controls-bar {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="movie-header">
+    <div class="brand">
+      <div class="brand-icon">🎬</div>
+      <div class="brand-titles">
+        <h1>Qahramonlar Afsonasi — 60 Soniyalik Grand Hikoya</h1>
+        <p>Prezident Trump, Politsiya, Detektiv, Taksi Haydovchisi, Daydi, Olim, Oshpaz, Jangchi & Ajdaho</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="badge-pill" id="activeActBadge">
+        <span>🎬</span> <span id="badgeText">1-Qism (00:00 - 00:12)</span>
+      </div>
+      <a href="grand_story_60s.mp4" download="grand_story_60s.mp4" class="btn-action gold" id="downloadBtn">
+        <span>💾</span> MP4 Videoni Yuklab Olish
+      </a>
+    </div>
+  </header>
+
+  <!-- Cinema Player -->
+  <div class="player-container">
+    <div class="stage-viewport" id="viewport">
+      <!-- Live Interactive Scene Frame -->
+      <iframe class="stage-iframe" id="sceneFrame" src="story-video/scenes/s01_city_night.html" allow="autoplay"></iframe>
+      
+      <!-- Video Element for MP4 playback -->
+      <video class="video-element" id="videoElement" src="grand_story_60s.mp4" playsinline preload="auto"></video>
+
+      <!-- Subtitle Bar -->
+      <div class="subtitle-overlay" id="subtitleOverlay">
+        <span class="act-tag" id="subActTag">1-Qism: Tungi Megapolis va Sirli Xarita</span>
+        <span id="subText">Tungi megapolis shahrida taksi haydovchisi mijoz kutayotganda, ko‘chada yurgan donishmand daydi kutilmaganda yerda yotgan sirli xaritani topib oldi!</span>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <!-- Progress Bar -->
+      <div class="timeline-wrapper">
+        <div class="timeline-track-container" id="timelineTrack">
+          <div class="timeline-progress" id="timelineProgress">
+            <div class="timeline-handle"></div>
+          </div>
+          <!-- Act Markers -->
+          <div class="act-marker" style="left: 20%;"></div>
+          <div class="act-marker" style="left: 40%;"></div>
+          <div class="act-marker" style="left: 60%;"></div>
+          <div class="act-marker" style="left: 80%;"></div>
+        </div>
+        <div class="timeline-labels">
+          <span>00:00 (1. Megapolis)</span>
+          <span>00:12 (2. Detektiv)</span>
+          <span>00:24 (3. Laboratoriya)</span>
+          <span>00:36 (4. Trump Oq Uy)</span>
+          <span>00:48 (5. Final)</span>
+          <span>01:00</span>
+        </div>
+      </div>
+
+      <!-- Button Controls -->
+      <div class="controls-row">
+        <div class="left-controls">
+          <button class="btn-ctrl" id="rewindBtn" title="5 soniya orqaga">↺ 5s</button>
+          <button class="btn-ctrl play-btn" id="playBtn" title="Ijro / Pauza">▶</button>
+          <button class="btn-ctrl" id="forwardBtn" title="5 soniya oldinga">5s ↻</button>
+          <button class="btn-ctrl" id="restartBtn" title="Boshidan">⏮</button>
+          <div class="time-display" id="timeDisplay">00:00 / 01:00</div>
+        </div>
+
+        <div class="right-controls">
+          <div class="view-mode-toggle">
+            <button class="view-mode-btn active" id="modeLiveBtn">🎨 Jonli SVG Rejim</button>
+            <button class="view-mode-btn" id="modeVideoBtn">📹 MP4 Video Rejim</button>
+          </div>
+          <button class="btn-ctrl" id="voiceToggleBtn" title="Ovozli rivoyat (TTS) Yoqish/O'chirish">🔊</button>
+          <button class="btn-ctrl" id="fullscreenBtn" title="To'liq ekran">⛶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Acts Grid -->
+  <div class="acts-grid" id="actsGrid">
+    <div class="act-card active" data-act="0" data-time="0">
+      <div class="act-header">
+        <span class="act-num">1-QISM</span>
+        <span class="act-dur">00:00 - 00:12</span>
+      </div>
+      <h3>Tungi Megapolis va Sirli Xarita</h3>
+      <div class="act-chars">
+        <span class="char-tag">🚕 Taksi Haydovchisi</span>
+        <span class="char-tag">📜 Donishmand Daydi</span>
+        <span class="char-tag">🌃 Megapolis</span>
+      </div>
+    </div>
+
+    <div class="act-card" data-act="1" data-time="12">
+      <div class="act-header">
+        <span class="act-num">2-QISM</span>
+        <span class="act-dur">00:12 - 00:24</span>
+      </div>
+      <h3>Politsiya Patruli va Detektiv</h3>
+      <div class="act-chars">
+        <span class="char-tag">👮 Politsiya Xodimi</span>
+        <span class="char-tag">🕵️ Maxfiy Detektiv</span>
+        <span class="char-tag">🚨 Sirena Chiroqlari</span>
+      </div>
+    </div>
+
+    <div class="act-card" data-act="2" data-time="24">
+      <div class="act-header">
+        <span class="act-num">3-QISM</span>
+        <span class="act-dur">00:24 - 00:36</span>
+      </div>
+      <h3>Maxfiy Laboratoriya va Ziyofat</h3>
+      <div class="act-chars">
+        <span class="char-tag">🔬 Dono Olim</span>
+        <span class="char-tag">👨‍🍳 Mohir Oshpaz</span>
+        <span class="char-tag">⚡ Energiya Kolbalari</span>
+      </div>
+    </div>
+
+    <div class="act-card" data-act="3" data-time="36">
+      <div class="act-header">
+        <span class="act-num">4-QISM</span>
+        <span class="act-dur">00:36 - 00:48</span>
+      </div>
+      <h3>Oq Uy va Prezident Donald Trump</h3>
+      <div class="act-chars">
+        <span class="char-tag">🇺🇸 Donald Trump</span>
+        <span class="char-tag">🏛️ Oval Xonasi</span>
+        <span class="char-tag">✍️ Tarixiy Farmon</span>
+      </div>
+    </div>
+
+    <div class="act-card" data-act="4" data-time="48">
+      <div class="act-header">
+        <span class="act-num">5-QISM</span>
+        <span class="act-dur">00:48 - 01:00</span>
+      </div>
+      <h3>Afsonaviy Yakun va Ajdaho</h3>
+      <div class="act-chars">
+        <span class="char-tag">🐉 Oltin Ajdaho</span>
+        <span class="char-tag">⚔️ Botir Jangchi</span>
+        <span class="char-tag">🎆 Mushakbozlik</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cast Showcase -->
+  <section class="cast-section">
+    <h2><span>🌟</span> Ushbu 1 Daqiqalik Hikoyada Ishtirok Etgan Barcha Qahramonlar:</h2>
+    <div class="cast-list">
+      <div class="cast-chip">
+        <span class="cast-emoji">🇺🇸</span>
+        <div class="cast-info">
+          <h4>Prezident Donald Trump</h4>
+          <p>Oltin sochlar, ko‘k kostyum, qizil galstuk, tarixiy farmon va thumbs-up</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">👮</span>
+        <div class="cast-info">
+          <h4>Politsiya Xodimi</h4>
+          <p>To‘q ko‘k patrul kiyimi, nishon, yelkada ratsiya va ogohlantiruvchi hushtak</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">🕵️</span>
+        <div class="cast-info">
+          <h4>Maxfiy Detektiv</h4>
+          <p>Klassik plash, fedora shlyapa, kattalashtiruvchi shisha va maxfiy hujjatlar</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">🚕</span>
+        <div class="cast-info">
+          <h4>Taksi Haydovchisi</h4>
+          <p>Qo‘lida moshina kaliti va issiq qahva stakani, Nyu-York sariq taksisi</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">📜</span>
+        <div class="cast-info">
+          <h4>Donishmand Daydi</h4>
+          <p>Yamoqli iliq palto, oq soqol, sirli qadimiy xarita egasi</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">🔬</span>
+        <div class="cast-info">
+          <h4>Dono Olim</h4>
+          <p>Oq laboratoriya xalati, himoya ko‘zoynagi, reaksiyali sehrli kolba</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">👨‍🍳</span>
+        <div class="cast-info">
+          <h4>Mohir Oshpaz</h4>
+          <p>Baland oq qalpoq, oshpazlik fartugi, qovurilayotgan tansiq taom</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">⚔️</span>
+        <div class="cast-info">
+          <h4>Botir Jangchi</h4>
+          <p>Yaltiroq sovut, qilich va qalqon bilan qurollangan afsonaviy bahodir</p>
+        </div>
+      </div>
+      <div class="cast-chip">
+        <span class="cast-emoji">🐉</span>
+        <div class="cast-info">
+          <h4>Qudratli Ajdaho</h4>
+          <p>Qanotlarini qoqib osmonda parvoz qiluvchi ulug‘vor do‘stona maxluq</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ========================================================================
+    // 60-SECOND CINEMATIC ENGINE
+    // ========================================================================
+    const ACTS = [
+      {
+        id: 0,
+        startTime: 0,
+        endTime: 12,
+        title: "1-Qism: Tungi Megapolis va Sirli Xarita",
+        text: "Tungi megapolis shahrida taksi haydovchisi mijoz kutayotganda, ko‘chada yurgan donishmand daydi kutilmaganda yerda yotgan sirli xaritani topib oldi!",
+        html: "story-video/scenes/s01_city_night.html"
+      },
+      {
+        id: 1,
+        startTime: 12,
+        endTime: 24,
+        title: "2-Qism: Politsiya Patruli va Maxfiy Detektiv Tergovi",
+        text: "Patrul politsiyasi va Maxfiy Detektiv darhol yetib keldi. \"Bu oddiy qog‘oz emas, bu shahar ostidagi afsonaviy xazina xaritasi!\" — dedi detektiv.",
+        html: "story-video/scenes/s02_police_noir.html"
+      },
+      {
+        id: 2,
+        startTime: 24,
+        endTime: 36,
+        title: "3-Qism: Maxfiy Laboratoriya va Oshpazning Ziyofati",
+        text: "Xarita olimning laboratoriyasiga keltirildi. Olim kimyoviy sirni yechib yangi energiya kashf qildi, mohir oshpaz esa qahramonlarni shohona taom bilan quvvatlantirdi!",
+        html: "story-video/scenes/s03_lab_chef.html"
+      },
+      {
+        id: 3,
+        startTime: 36,
+        endTime: 48,
+        title: "4-Qism: Oq Uy va Prezident Donald Trump Nutqi",
+        text: "Prezident Donald Trump minbarga chiqib qat‘iy nutq so‘zladi: \"Bu buyuk qahramonlar ittifoqi! Biz shaharni va butun dunyoni yana buyuk qilamiz, believe me!\"",
+        html: "story-video/scenes/s04_trump_whitehouse.html"
+      },
+      {
+        id: 4,
+        startTime: 48,
+        endTime: 60,
+        title: "5-Qism: Afsonaviy Yakun — Qahramonlar va Ajdaho Birlashuvi",
+        text: "Va nihoyat barcha qahramonlar birlashdi! Qudratli ajdaho do‘stga aylandi, shahar uzra bayramona mushaklar chaqnadi. Buyuk ertak davom etadi!",
+        html: "story-video/scenes/s05_grand_finale.html"
+      }
+    ];
+
+    const TOTAL_DURATION = 60.0;
+    let currentTime = 0.0;
+    let isPlaying = false;
+    let currentActIndex = -1;
+    let lastTimestamp = null;
+    let animFrameId = null;
+    let voiceEnabled = true;
+    let isVideoMode = false;
+
+    // Elements
+    const sceneFrame = document.getElementById('sceneFrame');
+    const videoElement = document.getElementById('videoElement');
+    const playBtn = document.getElementById('playBtn');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const timelineTrack = document.getElementById('timelineTrack');
+    const timelineProgress = document.getElementById('timelineProgress');
+    const subtitleOverlay = document.getElementById('subtitleOverlay');
+    const subActTag = document.getElementById('subActTag');
+    const subText = document.getElementById('subText');
+    const badgeText = document.getElementById('badgeText');
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const modeLiveBtn = document.getElementById('modeLiveBtn');
+    const modeVideoBtn = document.getElementById('modeVideoBtn');
+    const actCards = document.querySelectorAll('.act-card');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getActForTime(t) {
+      if (t >= 60) return ACTS[4];
+      return ACTS.find(a => t >= a.startTime && t < a.endTime) || ACTS[0];
+    }
+
+    function speakText(text) {
+      if (!voiceEnabled || !window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function switchAct(newIndex) {
+      if (newIndex === currentActIndex) return;
+      currentActIndex = newIndex;
+      const act = ACTS[newIndex];
+
+      // Update frame source in live mode
+      if (!isVideoMode) {
+        sceneFrame.style.opacity = '0.4';
+        setTimeout(() => {
+          sceneFrame.src = act.html;
+          sceneFrame.onload = () => {
+            sceneFrame.style.opacity = '1';
+          };
+        }, 80);
+      }
+
+      // Update subtitles
+      subActTag.textContent = act.title;
+      subText.textContent = act.text;
+      badgeText.textContent = `${act.id + 1}-Qism (${formatTime(act.startTime)} - ${formatTime(act.endTime)})`;
+
+      // Update card active states
+      actCards.forEach((c, idx) => {
+        c.classList.toggle('active', idx === newIndex);
+      });
+
+      // Narration speech
+      if (isPlaying) {
+        speakText(act.text);
+      }
+    }
+
+    function updateTimeline(time) {
+      currentTime = Math.max(0, Math.min(TOTAL_DURATION, time));
+      const pct = (currentTime / TOTAL_DURATION) * 100;
+      timelineProgress.style.width = `${pct}%`;
+      timeDisplay.textContent = `${formatTime(currentTime)} / 01:00`;
+
+      const targetAct = getActForTime(currentTime);
+      if (targetAct && targetAct.id !== currentActIndex) {
+        switchAct(targetAct.id);
+      }
+    }
+
+    function tick(timestamp) {
+      if (!isPlaying) return;
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      if (isVideoMode) {
+        currentTime = videoElement.currentTime;
+        updateTimeline(currentTime);
+        if (videoElement.ended || currentTime >= TOTAL_DURATION) {
+          pause();
+          currentTime = TOTAL_DURATION;
+          updateTimeline(TOTAL_DURATION);
+          return;
+        }
+      } else {
+        currentTime += delta;
+        if (currentTime >= TOTAL_DURATION) {
+          pause();
+          currentTime = TOTAL_DURATION;
+          updateTimeline(TOTAL_DURATION);
+          return;
+        }
+        updateTimeline(currentTime);
+      }
+
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = 0;
+      }
+      isPlaying = true;
+      playBtn.textContent = '⏸';
+      playBtn.title = 'Pauza';
+      lastTimestamp = null;
+
+      if (isVideoMode) {
+        videoElement.currentTime = currentTime;
+        videoElement.play().catch(() => {});
+      } else {
+        const act = ACTS[currentActIndex >= 0 ? currentActIndex : 0];
+        speakText(act.text);
+      }
+
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      isPlaying = false;
+      playBtn.textContent = '▶';
+      playBtn.title = 'Ijro';
+      lastTimestamp = null;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (isVideoMode) {
+        videoElement.pause();
+      }
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function seekTo(time) {
+      updateTimeline(time);
+      if (isVideoMode) {
+        videoElement.currentTime = time;
+      }
+    }
+
+    // Event Listeners
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) pause();
+      else play();
+    });
+
+    rewindBtn.addEventListener('click', () => {
+      seekTo(currentTime - 5);
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      seekTo(currentTime + 5);
+    });
+
+    restartBtn.addEventListener('click', () => {
+      seekTo(0);
+      if (!isPlaying) play();
+    });
+
+    timelineTrack.addEventListener('click', (e) => {
+      const rect = timelineTrack.getBoundingClientRect();
+      const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      seekTo(pos * TOTAL_DURATION);
+    });
+
+    actCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const t = parseFloat(card.dataset.time || 0);
+        seekTo(t);
+        if (!isPlaying) play();
+      });
+    });
+
+    voiceToggleBtn.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      voiceToggleBtn.textContent = voiceEnabled ? '🔊' : '🔇';
+      if (!voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      const vp = document.getElementById('viewport');
+      if (!document.fullscreenElement) {
+        vp.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // View Mode Toggle (Live SVG vs MP4 Video)
+    modeLiveBtn.addEventListener('click', () => {
+      if (!isVideoMode) return;
+      isVideoMode = false;
+      modeLiveBtn.classList.add('active');
+      modeVideoBtn.classList.remove('active');
+      videoElement.style.display = 'none';
+      sceneFrame.style.display = 'block';
+      videoElement.pause();
+      switchAct(getActForTime(currentTime).id);
+    });
+
+    modeVideoBtn.addEventListener('click', () => {
+      if (isVideoMode) return;
+      isVideoMode = true;
+      modeVideoBtn.classList.add('active');
+      modeLiveBtn.classList.remove('active');
+      sceneFrame.style.display = 'none';
+      videoElement.style.display = 'block';
+      videoElement.currentTime = currentTime;
+      if (isPlaying) videoElement.play().catch(() => {});
+    });
+
+    // Spacebar play/pause
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        if (isPlaying) pause();
+        else play();
+      }
+    });
+
+    // Initialize Act 0
+    switchAct(0);
+    updateTimeline(0);
+  </script>
+</body>
+</html>

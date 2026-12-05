@@ -1,0 +1,8 @@
+YANGILANGAN DETALLI PERSONAJLAR
+
+Ko‘rish: personajlar.png ni oching. personajlar.svg brauzerda ham ochiladi.
+
+KOD: catalog.ts va render.ts — TypeScript fayllari. Media Player bilan ochilmaydi. Ular loyiha ichidagi core/types, core/skeleton, poses/poseRegistry va props/propRegistry modullariga tayanadi.
+
+Qo‘shildi: yuz soyasi, ko‘z yaltirashi, soch tolalari, soqol va yosh chiziqlari; kasbga mos kiyimlar, cho‘ntak, radio, nishon, xizmat kamari, ID kartasi, qo‘l soati, barmoqlar, oyoq kiyim detallari va sviter naqshlari.
+TypeScript hamda 2560 poza/ifoda/akslantirish kombinatsiyasi tekshirildi.

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2-Qism: Politsiya Patruli va Maxfiy Detektiv Tergovi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    }
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .stage > svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .subtitle-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(10, 15, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      letter-spacing: 0.3px;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-timer {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      font-weight: 700;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene-badge">🎬 2-Qism: Politsiya Patruli va Maxfiy Detektiv Tergovi</div>
+    <div class="scene-timer">12.0s</div>
+    <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Night City Crossroad -->
+      <linearGradient id="s2_bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#020617"/>
+        <stop offset="50%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+
+      <!-- Red Police Strobe -->
+      <radialGradient id="s2_redStrobe" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95"/>
+        <stop offset="40%" stop-color="#dc2626" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#991b1b" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Blue Police Strobe -->
+      <radialGradient id="s2_blueStrobe" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+        <stop offset="40%" stop-color="#0284c7" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <style>
+      @keyframes s2_red_flash { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; } }
+      @keyframes s2_blue_flash { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.1; } }
+      @keyframes s2_police_command { 0%, 100% { transform: translate(450px, 490px) rotate(-1deg); } 50% { transform: translate(450px, 485px) rotate(1deg); } }
+      @keyframes s2_noir_investigate { 0%, 100% { transform: translate(820px, 490px) rotate(1deg); } 50% { transform: translate(820px, 486px) rotate(-1deg); } }
+      @keyframes s2_badge_glint { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.3); } }
+      @keyframes s2_camera_push { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+
+      .s2-cam { animation: s2_camera_push 12s ease-in-out infinite alternate; }
+      .s2-strobe-r { animation: s2_red_flash 0.8s infinite; }
+      .s2-strobe-b { animation: s2_blue_flash 0.8s infinite; }
+      .s2-cop { animation: s2_police_command 3s ease-in-out infinite; }
+      .s2-det { animation: s2_noir_investigate 3.2s ease-in-out infinite; }
+      .s2-glint { transform-origin: center; animation: s2_badge_glint 2s ease-in-out infinite; }
+    </style>
+
+    <g class="s2-cam">
+      <rect width="1280" height="720" fill="url(#s2_bg)"/>
+
+      <!-- Police Beacon Strobes across background -->
+      <circle class="s2-strobe-r" cx="250" cy="300" r="420" fill="url(#s2_redStrobe)"/>
+      <circle class="s2-strobe-b" cx="1020" cy="300" r="420" fill="url(#s2_blueStrobe)"/>
+
+      <!-- Precinct Walls & Crossroad Buildings -->
+      <g fill="#0b1120">
+        <rect x="0" y="100" width="300" height="480"/>
+        <rect x="980" y="120" width="300" height="460"/>
+        <rect x="300" y="220" width="680" height="360" fill="#0f172a"/>
+      </g>
+      <!-- Neon Police Sign -->
+      <g transform="translate(640, 200)">
+        <rect x="-140" y="-20" width="280" height="40" rx="8" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+        <text x="0" y="6" font-size="20" font-family="sans-serif" font-weight="900" fill="#38bdf8" text-anchor="middle" letter-spacing="4">POLICE PRECINCT</text>
+      </g>
+
+      <!-- Road & Barrier Tape -->
+      <rect x="0" y="550" width="1280" height="170" fill="#090d16"/>
+      <line x1="0" y1="550" x2="1280" y2="550" stroke="#f8fafc" stroke-width="6"/>
+
+      <!-- Police Barricades (Striped yellow/black) -->
+      <g transform="translate(180, 500)">
+        <rect x="0" y="0" width="160" height="50" rx="4" fill="#fbbf24" stroke="#18181b" stroke-width="3"/>
+        <path d="M20,0 L0,50 M60,0 L40,50 M100,0 L80,50 M140,0 L120,50" stroke="#18181b" stroke-width="12"/>
+        <rect x="25" y="50" width="10" height="40" fill="#334155"/>
+        <rect x="125" y="50" width="10" height="40" fill="#334155"/>
+        <!-- Flashing Beacon light on barrier -->
+        <circle cx="80" cy="-10" r="14" fill="#ef4444" class="s2-strobe-r"/>
+      </g>
+      <g transform="translate(940, 500)">
+        <rect x="0" y="0" width="160" height="50" rx="4" fill="#fbbf24" stroke="#18181b" stroke-width="3"/>
+        <path d="M20,0 L0,50 M60,0 L40,50 M100,0 L80,50 M140,0 L120,50" stroke="#18181b" stroke-width="12"/>
+        <rect x="25" y="50" width="10" height="40" fill="#334155"/>
+        <rect x="125" y="50" width="10" height="40" fill="#334155"/>
+        <circle cx="80" cy="-10" r="14" fill="#38bdf8" class="s2-strobe-b"/>
+      </g>
+
+      <!-- CHARACTER 1: POLITSIYA XODIMI (Left, commanding pose) -->
+      <g class="s2-cop" transform="translate(450, 490) scale(0.98)">
+        
+    <g id="s2_police_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Politsiya formasi to'q ko'k gradienti (Midnight Law Enforcement Navy) -->
+        <linearGradient id="s2_police_uniformNavy" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e3a8a"/>
+          <stop offset="50%" stop-color="#172554"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+
+        <!-- Furajka soyaboni va charm to'q qora gradienti (Patent Leather Shine) -->
+        <linearGradient id="s2_police_patentLeather" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3f3f46"/>
+          <stop offset="40%" stop-color="#18181b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+
+        <!-- Sayqallangan oltin nishon gradienti (Official Gold Shield Badge) -->
+        <linearGradient id="s2_police_goldBadge" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="30%" stop-color="#f59e0b"/>
+          <stop offset="70%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </linearGradient>
+
+        <!-- Zanglamas po'lat kishanlar gradienti (Chrome Steel Handcuffs) -->
+        <linearGradient id="s2_police_chromeSteel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="30%" stop-color="#e2e8f0"/>
+          <stop offset="70%" stop-color="#94a3b8"/>
+          <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+
+        <!-- Taktik rezina dubinka gradienti (Tactical Police Baton) -->
+        <linearGradient id="s2_police_batonGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#27272a"/>
+          <stop offset="50%" stop-color="#18181b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+
+        <!-- Taktik xizmat kamari (Heavy Duty Tactical Nylon/Leather) -->
+        <linearGradient id="s2_police_dutyBelt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#27272a"/>
+          <stop offset="60%" stop-color="#18181b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+
+        <!-- Ofitser teri rangi (Disciplined, fresh officer complexion) -->
+        <linearGradient id="s2_police_officerSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffedd5"/>
+          <stop offset="50%" stop-color="#fed7aa"/>
+          <stop offset="100%" stop-color="#fba76a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Forma shimi va taktik patrul etiklari) -->
+      <g id="s2_police_legL" transform="translate(-16, 0)">
+        <!-- Son qismi: To'q ko'k forma matosi -->
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+        <!-- Yon chok / qora aksent tasmasi (Side seam piping) -->
+        <line x1="-8" y1="4" x2="-7" y2="92" stroke="#090d16" stroke-width="1.8"/>
+        <!-- Tizza qopqog'i -->
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+
+        <g id="s2_police_shinL" transform="translate(0, 95)">
+          <!-- Boldir qismi -->
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+          <line x1="-7" y1="4" x2="-6" y2="85" stroke="#090d16" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="11" fill="#0f172a"/>
+
+          <g id="s2_police_footL" transform="translate(0, 95)">
+            <!-- Politsiya taktik botinkasi (Polished black tactical combat boot) -->
+            <path d="M-12,-8 L11,-8 L26,10 L24,18 L-13,18 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <!-- Qalin protektorli taglik (Rugged tread sole) -->
+            <rect x="-14" y="14" width="40" height="4.5" rx="1.5" fill="#18181b"/>
+            <!-- Botinka iplari (Laces) -->
+            <line x1="2" y1="-4" x2="10" y2="-4" stroke="#52525b" stroke-width="1.2"/>
+            <line x1="4" y1="0" x2="12" y2="0" stroke="#52525b" stroke-width="1.2"/>
+            <line x1="6" y1="4" x2="14" y2="4" stroke="#52525b" stroke-width="1.2"/>
+            <!-- Burundagi yaltirash (Toe cap shine) -->
+            <path d="M14,6 Q21,8 22,12" stroke="#71717a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s2_police_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+        <line x1="8" y1="4" x2="7" y2="92" stroke="#090d16" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+
+        <g id="s2_police_shinR" transform="translate(0, 95)">
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+          <line x1="7" y1="4" x2="6" y2="85" stroke="#090d16" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="11" fill="#0f172a"/>
+
+          <g id="s2_police_footR" transform="translate(0, 95)">
+            <path d="M-12,-8 L11,-8 L26,10 L24,18 L-13,18 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-14" y="14" width="40" height="4.5" rx="1.5" fill="#18181b"/>
+            <line x1="2" y1="-4" x2="10" y2="-4" stroke="#52525b" stroke-width="1.2"/>
+            <line x1="4" y1="0" x2="12" y2="0" stroke="#52525b" stroke-width="1.2"/>
+            <line x1="6" y1="4" x2="14" y2="4" stroke="#52525b" stroke-width="1.2"/>
+            <path d="M14,6 Q21,8 22,12" stroke="#71717a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. GAVDA: FORMA KO'YLAGI, POGONLAR, OLTIN NISHON, TAKTIK KAMAR VA BODIKAMERA -->
+      <g id="s2_police_torso" transform="translate(0, 0)">
+
+        <!-- 3a. CHAP QO'L (PO'LAT KISHANLAR BILAN) -->
+        <g id="s2_police_armL" transform="translate(-24, -110)">
+          <!-- Yelka bo'g'ini -->
+          <circle cx="0" cy="0" r="13" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+          <!-- Forma yengi -->
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+
+          <!-- Politsiya shevroni (Police Emblem Shoulder Patch) -->
+          <g transform="translate(-8, 22)">
+            <path d="M0,0 L12,0 L12,12 Q6,17 0,12 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="1"/>
+            <text x="6" y="6" font-size="3.5" font-family="sans-serif" font-weight="900" fill="#fef08a" text-anchor="middle">POLICE</text>
+            <polygon points="6,7 7,9 9,9 7.5,10.5 8,12.5 6,11.5 4,12.5 4.5,10.5 3,9 5,9" fill="#f59e0b"/>
+          </g>
+
+          <g id="s2_police_forearmL" transform="translate(0, 70)">
+            <!-- Tirsak -->
+            <circle cx="0" cy="0" r="10" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.2"/>
+            <!-- Quyi yeng / bilak -->
+            <path d="M-10,0 L10,0 L8.5,58 L-8.5,58 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+            <!-- Forma manjeti -->
+            <rect x="-9.5" y="52" width="19" height="8" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+            <!-- Taktik soat (Black Tactical Duty Watch) -->
+            <rect x="-10.5" y="44" width="21" height="6" rx="1.5" fill="#09090b"/>
+            <rect x="-4.5" y="43" width="9" height="8" rx="2" fill="#18181b" stroke="#38bdf8" stroke-width="0.8"/>
+            <circle cx="0" cy="47" r="1" fill="#38bdf8"/>
+
+            <g id="s2_police_wristL" transform="translate(0, 70)">
+              <!-- Kaft -->
+              <circle cx="0" cy="0" r="7" fill="url(#s2_police_officerSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s2_police_officerSkin)"/>
+
+              <!-- PROP: SAYQALLANGAN PO'LAT KISHANLAR (CHROME STEEL HANDCUFFS) -->
+              <g id="s2_police_propL" transform="translate(0, 10)">
+                <!-- 1-halqa (Yuqori kishan) -->
+                <circle cx="-1" cy="6" r="11" fill="none" stroke="url(#s2_police_chromeSteel)" stroke-width="3"/>
+                <circle cx="-1" cy="6" r="7.5" fill="none" stroke="#334155" stroke-width="0.8"/>
+                <!-- Tishli mexanizm bloki (Ratchet lock case) -->
+                <rect x="5" y="1" width="6" height="10" rx="1.5" fill="#475569" stroke="#1e293b" stroke-width="0.8"/>
+                <circle cx="8" cy="6" r="1.2" fill="#0f172a"/> <!-- Kalit teshigi -->
+
+                <!-- Zanjir halqalari (Connecting Chain Links) -->
+                <ellipse cx="-1" cy="20" rx="3.5" ry="5.5" fill="none" stroke="url(#s2_police_chromeSteel)" stroke-width="2.2"/>
+                <ellipse cx="-1" cy="28" rx="3" ry="5" fill="none" stroke="url(#s2_police_chromeSteel)" stroke-width="2.2"/>
+
+                <!-- 2-halqa (Pastki osilgan kishan) -->
+                <circle cx="-1" cy="42" r="11" fill="none" stroke="url(#s2_police_chromeSteel)" stroke-width="3"/>
+                <circle cx="-1" cy="42" r="7.5" fill="none" stroke="#334155" stroke-width="0.8"/>
+                <rect x="-11" y="37" width="6" height="10" rx="1.5" fill="#475569" stroke="#1e293b" stroke-width="0.8"/>
+                <circle cx="-8" cy="42" r="1.2" fill="#0f172a"/>
+
+                <!-- Metall yaltirash aksenti -->
+                <path d="M-8,1 Q-1,-3 6,1" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M-8,37 Q-1,33 6,37" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. ASOSIY GAVDA (TORSO SILUETI) -->
+        <g id="s2_police_torsoBody">
+          <!-- Forma ko'ylagi foni -->
+          <path d="M-28,-115 L28,-115 L22,-5 L-22,-5 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+
+          <!-- Ko'ylak yoqasi (Crisp police uniform collar) -->
+          <polygon points="-16,-115 -7,-92 0,-110 7,-92 16,-115" fill="#172554" stroke="#090d16" stroke-width="1.5"/>
+          <line x1="0" y1="-110" x2="0" y2="-5" stroke="#090d16" stroke-width="1.5"/>
+
+          <!-- Chap va o'ng ko'krak cho'ntaklari (Pleated uniform pockets with buttons) -->
+          <!-- Chap cho'ntak (Nishon ostida) -->
+          <g transform="translate(-18, -82)">
+            <rect x="0" y="0" width="14" height="18" rx="1.5" fill="#172554" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M0,0 L7,4 L14,0 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>
+            <circle cx="7" cy="6" r="1.4" fill="#cbd5e1"/>
+            <!-- Qalam (Pocket pen) -->
+            <line x1="12" y1="-4" x2="12" y2="2" stroke="#e2e8f0" stroke-width="1.2"/>
+          </g>
+
+          <!-- O'ng cho'ntak (Nameplate ostida) -->
+          <g transform="translate(4, -82)">
+            <rect x="0" y="0" width="14" height="18" rx="1.5" fill="#172554" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M0,0 L7,4 L14,0 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>
+            <circle cx="7" cy="6" r="1.4" fill="#cbd5e1"/>
+          </g>
+
+          <!-- RASMIY OLTIN NISHON (OFFICIAL GOLD SHIELD BADGE ON LEFT CHEST) -->
+          <g transform="translate(-15, -96)">
+            <!-- Qalqon shaklidagi nishon konturi -->
+            <path d="M0,0 L12,0 L12,10 Q6,16 0,10 Z" fill="url(#s2_police_goldBadge)" stroke="#b45309" stroke-width="1.2"/>
+            <!-- Ichki qirralar -->
+            <path d="M1.5,1.5 L10.5,1.5 L10.5,9 Q6,14 1.5,9 Z" fill="none" stroke="#fef08a" stroke-width="0.6"/>
+            <!-- 7-burchakli politsiya yulduzi -->
+            <polygon points="6,3 7.2,5.5 10,5.8 8,7.8 8.5,10.5 6,9.2 3.5,10.5 4,7.8 2,5.8 4.8,5.5" fill="#fef08a" stroke="#b45309" stroke-width="0.4"/>
+            <circle cx="6" cy="7.2" r="1.2" fill="#1e3a8a"/>
+          </g>
+
+          <!-- ISMNOMA / NAMEPLATE (RIGHT CHEST) -->
+          <g transform="translate(5, -93)">
+            <rect x="0" y="0" width="13" height="4.5" rx="0.8" fill="#09090b" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="6.5" y="3.4" font-size="2.6" font-family="sans-serif" font-weight="900" fill="#fef08a" text-anchor="middle">OFFICER</text>
+          </g>
+
+          <!-- AXON BODY-CAM (KO'KRAKDAGI XIZMAT BODIKAMERASI) -->
+          <g transform="translate(-3.5, -74)">
+            <rect x="0" y="0" width="7" height="10" rx="1.5" fill="#18181b" stroke="#09090b" stroke-width="1"/>
+            <!-- Kamera linzasi -->
+            <circle cx="3.5" cy="3.8" r="2.2" fill="#09090b" stroke="#38bdf8" stroke-width="0.6"/>
+            <circle cx="3.5" cy="3.8" r="1" fill="#0284c7"/>
+            <!-- Qizil holat indikatori (Yoniq/yozmoqda - Recording LED) -->
+            <circle cx="5.2" cy="7.5" r="0.8" fill="#ef4444"/>
+          </g>
+
+          <!-- Forma tugmalari (Polished silver uniform buttons) -->
+          <circle cx="0" cy="-55" r="1.6" fill="#e2e8f0" stroke="#475569" stroke-width="0.6"/>
+          <circle cx="0" cy="-38" r="1.6" fill="#e2e8f0" stroke="#475569" stroke-width="0.6"/>
+          <circle cx="0" cy="-22" r="1.6" fill="#e2e8f0" stroke="#475569" stroke-width="0.6"/>
+
+          <!-- YELKA POGONLARI (SHOULDER EPAULETS WITH GOLD SNAP BUTTONS) -->
+          <path d="M-28,-115 L-15,-113 L-13,-108 L-26,-107 Z" fill="#0f172a" stroke="#090d16" stroke-width="1.2"/>
+          <circle cx="-16" cy="-110" r="1.4" fill="#f59e0b"/>
+          <path d="M28,-115 L15,-113 L13,-108 L26,-107 Z" fill="#0f172a" stroke="#090d16" stroke-width="1.2"/>
+          <circle cx="16" cy="-110" r="1.4" fill="#f59e0b"/>
+
+          <!-- TAKTIK XIZMAT KAMARI (DUTY UTILITY BELT) -->
+          <g transform="translate(0, -6)">
+            <!-- Kamar asosi -->
+            <rect x="-24" y="-12" width="48" height="13" rx="2" fill="url(#s2_police_dutyBelt)" stroke="#09090b" stroke-width="1.5"/>
+            <!-- Katta sayqallangan po'lat to'qa (Duty Buckle) -->
+            <rect x="-6.5" y="-13" width="13" height="15" rx="2.5" fill="url(#s2_police_chromeSteel)" stroke="#334155" stroke-width="1.2"/>
+            <rect x="-3" y="-9.5" width="6" height="8" rx="1.5" fill="#09090b"/>
+            <!-- O'ng tomonda: Ratsiya g'ilofi va antenna (Radio Holster) -->
+            <rect x="13" y="-17" width="8" height="16" rx="2" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+            <line x1="19" y1="-17" x2="20" y2="-32" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="15" cy="-13" r="1.2" fill="#22c55e"/> <!-- Yashil quvvat chirog'i -->
+            <!-- Chap tomonda: Qo'shimcha o'qdon va kishan g'ilofi -->
+            <rect x="-22" y="-15" width="8" height="15" rx="2" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+            <rect x="-12" y="-14" width="4" height="14" rx="1" fill="#18181b" stroke="#27272a" stroke-width="0.8"/>
+          </g>
+        </g>
+
+        <!-- 3c. BOSH VA POLIKSIYA FURAJKASI (HEAD & PEAKED SERVICE CAP) -->
+        <g id="s2_police_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-7" y="0" width="14" height="20" fill="url(#s2_police_officerSkin)" stroke="#9a3412" stroke-width="0.8"/>
+
+          <!-- Yuz asosi (Head silhouette) -->
+          <path d="M-18,-24 C-18,-42 18,-42 18,-24 C18,-6 14,8 0,10 C-14,8 -18,-6 -18,-24 Z" fill="url(#s2_police_officerSkin)" stroke="#c2410c" stroke-width="1.2"/>
+
+          <!-- Quloqlar va ratsiya quloqchini (Ears & Comms Earpiece) -->
+          <circle cx="-18" cy="-12" r="4.5" fill="url(#s2_police_officerSkin)" stroke="#c2410c" stroke-width="0.8"/>
+          <circle cx="18" cy="-12" r="4.5" fill="url(#s2_police_officerSkin)" stroke="#c2410c" stroke-width="0.8"/>
+          <!-- Quloqchin simi (Acoustic radio coiled wire to collar) -->
+          <circle cx="-17" cy="-12" r="2.2" fill="#f8fafc" stroke="#64748b" stroke-width="0.6"/>
+          <path d="M-17,-10 Q-15,4 -8,18" stroke="#f8fafc" stroke-width="0.9" fill="none"/>
+
+          <!-- Qoshlar (Disciplined, confident officer brows) -->
+          <path d="M-13,-18 Q-8,-23 -3,-19" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M3,-19 Q8,-23 13,-18" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+          <!-- Ko'zlar (Sharp, observant eyes) -->
+          <ellipse cx="-8" cy="-12" rx="4" ry="3" fill="#ffffff" stroke="#1c1917" stroke-width="1"/>
+          <circle cx="-7.5" cy="-12" r="2" fill="#1e3a8a"/>
+          <circle cx="-7" cy="-13" r="0.8" fill="#ffffff"/>
+
+          <ellipse cx="8" cy="-12" rx="4" ry="3" fill="#ffffff" stroke="#1c1917" stroke-width="1"/>
+          <circle cx="8.5" cy="-12" r="2" fill="#1e3a8a"/>
+          <circle cx="9" cy="-13" r="0.8" fill="#ffffff"/>
+
+          <!-- Burun -->
+          <path d="M0,-16 L2,-6 L-2,-4" stroke="#c2410c" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- LIP-SYNC / JAG' (MOVABLE JAW FOR SPEECH) -->
+          <g id="s2_police_jaw" transform="translate(0, 0)">
+            <!-- Og'iz chizig'i -->
+            <path d="M-6,2 Q0,6 6,2" stroke="#9a3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M-4,3 Q0,6 4,3" fill="#881337"/>
+            <rect x="-2" y="2" width="4" height="1.8" rx="0.5" fill="#ffffff"/>
+            <!-- Qat'iy iyak (Strong officer chin) -->
+            <path d="M-3,7 Q0,9 3,7" stroke="#c2410c" stroke-width="1" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- POLIKSIYA FURAJKASI (PEAKED SERVICE CAP / POLICE HAT) -->
+          <g id="s2_police_hat" transform="translate(0, -22)">
+            <!-- Furajkaning keng tepa qismi (Navy Blue Crown) -->
+            <path d="M-26,-18 L26,-18 L29,-3 C29,4 20,6 0,6 C-20,6 -29,4 -29,-3 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.8"/>
+            <!-- Oq/oltin jiyak (Crown trim piping) -->
+            <path d="M-26,-18 Q0,-22 26,-18" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+
+            <!-- Furajka bandi (Patent leather cap band) -->
+            <path d="M-24,-4 L24,-4 L22,4 L-22,4 Z" fill="#09090b" stroke="#18181b" stroke-width="1.2"/>
+            <!-- Oltin o'rilgan tasma (Braided gold chin strap) -->
+            <path d="M-22,0 Q0,4 22,0" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="3,1"/>
+            <!-- Yon tomondagi oltin tugmachalar -->
+            <circle cx="-21" cy="0" r="2.2" fill="#fbbf24" stroke="#b45309" stroke-width="0.8"/>
+            <circle cx="21" cy="0" r="2.2" fill="#fbbf24" stroke="#b45309" stroke-width="0.8"/>
+
+            <!-- QORA SAYQALLANGAN SOYABON (PATENT LEATHER VISOR WITH SPECULAR HIGHLIGHT) -->
+            <path d="M-22,4 C-22,4 -16,15 0,15 C16,15 22,4 22,4 C14,8 0,9 -22,4 Z" fill="url(#s2_police_patentLeather)" stroke="#09090b" stroke-width="1.5"/>
+            <!-- Visor yaltirash chizig'i -->
+            <path d="M-15,8 Q0,13 15,8" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.75" stroke-linecap="round"/>
+
+            <!-- FURAJKA MARKAZIDAGI OLTIN POLIKSIYA NISHONI (CAP STAR BADGE) -->
+            <g transform="translate(0, -9)">
+              <!-- 8 burchakli nishon yulduzi -->
+              <polygon points="0,-10 2.5,-3 9.5,-3 4,1 6,8 0,4 -6,8 -4,1 -9.5,-3 -2.5,-3" fill="url(#s2_police_goldBadge)" stroke="#b45309" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="3.2" fill="#1e3a8a" stroke="#fbbf24" stroke-width="0.8"/>
+              <text x="0" y="1.2" font-size="3" font-family="sans-serif" font-weight="900" fill="#fef08a" text-anchor="middle">★</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: TAKTIK POLIKSIYA DUBINKASI BILAN) -->
+        <g id="s2_police_armR" transform="translate(24, -110)">
+          <!-- Yelka bo'g'ini -->
+          <circle cx="0" cy="0" r="13" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+
+          <!-- O'ng yelkadagi shevron (Right arm chevron patch) -->
+          <g transform="translate(-4, 22)">
+            <path d="M0,0 L12,0 L12,12 Q6,17 0,12 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="1"/>
+            <text x="6" y="6" font-size="3.5" font-family="sans-serif" font-weight="900" fill="#fef08a" text-anchor="middle">POLICE</text>
+            <polygon points="6,7 7,9 9,9 7.5,10.5 8,12.5 6,11.5 4,12.5 4.5,10.5 3,9 5,9" fill="#f59e0b"/>
+          </g>
+
+          <g id="s2_police_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="10" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.2"/>
+            <path d="M-10,0 L10,0 L8.5,58 L-8.5,58 Z" fill="url(#s2_police_uniformNavy)" stroke="#090d16" stroke-width="1.5"/>
+            <rect x="-9.5" y="52" width="19" height="8" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+            <g id="s2_police_wristR" transform="translate(0, 70)">
+              <!-- Kaft -->
+              <circle cx="0" cy="0" r="7" fill="url(#s2_police_officerSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s2_police_officerSkin)"/>
+
+              <!-- PROP: TAKTIK POLIKSIYA DUBINKASI (TACTICAL POLICE BATON / NIGHTSTICK) -->
+              <g id="s2_police_propR" transform="translate(0, 10)">
+                <!-- Qalin ushlagich (Textured grip handle) -->
+                <rect x="-4.5" y="-12" width="9" height="26" rx="2" fill="#18181b" stroke="#09090b" stroke-width="1.2"/>
+                <!-- Tutqichdagi tishli rezina bo'rtiqlar (Grip ridges) -->
+                <line x1="-4" y1="-8" x2="4" y2="-8" stroke="#3f3f46" stroke-width="1"/>
+                <line x1="-4" y1="-4" x2="4" y2="-4" stroke="#3f3f46" stroke-width="1"/>
+                <line x1="-4" y1="0" x2="4" y2="0" stroke="#3f3f46" stroke-width="1"/>
+                <line x1="-4" y1="4" x2="4" y2="4" stroke="#3f3f46" stroke-width="1"/>
+                <line x1="-4" y1="8" x2="4" y2="8" stroke="#3f3f46" stroke-width="1"/>
+
+                <!-- Yon tutqich / Tonfa per (Side-handle peg) -->
+                <rect x="3.5" y="-6" width="16" height="6.5" rx="2" fill="#18181b" stroke="#09090b" stroke-width="1"/>
+                <circle cx="19.5" cy="-2.7" r="4.5" fill="#09090b"/>
+
+                <!-- Dubinka asosiy cho'ziq qismi (Baton shaft) -->
+                <path d="M-3.5,14 L3.5,14 L2.5,75 L-2.5,75 Z" fill="url(#s2_police_batonGrad)" stroke="#09090b" stroke-width="1.2"/>
+                <!-- Kuchaytirilgan uch qismi (Weighted rounded baton tip) -->
+                <circle cx="0" cy="76" r="4" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+                <!-- Tasmacha halqasi (Lanyard ring at pommel) -->
+                <circle cx="0" cy="-14" r="3.5" fill="none" stroke="#71717a" stroke-width="1.5"/>
+
+                <!-- Yorug'lik aksenti (Specular reflection on baton shaft) -->
+                <line x1="-1.5" y1="16" x2="-1" y2="72" stroke="#52525b" stroke-width="1" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+      </g>
+    </g>
+  
+        <!-- Badge Sparkle -->
+        <path class="s2-glint" d="M-15,-96 L-10,-91 L-15,-86 L-20,-91 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- CHARACTER 2: MAXFIY DETEKTIV (Right, examining dossier) -->
+      <g class="s2-det" transform="translate(820, 490) scale(0.98)">
+        
+    <g id="s2_noir_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Trench coat to'q ko'k-kulrang gradienti (Noir Coat) -->
+        <linearGradient id="s2_noir_trenchGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="50%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+
+        <!-- Oltin detektiv nishoni (Polished Gold Detective Shield Badge) -->
+        <linearGradient id="s2_noir_goldBadgeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="40%" stop-color="#f59e0b"/>
+          <stop offset="70%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </linearGradient>
+
+        <!-- Charm g'ilof va kamar (Leather Shoulder Holster) -->
+        <linearGradient id="s2_noir_holsterLeather" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#582910"/>
+          <stop offset="50%" stop-color="#3b1907"/>
+          <stop offset="100%" stop-color="#240c03"/>
+        </linearGradient>
+
+        <!-- Qora charm xamyon (Badge Leather Wallet) -->
+        <linearGradient id="s2_noir_walletLeather" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#27272a"/>
+          <stop offset="50%" stop-color="#18181b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+
+        <!-- Jinoyat ishi papkasi (Manila Dossier Folder) -->
+        <linearGradient id="s2_noir_dossierGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="50%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+
+        <!-- Teri rangi (Sog'lom, zamonaviy tergovchi) -->
+        <linearGradient id="s2_noir_detectiveSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fed7aa"/>
+          <stop offset="50%" stop-color="#fdba74"/>
+          <stop offset="100%" stop-color="#fb923c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Kostyum shimi va sayqallangan charm tufli) -->
+      <g id="s2_noir_legL" transform="translate(-16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#0f172a" stroke="#020617" stroke-width="1.8"/>
+        <line x1="0" y1="10" x2="0" y2="90" stroke="#1e293b" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="13" fill="#020617"/>
+        
+        <g id="s2_noir_shinL" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#0f172a" stroke="#020617" stroke-width="1.8"/>
+          <line x1="0" y1="10" x2="0" y2="85" stroke="#1e293b" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="10" fill="#020617"/>
+          
+          <g id="s2_noir_footL" transform="translate(0, 95)">
+            <!-- Qora sayqallangan tufli (Polished black oxford shoe) -->
+            <path d="M-11,-4 L12,-4 L25,12 L22,17 L-12,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-12" y="14" width="36" height="4" rx="1.5" fill="#18181b"/>
+            <!-- Yaltirash (Specular shine) -->
+            <path d="M-4,0 L12,0" stroke="#475569" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s2_noir_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#0f172a" stroke="#020617" stroke-width="1.8"/>
+        <line x1="0" y1="10" x2="0" y2="90" stroke="#1e293b" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="13" fill="#020617"/>
+        
+        <g id="s2_noir_shinR" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#0f172a" stroke="#020617" stroke-width="1.8"/>
+          <line x1="0" y1="10" x2="0" y2="85" stroke="#1e293b" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="10" fill="#020617"/>
+          
+          <g id="s2_noir_footR" transform="translate(0, 95)">
+            <path d="M-11,-4 L12,-4 L25,12 L22,17 L-12,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-12" y="14" width="36" height="4" rx="1.5" fill="#18181b"/>
+            <path d="M-4,0 L12,0" stroke="#475569" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. GAVDA: TRENCH COAT, CHARM TO'PPONCHA G'ILOFI VA OQ KO'YLAK -->
+      <g id="s2_noir_torso" transform="translate(0, 0)">
+        
+        <!-- 3a. CHAP QO'L (GAVDANING ORQASIDA: Maxfiy Tergov Papkasi) -->
+        <g id="s2_noir_armL" transform="translate(-24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+          
+          <!-- Chap tirsak -->
+          <g id="s2_noir_forearmL" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="-9.5" y="50" width="19" height="9" rx="2" fill="#0f172a"/>
+            <!-- Qora charm soat -->
+            <rect x="-10.5" y="44" width="21" height="5" rx="1" fill="#18181b"/>
+            <circle cx="0" cy="46.5" r="3.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.8"/>
+            
+            <!-- Chap kaft -->
+            <g id="s2_noir_wristL" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s2_noir_detectiveSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s2_noir_detectiveSkin)"/>
+              
+              <!-- PROP: JINOYAT ISHI PAPKASI (CLASSIFIED DOSSIER FILE WITH 'SECRET' STAMP) -->
+              <g id="s2_noir_propL" transform="translate(0, 10)">
+                <!-- Papka orqa qatlami -->
+                <rect x="-14" y="-5" width="28" height="38" rx="2" fill="url(#s2_noir_dossierGrad)" stroke="#b45309" stroke-width="1.2"/>
+                <!-- Papka ichidagi oq tergov varag'i (Crime report sheets) -->
+                <rect x="-12" y="-1" width="24" height="32" rx="1" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+                <line x1="-9" y1="5" x2="6" y2="5" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="-9" y1="10" x2="9" y2="10" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="-9" y1="14" x2="7" y2="14" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="-9" y1="18" x2="8" y2="18" stroke="#94a3b8" stroke-width="1"/>
+                <!-- Qizil "TOP SECRET" muhri (Red confidential stamp) -->
+                <rect x="-7" y="22" width="16" height="7" rx="1" fill="none" stroke="#dc2626" stroke-width="1.2" transform="rotate(-12 1 25)"/>
+                <text x="1" y="27" font-size="4" font-weight="900" fill="#dc2626" text-anchor="middle" transform="rotate(-12 1 25)" font-family="sans-serif">SECRET</text>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. GAVDA: TRENCH COAT, CHARM HOLSTER VA OQ KO'YLAK -->
+        <!-- Plash orqa qismi -->
+        <path d="M-28,-124 L28,-124 L32,30 L-32,30 Z" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="2"/>
+        
+        <!-- Oq kostyumbop ko'ylak (White dress shirt) -->
+        <polygon points="-11,-124 11,-124 0,-40" fill="#f8fafc"/>
+        <!-- Bo'shatilgan qora galstuk (Loosened black tie) -->
+        <polygon points="-3,-120 3,-120 4,-50 0,-42 -4,-50" fill="#0f172a"/>
+        <line x1="-2" y1="-118" x2="2" y2="-118" stroke="#38bdf8" stroke-width="1"/>
+
+        <!-- Charm to'pponcha kamari (Leather Shoulder Holster Harness) -->
+        <g transform="translate(0, -90)">
+          <!-- Ko'krakdan o'tgan charm tasmalar -->
+          <line x1="-26" y1="-25" x2="18" y2="35" stroke="url(#s2_noir_holsterLeather)" stroke-width="4"/>
+          <line x1="26" y1="-25" x2="-18" y2="35" stroke="url(#s2_noir_holsterLeather)" stroke-width="4"/>
+          <!-- Metall xrom qisqichlar -->
+          <circle cx="0" cy="5" r="4" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
+          <!-- To'pponcha g'ilofi (Holster pouch on ribs) -->
+          <g transform="translate(-18, 15) rotate(15)">
+            <rect x="-6" y="-4" width="14" height="22" rx="3" fill="url(#s2_noir_holsterLeather)" stroke="#240c03" stroke-width="1.2"/>
+            <!-- To'pponchaning qora dasta uchi (Grip visible in holster) -->
+            <path d="M-4,-4 L4,-12 L8,-8 L2,-2 Z" fill="#18181b" stroke="#09090b" stroke-width="1"/>
+            <circle cx="5" cy="-8" r="1.5" fill="#94a3b8"/>
+          </g>
+        </g>
+
+        <!-- Plashning tik yoqasi (Popped Trench Coat Collar) -->
+        <path d="M-28,-124 L-12,-100 L-26,20 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+        <path d="M28,-124 L12,-100 L26,20 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+
+        <!-- Qora plash kamari va metall to'qa (Belt with buckle) -->
+        <rect x="-29" y="8" width="58" height="10" rx="1.5" fill="#0f172a"/>
+        <rect x="-7" y="6" width="14" height="14" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+        <rect x="-3" y="9" width="6" height="8" rx="1" fill="#0f172a"/>
+
+        <!-- 3c. BOSH, FEDORA SHLYAPASI VA SOQOL SOYASI -->
+        <g id="s2_noir_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-9" y="-12" width="18" height="15" fill="url(#s2_noir_detectiveSkin)"/>
+          
+          <!-- Detektiv yuzi (Qat'iy o'tkir jag' chizig'i) -->
+          <ellipse cx="0" cy="-35" rx="21" ry="23" fill="url(#s2_noir_detectiveSkin)" stroke="#ea580c" stroke-width="0.8"/>
+          
+          <!-- Quloqlar va maxfiy aloqa naushnigi (Comms Earpiece) -->
+          <ellipse cx="-21" cy="-34" rx="4" ry="6" fill="url(#s2_noir_detectiveSkin)"/>
+          <ellipse cx="21" cy="-34" rx="4" ry="6" fill="url(#s2_noir_detectiveSkin)"/>
+          <!-- Quloqdagi qora mikro-naushnik va spiral shaffof sim -->
+          <circle cx="-21" cy="-34" r="2.5" fill="#0f172a"/>
+          <path d="M-21,-32 Q-26,-22 -18,-15" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 1" opacity="0.8"/>
+
+          <!-- 5 o'clock shadow / Soqol soyasi (Stubble) -->
+          <path d="M-14,-26 C-12,-14 0,-12 0,-12 C0,-12 12,-14 14,-26 C12,-18 0,-17 -14,-26 Z" fill="#78350f" opacity="0.25"/>
+
+          <!-- Qat'iy qoshlar va sinchkov ko'zlar (Sharp observant eyes) -->
+          <path d="M-15,-40 L-4,-37" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+          <path d="M4,-37 L15,-40" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-9" cy="-35" r="2.4" fill="#0f172a"/><circle cx="-8.2" cy="-35.6" r="0.7" fill="#ffffff"/>
+          <circle cx="9" cy="-35" r="2.4" fill="#0f172a"/><circle cx="9.8" cy="-35.6" r="0.7" fill="#ffffff"/>
+
+          <!-- O'tkir burun -->
+          <path d="M0,-37 L-2,-27 L3,-27" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Harakatlanuvchi og'iz (Jaw) -->
+          <g id="s2_noir_jaw" transform="translate(0, 0)">
+            <line x1="-6" y1="-17" x2="6" y2="-17" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- QORA FEDORA SHLYAPASI (CLASSIC NOIR DETECTIVE FEDORA HAT) -->
+          <g id="s2_noir_hat" transform="translate(0, -46)">
+            <!-- Shlyapaning keng egilgan gardishi (Curved Fedora Brim) -->
+            <ellipse cx="0" cy="6" rx="34" ry="7" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
+            <!-- Qoramtir shlyapa gumbazi va botiq tepasi (Creased Crown) -->
+            <path d="M-20,6 C-22,-22 -12,-32 0,-28 C12,-32 22,-22 20,6 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M-12,-20 Q0,-15 12,-20" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- Shlyapaning qora atlas lentasi (Black Satin Hatband) -->
+            <rect x="-20" y="0" width="40" height="6" fill="#020617"/>
+            <line x1="-19" y1="3" x2="19" y2="3" stroke="#334155" stroke-width="0.8"/>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: Oltin Detektiv Nishonini Ko'rsatgan) -->
+        <g id="s2_noir_armR" transform="translate(24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+          
+          <!-- O'ng tirsak -->
+          <g id="s2_noir_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s2_noir_trenchGrad)" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="-9.5" y="50" width="19" height="9" rx="2" fill="#0f172a"/>
+            
+            <!-- O'ng kaft -->
+            <g id="s2_noir_wristR" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s2_noir_detectiveSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s2_noir_detectiveSkin)"/>
+              
+              <!-- PROP: OLTIN DETEKTIV NISHONI (GOLD POLICE / DETECTIVE SHIELD BADGE IN FLIP WALLET) -->
+              <g id="s2_noir_propR" transform="translate(0, 10)">
+                <!-- Ochilgan charm xamyon (Bi-fold black leather badge case) -->
+                <rect x="-14" y="-12" width="28" height="42" rx="3" fill="url(#s2_noir_walletLeather)" stroke="#000000" stroke-width="1.5"/>
+                <!-- Xamyon bukilgan o'rta chizig'i -->
+                <line x1="-14" y1="9" x2="14" y2="9" stroke="#3f3f46" stroke-width="1.5"/>
+
+                <!-- 1. YUQORI QISM: OLTIN DETEKTIV QALQON NISHONI (Gold Star Shield Badge) -->
+                <g transform="translate(0, -1)">
+                  <!-- Qalqon shakli -->
+                  <path d="M0,-8 L8,-4 L8,3 Q8,8 0,11 Q-8,8 -8,3 L-8,-4 Z" fill="url(#s2_noir_goldBadgeGrad)" stroke="#78350f" stroke-width="1"/>
+                  <!-- Nishon markazidagi yulduzcha (7-point star emblem) -->
+                  <polygon points="0,-4 1.5,-1 4,-1 2,1 3,4 0,2 -3,4 -2,1 -4,-1 -1.5,-1" fill="#fef08a"/>
+                  <circle cx="0" cy="0.5" r="2" fill="#78350f"/>
+                  <!-- Moviy lenta "POLICE / DETECTIVE" -->
+                  <rect x="-6" y="5" width="12" height="2.5" rx="0.5" fill="#1d4ed8"/>
+                </g>
+
+                <!-- 2. PASTKI QISM: FOTOSURATLI GUVOXNOMA (Laminated ID Credential) -->
+                <g transform="translate(0, 24)">
+                  <!-- Guvohnoma foni -->
+                  <rect x="-11" y="-12" width="22" height="18" rx="1.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+                  <!-- Detektiv fotosurati simulyatsiyasi -->
+                  <rect x="-9" y="-10" width="7" height="9" fill="#1e293b"/>
+                  <circle cx="-5.5" cy="-7" r="2" fill="#fed7aa"/>
+                  <path d="M-8,-2 Q-5.5,-4 -3,-2" fill="#0f172a"/>
+                  <!-- Matn chiziqlari va muhr -->
+                  <line x1="0" y1="-9" x2="8" y2="-9" stroke="#1e3a8a" stroke-width="1.2"/>
+                  <line x1="0" y1="-6" x2="7" y2="-6" stroke="#64748b" stroke-width="0.8"/>
+                  <line x1="0" y1="-3" x2="8" y2="-3" stroke="#64748b" stroke-width="0.8"/>
+                  <!-- Rasmiy gologramma muhri (Holographic seal) -->
+                  <circle cx="5" cy="2" r="2.5" fill="#38bdf8" opacity="0.8"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+        <path class="s2-glint" d="M0,15 L5,20 L0,25 L-5,20 Z" fill="#fef08a" style="animation-delay: -1s;"/>
+      </g>
+    </g>
+  </svg>
+    <div class="subtitle-bar">Patrul politsiyasi va Maxfiy Detektiv darhol yetib keldi. "Bu oddiy qog‘oz emas, bu shahar ostidagi afsonaviy xazina xaritasi!" — dedi detektiv.</div>
+  </div>
+</body>
+</html>

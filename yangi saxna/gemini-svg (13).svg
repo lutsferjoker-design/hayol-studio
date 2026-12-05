@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050810" />
+      <stop offset="60%" stop-color="#0e1726" />
+      <stop offset="100%" stop-color="#192b45" />
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141a24" />
+      <stop offset="40%" stop-color="#0d121b" />
+      <stop offset="100%" stop-color="#06090f" />
+    </linearGradient>
+    <linearGradient id="lightCone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1d481" stop-opacity="0.32" />
+      <stop offset="65%" stop-color="#f1d481" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#f1d481" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f1d481" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#f1d481" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#f1d481" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cityGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#4ea8de" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#f1d481" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#f1d481" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="55%" stop-color="#000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#020408" stop-opacity="0.82" />
+    </radialGradient>
+
+    <pattern id="dashLine" width="120" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="8" width="60" height="4" fill="#d9e2ec" opacity="0.85" />
+    </pattern>
+
+    <symbol id="streetlight">
+      <path d="M 0 490 L 0 70 L 28 45" fill="none" stroke="#121a26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -4 47 L 28 45 L 20 57 Z" fill="#1b283d" />
+      <circle cx="24" cy="52" r="6" fill="#f1d481" />
+    </symbol>
+
+    <symbol id="guardrail">
+      <rect width="180" height="8" rx="2" fill="#2b3b52" stroke="#111822" stroke-width="1.5" />
+      <rect width="180" height="2" fill="#607696" opacity="0.7" />
+      <rect x="30" y="8" width="8" height="24" fill="#121a26" />
+      <rect x="140" y="8" width="8" height="24" fill="#121a26" />
+    </symbol>
+  </defs>
+
+  <g id="bg-sky">
+    <rect width="1280" height="490" fill="url(#skyGrad)" />
+    
+    <g transform="translate(1050, 95)">
+      <circle cx="0" cy="0" r="24" fill="#e2e8f0" opacity="0.85" />
+      <circle cx="8" cy="-5" r="22" fill="#0e1726" />
+    </g>
+
+    <path d="M0 240 Q180 215 380 230 T780 220 T1280 245 L1280 490 L0 490 Z" fill="#09101a" opacity="0.45" />
+    <path d="M0 290 Q220 270 520 285 T1020 275 T1280 295 L1280 490 L0 490 Z" fill="#060b12" opacity="0.6" />
+
+    <ellipse cx="220" cy="460" rx="280" ry="45" fill="url(#cityGlow)" />
+    <ellipse cx="140" cy="470" rx="90" ry="25" fill="#f1d481" opacity="0.25" />
+  </g>
+
+  <g id="bg-far">
+    <rect x="0" y="475" width="1280" height="15" fill="#090e16" />
+    
+    <g id="overhead-sign">
+      <path d="M 600 475 L 600 135 L 880 135 L 880 475" fill="none" stroke="#121a26" stroke-width="12" />
+      <rect x="520" y="150" width="360" height="95" rx="4" fill="#0d1622" stroke="#22334d" stroke-width="2" />
+      <rect x="532" y="162" width="336" height="71" fill="none" stroke="#526b8a" stroke-width="1" stroke-dasharray="6 4" />
+    </g>
+  </g>
+
+  <g id="bg-mid">
+    <use href="#streetlight" x="220" y="0" />
+    <use href="#streetlight" x="640" y="0" />
+    <use href="#streetlight" x="1060" y="0" />
+
+    <g id="distant-cars">
+      <rect x="440" y="468" width="8" height="3" rx="1" fill="#ff4d4d" />
+      <rect x="452" y="468" width="8" height="3" rx="1" fill="#ff4d4d" />
+      <circle cx="444" cy="470" r="8" fill="#ff4d4d" opacity="0.3" />
+
+      <rect x="820" y="465" width="6" height="2" rx="0.5" fill="#ffffff" />
+      <rect x="828" y="465" width="6" height="2" rx="0.5" fill="#ffffff" />
+    </g>
+  </g>
+
+  <g id="bg-floor">
+    <rect x="0" y="490" width="1280" height="230" fill="url(#roadGrad)" />
+    
+    <rect x="0" y="485" width="1280" height="10" fill="#0a0e14" />
+    <line x1="0" y1="485" x2="1280" y2="485" stroke="#25354d" stroke-width="2" />
+
+    <rect x="0" y="585" width="1280" height="12" fill="url(#dashLine)" />
+    
+    <line x1="0" y1="490" x2="1280" y2="490" stroke="#334766" stroke-width="1.5" opacity="0.8" />
+    <line x1="0" y1="718" x2="1280" y2="718" stroke="#05080c" stroke-width="4" />
+  </g>
+
+  <g id="bg-props">
+    <use href="#guardrail" x="20" y="475" />
+    <use href="#guardrail" x="200" y="475" />
+    <use href="#guardrail" x="380" y="475" />
+    <use href="#guardrail" x="560" y="475" />
+    <use href="#guardrail" x="740" y="475" />
+    <use href="#guardrail" x="920" y="475" />
+    <use href="#guardrail" x="1100" y="475" />
+  </g>
+
+  <g id="bg-light">
+    <polygon points="220,52 244,52 380,490 60,490" fill="url(#lightCone)" />
+    <polygon points="640,52 664,52 800,490 480,490" fill="url(#lightCone)" />
+    <polygon points="1060,52 1084,52 1220,490 900,490" fill="url(#lightCone)" />
+
+    <circle cx="244" cy="52" r="145" fill="url(#lampGlow)" />
+    <circle cx="664" cy="52" r="145" fill="url(#lampGlow)" />
+    <circle cx="1084" cy="52" r="145" fill="url(#lampGlow)" />
+
+    <ellipse cx="244" cy="490" rx="160" ry="24" fill="#f1d481" opacity="0.18" />
+    <ellipse cx="664" cy="490" rx="160" ry="24" fill="#f1d481" opacity="0.18" />
+    <ellipse cx="1084" cy="490" rx="160" ry="24" fill="#f1d481" opacity="0.18" />
+
+    <rect width="1280" height="720" fill="url(#vignette)" />
+  </g>
+</svg>

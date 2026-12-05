@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Qism: Maxfiy Laboratoriya va Oshpazning Ziyofati</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    }
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .stage > svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .subtitle-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(10, 15, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      letter-spacing: 0.3px;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-timer {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      font-weight: 700;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene-badge">🎬 3-Qism: Maxfiy Laboratoriya va Oshpazning Ziyofati</div>
+    <div class="scene-timer">12.0s</div>
+    <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Lab Background -->
+      <linearGradient id="s3_labBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#020617"/>
+        <stop offset="50%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#042f2e"/>
+      </linearGradient>
+
+      <!-- Flask Glowing Liquid -->
+      <radialGradient id="s3_elixir" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#10b981" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#047857" stop-opacity="0.3"/>
+      </radialGradient>
+
+      <!-- Stove Fire -->
+      <linearGradient id="s3_stoveFire" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="60%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#fef08a"/>
+      </linearGradient>
+    </defs>
+
+    <style>
+      @keyframes s3_bubble_rise { 0% { transform: translateY(0); opacity: 0; } 50% { opacity: 0.9; } 100% { transform: translateY(-45px); opacity: 0; } }
+      @keyframes s3_steam_rise { 0% { transform: translateY(0) scaleX(1); opacity: 0.6; } 100% { transform: translateY(-35px) scaleX(2); opacity: 0; } }
+      @keyframes s3_sci_eureka { 0%, 100% { transform: translate(440px, 490px) rotate(-1deg); } 50% { transform: translate(440px, 482px) rotate(1.5deg); } }
+      @keyframes s3_chef_toss { 0%, 100% { transform: translate(840px, 490px) rotate(1deg); } 50% { transform: translate(840px, 485px) rotate(-1deg); } }
+      @keyframes s3_holo_pulse { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.04); } }
+
+      .s3-sci { animation: s3_sci_eureka 3s ease-in-out infinite; }
+      .s3-chef { animation: s3_chef_toss 3.2s ease-in-out infinite; }
+      .s3-b1 { animation: s3_bubble_rise 2s ease-in infinite; }
+      .s3-b2 { animation: s3_bubble_rise 2s ease-in infinite -0.8s; }
+      .s3-b3 { animation: s3_bubble_rise 2s ease-in infinite -1.4s; }
+      .s3-steam { animation: s3_steam_rise 2.5s ease-out infinite; }
+      .s3-holo { transform-origin: center; animation: s3_holo_pulse 4s ease-in-out infinite; }
+    </style>
+
+    <rect width="1280" height="720" fill="url(#s3_labBg)"/>
+
+    <!-- High-tech Lab Equipment & Computer Screens in Background -->
+    <g transform="translate(200, 140)" class="s3-holo">
+      <rect x="0" y="0" width="220" height="130" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2" opacity="0.8"/>
+      <!-- DNA & Molecular graph -->
+      <path d="M20,65 Q60,20 100,65 T180,65" stroke="#34d399" stroke-width="3" fill="none"/>
+      <path d="M20,65 Q60,110 100,65 T180,65" stroke="#06b6d4" stroke-width="3" fill="none"/>
+      <line x1="60" y1="20" x2="60" y2="110" stroke="#a7f3d0" stroke-width="1.5"/>
+      <line x1="140" y1="20" x2="140" y2="110" stroke="#a7f3d0" stroke-width="1.5"/>
+      <text x="110" y="115" font-size="11" font-family="monospace" fill="#10b981" text-anchor="middle">ENERGY FORMULA: 100%</text>
+    </g>
+
+    <!-- Lab Pipes & Conduit Tubes -->
+    <g stroke="#0f766e" stroke-width="6" fill="none">
+      <path d="M0,80 L500,80 L500,240"/>
+      <path d="M1280,100 L800,100 L800,240"/>
+    </g>
+
+    <!-- Lab Workbench (Left) -->
+    <rect x="0" y="550" width="1280" height="170" fill="#090d16"/>
+    <rect x="0" y="535" width="1280" height="18" fill="#1e293b"/>
+
+    <!-- Chemistry Flasks Stand on Table -->
+    <g transform="translate(240, 420)">
+      <rect x="0" y="110" width="140" height="10" rx="3" fill="#334155"/>
+      <!-- Large Beaker with bubbling liquid -->
+      <path d="M40,110 L50,40 L70,40 L80,110 Z" fill="#047857" stroke="#34d399" stroke-width="2"/>
+      <ellipse cx="60" cy="80" rx="16" ry="6" fill="#6ee7b7" opacity="0.6"/>
+      <!-- Bubbles -->
+      <circle class="s3-b1" cx="55" cy="80" r="3" fill="#a7f3d0"/>
+      <circle class="s3-b2" cx="65" cy="85" r="4" fill="#a7f3d0"/>
+      <circle class="s3-b3" cx="58" cy="70" r="2.5" fill="#a7f3d0"/>
+    </g>
+
+    <!-- Chef Cooking Station (Right) -->
+    <g transform="translate(1000, 430)">
+      <!-- Stove & Flame -->
+      <rect x="0" y="80" width="130" height="40" rx="4" fill="#18181b" stroke="#334155" stroke-width="2"/>
+      <path d="M40,80 Q55,50 70,80 Q85,50 100,80 Z" fill="url(#s3_stoveFire)"/>
+      <!-- Pan with roast meat & vegetables -->
+      <ellipse cx="70" cy="70" rx="45" ry="12" fill="#3b1a0e" stroke="#18181b" stroke-width="3"/>
+      <circle cx="60" cy="68" r="8" fill="#f59e0b"/>
+      <circle cx="78" cy="68" r="9" fill="#dc2626"/>
+      <!-- Steam from Pan -->
+      <path class="s3-steam" d="M60,60 Q55,30 65,10" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.6"/>
+      <path class="s3-steam" d="M80,60 Q85,30 75,10" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.5" style="animation-delay: -1.2s;"/>
+    </g>
+
+    <!-- CHARACTER 1: OLIM (SCIENTIST) -->
+    <g class="s3-sci" transform="translate(440, 490) scale(0.98)">
+      <g id="s3_sci_root" transform="translate(0, 0) rotate(0)"><defs><linearGradient id="s3_sci_grad0" gradientUnits="userSpaceOnUse" x1="-14.7" y1="0" x2="14.7" y2="0"><stop offset="0" stop-color="#5c6777"/><stop offset="0.42" stop-color="#334155"/><stop offset="1" stop-color="#26303f"/></linearGradient><linearGradient id="s3_sci_grad1" gradientUnits="userSpaceOnUse" x1="-11" y1="0" x2="11" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad2" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#5c6777"/><stop offset="0.42" stop-color="#334155"/><stop offset="1" stop-color="#26303f"/></linearGradient><linearGradient id="s3_sci_grad3" gradientUnits="userSpaceOnUse" x1="-12.9" y1="0" x2="12.9" y2="0"><stop offset="0" stop-color="#4b5462"/><stop offset="0.42" stop-color="#1E293B"/><stop offset="1" stop-color="#161e2c"/></linearGradient><linearGradient id="s3_sci_grad4" gradientUnits="userSpaceOnUse" x1="-13.9" y1="0" x2="13.9" y2="0"><stop offset="0" stop-color="#59616f"/><stop offset="0.42" stop-color="#303a4b"/><stop offset="1" stop-color="#242b38"/></linearGradient><linearGradient id="s3_sci_grad5" gradientUnits="userSpaceOnUse" x1="-9.6" y1="0" x2="9.6" y2="0"><stop offset="0" stop-color="#4b5462"/><stop offset="0.42" stop-color="#1E293B"/><stop offset="1" stop-color="#161e2c"/></linearGradient><linearGradient id="s3_sci_grad6" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="16"><stop offset="0" stop-color="#505866"/><stop offset="1" stop-color="#151d29"/></linearGradient><clipPath id="s3_sci_clip_torso"><path d="M -9 -135 L -9 -121 C -15 -118 -22 -117 -27 -111 C -28 -104 -25 -98 -25 -90 C -25 -76 -20 -62 -18 -42 C -18 -30 -28 -16 -28 -3 C -28 6 -23 12 -9 15 Q 0 19 9 15 C 23 12 28 6 28 -3 C 28 -16 18 -30 18 -42 C 20 -62 25 -76 25 -90 C 25 -98 28 -104 27 -111 C 22 -117 15 -118 9 -121 L 9 -135 Z"/></clipPath><linearGradient id="s3_sci_grad7" gradientUnits="userSpaceOnUse" x1="-12.8" y1="0" x2="12.8" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad8" gradientUnits="userSpaceOnUse" x1="-9.5" y1="0" x2="9.5" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad9" gradientUnits="userSpaceOnUse" x1="-5.8" y1="0" x2="5.8" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad10" gradientUnits="userSpaceOnUse" x1="-14.5" y1="0" x2="14.5" y2="0"><stop offset="0" stop-color="#4b61a1"/><stop offset="0.42" stop-color="#1E3A8A"/><stop offset="1" stop-color="#162b66"/></linearGradient><linearGradient id="s3_sci_grad11" gradientUnits="userSpaceOnUse" x1="-11.2" y1="0" x2="11.2" y2="0"><stop offset="0" stop-color="#4b61a1"/><stop offset="0.42" stop-color="#1E3A8A"/><stop offset="1" stop-color="#162b66"/></linearGradient><linearGradient id="s3_sci_grad12" gradientUnits="userSpaceOnUse" x1="-7" y1="0" x2="7" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad13" gradientUnits="userSpaceOnUse" x1="-2.17" y1="0" x2="2.17" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad14" gradientUnits="userSpaceOnUse" x1="-1.96" y1="0" x2="1.96" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad15" gradientUnits="userSpaceOnUse" x1="-1.75" y1="0" x2="1.75" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad16" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><clipPath id="s3_sci_clip_lower"><rect x="-90" y="-30" width="180" height="70"/></clipPath><clipPath id="s3_sci_clip_belt"><rect x="-90" y="-27" width="180" height="8"/></clipPath><linearGradient id="s3_sci_grad17" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#484d55"/><stop offset="0.42" stop-color="#1a212b"/><stop offset="1" stop-color="#131820"/></linearGradient><linearGradient id="s3_sci_grad18" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#5c6777"/><stop offset="0.42" stop-color="#334155"/><stop offset="1" stop-color="#26303f"/></linearGradient><clipPath id="s3_sci_clip_topSuit"><path d="M -90 -121 L -10 -121 L 0 -66 L 10 -121 L 90 -121 L 90 3 L -90 3 Z"/></clipPath><linearGradient id="s3_sci_grad19" gradientUnits="userSpaceOnUse" x1="-4.2" y1="0" x2="4.2" y2="0"><stop offset="0" stop-color="#954c58"/><stop offset="0.42" stop-color="#7a1f2e"/><stop offset="1" stop-color="#5a1722"/></linearGradient><linearGradient id="s3_sci_grad20" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#4b61a1"/><stop offset="0.42" stop-color="#1E3A8A"/><stop offset="1" stop-color="#162b66"/></linearGradient><linearGradient id="s3_sci_grad21" gradientUnits="userSpaceOnUse" x1="-24" y1="0" x2="24" y2="0"><stop offset="0" stop-color="#586da8"/><stop offset="0.42" stop-color="#2e4892"/><stop offset="1" stop-color="#22356c"/></linearGradient><clipPath id="s3_sci_clip_head"><path d="M 0 -64 C 14.1 -64 23.5 -56 23.5 -41 C 23.5 -31 20.5 -22 18 -15 C 15.5 -9 11.5 -5.5 8.5 -5.5 Q 0 -2.5 -8.5 -5.5 C -11.5 -5.5 -15.5 -9 -18 -15 C -20.5 -22 -23.5 -31 -23.5 -41 C -23.5 -56 -14.1 -64 0 -64 Z"/></clipPath><linearGradient id="s3_sci_grad22" gradientUnits="userSpaceOnUse" x1="-24.5" y1="0" x2="24.5" y2="0"><stop offset="0" stop-color="#f6cdb0"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#c49e84"/></linearGradient><linearGradient id="s3_sci_grad23" gradientUnits="userSpaceOnUse" x1="0" y1="-76" x2="0" y2="24"><stop offset="0" stop-color="#eaeef4"/><stop offset="1" stop-color="#9a9ea3"/></linearGradient><clipPath id="s3_sci_clip_jaw"><rect x="-40" y="-17.5" width="80" height="40"/></clipPath><linearGradient id="s3_sci_grad24" gradientUnits="userSpaceOnUse" x1="-9" y1="0" x2="9" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><linearGradient id="s3_sci_grad25" gradientUnits="userSpaceOnUse" x1="-5" y1="0" x2="5" y2="0"><stop offset="0" stop-color="#f7d1b7"/><stop offset="0.42" stop-color="#F5C6A5"/><stop offset="1" stop-color="#b5937a"/></linearGradient><clipPath id="s3_sci_clip_eyeL"><path d="M -15.8 -39 Q -10 -45.4 -4.2 -39 Q -10 -33.6 -15.8 -39 Z"/></clipPath><clipPath id="s3_sci_clip_eyeR"><path d="M 4.2 -39 Q 10 -45.4 15.8 -39 Q 10 -33.6 4.2 -39 Z"/></clipPath><linearGradient id="s3_sci_grad26" gradientUnits="userSpaceOnUse" x1="-3" y1="0" x2="3" y2="0"><stop offset="0" stop-color="#89654e"/><stop offset="0.42" stop-color="#6b3f22"/><stop offset="1" stop-color="#4f2f19"/></linearGradient><linearGradient id="s3_sci_grad27" gradientUnits="userSpaceOnUse" x1="-4" y1="0" x2="4" y2="0"><stop offset="0" stop-color="#c7a862"/><stop offset="0.42" stop-color="#b9923b"/><stop offset="1" stop-color="#896c2c"/></linearGradient></defs><g id="s3_sci_legL" transform="translate(-16, 0) rotate(0)"><path d="M -13.5 0 C -15.9 30.4 -11.58 62.7 -10.5 95 L 10.5 95 C 11.58 62.7 15.9 30.4 13.5 0 Z" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="0" r="13.5" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="95" r="10.5" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="0" r="7.02" fill="#2d394b" opacity="0.24"/><path d="M -8 8 C -9 40 -8 70 -7 90" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M 5 22 Q 1 26 -4 22" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M -7 86 Q 0 92 7 86" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_shinL" transform="translate(0, 95) rotate(0)"><path d="M -9.5 0 C -12.5 30.4 -7.55 62.7 -6.2 95 L 6.2 95 C 7.55 62.7 12.5 30.4 9.5 0 Z" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="0" r="9.5" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="95" r="6.2" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="0" r="4.94" fill="#d8ae91" opacity="0.24"/><path d="M -10.5 0 C -13.5 28.16 -10.75 58.08 -9.4 88 L 9.4 88 C 10.75 58.08 13.5 28.16 10.5 0 Z" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="0" r="10.5" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="88" r="9.4" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="0" r="5.46" fill="#2d394b" opacity="0.24"/><path d="M -9.4 85 L 9.4 85 L 9.4 88.6 L -9.4 88.6 Z" fill="#263140"/><g transform="translate(0, 48)"><path d="M -11.9 0 C -13.1 15.04 -10.14 31.02 -9.6 47 L 9.6 47 C 10.14 31.02 13.1 15.04 11.9 0 Z" fill="url(#s3_sci_grad3)"/><circle cx="0" cy="47" r="9.6" fill="url(#s3_sci_grad3)"/><rect x="-13.3" y="-3" width="26.6" height="7" rx="3.2" fill="url(#s3_sci_grad4)" stroke="#0f151e" stroke-width="0.8"/><path d="M -8.9 6 C -9.9 22 -7.6 34 -7.6 44" fill="none" stroke="#fff" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/><path d="M 8.9 6 C 9.9 22 7.6 34 7.6 44" fill="none" stroke="#000" stroke-opacity="0.16" stroke-width="1.4" stroke-linecap="round"/></g><g id="s3_sci_footL" transform="translate(0, 95) rotate(0)"><path d="M 9 -4 L -9 -4 C -10 2 -14 5 -21 8 C -27 10 -29 14.5 -24 16 L 10 16 C 12 11 10.5 3 9 -4 Z" fill="url(#s3_sci_grad6)" stroke="#0f151e" stroke-width="0.9" stroke-linejoin="round"/><path d="M 11.4 12 L -25.6 12.4 C -29.4 13 -29.4 16.6 -24 17 L 10 17 C 12.4 16.4 12.4 13.2 11.4 12 Z" fill="#0e121b"/><path d="M -13 5.5 C -19 7.5 -24 9 -26 11" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/><path d="M 10 8 L 4 8.4" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round"/><circle cx="0" cy="0" r="9.6" fill="url(#s3_sci_grad5)"/><circle cx="0" cy="0" r="4.8" fill="#000" opacity="0.1"/></g></g></g><g id="s3_sci_legR" transform="translate(16, 0) rotate(0)"><path d="M -13.5 0 C -15.9 30.4 -11.58 62.7 -10.5 95 L 10.5 95 C 11.58 62.7 15.9 30.4 13.5 0 Z" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="0" r="13.5" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="95" r="10.5" fill="url(#s3_sci_grad0)"/><circle cx="0" cy="0" r="7.02" fill="#2d394b" opacity="0.24"/><path d="M 8 8 C 9 40 8 70 7 90" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M -5 22 Q -1 26 4 22" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M -7 86 Q 0 92 7 86" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_shinR" transform="translate(0, 95) rotate(0)"><path d="M -9.5 0 C -12.5 30.4 -7.55 62.7 -6.2 95 L 6.2 95 C 7.55 62.7 12.5 30.4 9.5 0 Z" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="0" r="9.5" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="95" r="6.2" fill="url(#s3_sci_grad1)"/><circle cx="0" cy="0" r="4.94" fill="#d8ae91" opacity="0.24"/><path d="M -10.5 0 C -13.5 28.16 -10.75 58.08 -9.4 88 L 9.4 88 C 10.75 58.08 13.5 28.16 10.5 0 Z" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="0" r="10.5" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="88" r="9.4" fill="url(#s3_sci_grad2)"/><circle cx="0" cy="0" r="5.46" fill="#2d394b" opacity="0.24"/><path d="M -9.4 85 L 9.4 85 L 9.4 88.6 L -9.4 88.6 Z" fill="#263140"/><g transform="translate(0, 48)"><path d="M -11.9 0 C -13.1 15.04 -10.14 31.02 -9.6 47 L 9.6 47 C 10.14 31.02 13.1 15.04 11.9 0 Z" fill="url(#s3_sci_grad3)"/><circle cx="0" cy="47" r="9.6" fill="url(#s3_sci_grad3)"/><rect x="-13.3" y="-3" width="26.6" height="7" rx="3.2" fill="url(#s3_sci_grad4)" stroke="#0f151e" stroke-width="0.8"/><path d="M -8.9 6 C -9.9 22 -7.6 34 -7.6 44" fill="none" stroke="#fff" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/><path d="M 8.9 6 C 9.9 22 7.6 34 7.6 44" fill="none" stroke="#000" stroke-opacity="0.16" stroke-width="1.4" stroke-linecap="round"/></g><g id="s3_sci_footR" transform="translate(0, 95) rotate(0)"><path d="M -9 -4 L 9 -4 C 10 2 14 5 21 8 C 27 10 29 14.5 24 16 L -10 16 C -12 11 -10.5 3 -9 -4 Z" fill="url(#s3_sci_grad6)" stroke="#0f151e" stroke-width="0.9" stroke-linejoin="round"/><path d="M -11.4 12 L 25.6 12.4 C 29.4 13 29.4 16.6 24 17 L -10 17 C -12.4 16.4 -12.4 13.2 -11.4 12 Z" fill="#0e121b"/><path d="M 13 5.5 C 19 7.5 24 9 26 11" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/><path d="M -10 8 L -4 8.4" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round"/><circle cx="0" cy="0" r="9.6" fill="url(#s3_sci_grad5)"/><circle cx="0" cy="0" r="4.8" fill="#000" opacity="0.1"/></g></g></g><g id="s3_sci_torso" transform="translate(0, 0) rotate(0)"><g id="s3_sci_cape" transform="translate(0, -115) rotate(0)"></g><g id="s3_sci_armL" transform="translate(-24, -110) rotate(0)"><path d="M -11.5 0 C -14.1 22.4 -9.67 46.2 -8.5 70 L 8.5 70 C 9.67 46.2 14.1 22.4 11.5 0 Z" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="0" r="11.5" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="70" r="8.5" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="0" r="5.98" fill="#d8ae91" opacity="0.24"/><path d="M -13.2 0 C -15.8 22.4 -11.37 46.2 -10.2 70 L 10.2 70 C 11.37 46.2 15.8 22.4 13.2 0 Z" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="0" r="13.2" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="70" r="10.2" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="0" r="6.86" fill="#1a3379" opacity="0.24"/><path d="M 3 16 Q 5 36 3 58" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_forearmL" transform="translate(0, 70) rotate(0)"><path d="M -8.5 0 C -10.5 22.4 -6.7 46.2 -5.8 70 L 5.8 70 C 6.7 46.2 10.5 22.4 8.5 0 Z" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="0" r="8.5" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="70" r="5.8" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="0" r="4.42" fill="#d8ae91" opacity="0.24"/><path d="M -10.2 0 C -12.2 19.2 -9 39.6 -8.1 60 L 8.1 60 C 9 39.6 12.2 19.2 10.2 0 Z" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="0" r="10.2" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="60" r="8.1" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="0" r="5.3" fill="#1a3379" opacity="0.24"/><rect x="-7.8" y="56" width="15.6" height="9" rx="3.2" fill="#efece6" stroke="#11204c" stroke-width="0.7"/><path d="M 2 14 Q 4 32 2 50" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_wristL" transform="translate(0, 70) rotate(0)"><circle cx="0" cy="0" r="5.8" fill="url(#s3_sci_grad9)"/><circle cx="0" cy="0" r="2.9" fill="#000" opacity="0.08"/><rect x="-7" y="-3" width="14" height="19" rx="5.95" fill="url(#s3_sci_grad12)"/><g id="s3_sci_propL" transform="translate(0, 10) rotate(0)"></g><g id="s3_sci_thumbL" transform="translate(5.95, 3) rotate(-28)"><rect x="-2.17" y="0" width="4.34" height="9" rx="2.17" fill="url(#s3_sci_grad13)"/><g id="s3_sci_thumbLb" transform="translate(0, 9) rotate(8)"><rect x="-1.96" y="0" width="3.92" height="7" rx="1.96" fill="url(#s3_sci_grad14)"/></g></g><g id="s3_sci_fingerL1" transform="translate(4.34, 14) rotate(5)"><rect x="-1.96" y="0" width="3.92" height="9" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerL1b" transform="translate(0, 9) rotate(12)"><rect x="-1.75" y="0" width="3.5" height="7" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerL2" transform="translate(1.47, 14) rotate(5)"><rect x="-1.96" y="0" width="3.92" height="10.4" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerL2b" transform="translate(0, 10.4) rotate(12)"><rect x="-1.75" y="0" width="3.5" height="7.8" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerL3" transform="translate(-1.4, 14) rotate(-5)"><rect x="-1.96" y="0" width="3.92" height="9.2" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerL3b" transform="translate(0, 9.2) rotate(-12)"><rect x="-1.75" y="0" width="3.5" height="7" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerL4" transform="translate(-4.27, 14) rotate(-5)"><rect x="-1.96" y="0" width="3.92" height="7.4" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerL4b" transform="translate(0, 7.4) rotate(-12)"><rect x="-1.75" y="0" width="3.5" height="5.8" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g></g></g></g><path d="M -9 -135 L -9 -121 C -15 -118 -22 -117 -27 -111 C -28 -104 -25 -98 -25 -90 C -25 -76 -20 -62 -18 -42 C -18 -30 -28 -16 -28 -3 C -28 6 -23 12 -9 15 Q 0 19 9 15 C 23 12 28 6 28 -3 C 28 -16 18 -30 18 -42 C 20 -62 25 -76 25 -90 C 25 -98 28 -104 27 -111 C 22 -117 15 -118 9 -121 L 9 -135 Z" fill="url(#s3_sci_grad16)"/><g clip-path="url(#s3_sci_clip_torso)"><path d="M -3 -118 Q -12 -114 -23 -110 M 3 -118 Q 12 -114 23 -110" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/><path d="M -2 -88 Q -12 -80 -22 -90 M 2 -88 Q 12 -80 22 -90" fill="none" stroke="#000" stroke-opacity="0.15" stroke-width="1.4" stroke-linecap="round"/><path d="M 0 -86 L 0 -36" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M -6 -68 L 6 -68 M -6.5 -56 L 6.5 -56 M -6.5 -44 L 6.5 -44" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><path d="M -24 -110 C -25 -104 -23 -98 -23 -90 C -23 -76 -19 -62 -16.5 -42" fill="none" stroke="#fff" stroke-opacity="0.24" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="0" cy="-122" rx="9" ry="3.5" fill="#000" opacity="0.12"/></g><g clip-path="url(#s3_sci_clip_lower)"><path d="M -9 -135 L -9 -121 C -15 -118 -22 -117 -27 -111 C -28 -104 -25 -98 -25 -90 C -25 -76 -20 -62 -18 -42 C -18 -30 -28 -16 -28 -3 C -28 6 -23 12 -9 15 Q 0 19 9 15 C 23 12 28 6 28 -3 C 28 -16 18 -30 18 -42 C 20 -62 25 -76 25 -90 C 25 -98 28 -104 27 -111 C 22 -117 15 -118 9 -121 L 9 -135 Z" fill="url(#s3_sci_grad18)" stroke="url(#s3_sci_grad18)" stroke-width="1.4" stroke-linejoin="round"/><path d="M 0 -16 L 0 14" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/><path d="M -16 -14 Q -12 -2 -14 6 M 16 -14 Q 12 -2 14 6" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/></g><path d="M -10 -121 L 0 -66 L 10 -121 Z" fill="#f1efe9"/><path d="M -10 -124 L -10 -117 L -3 -111 L -1 -118 Z" fill="#fbfaf6" stroke="#c9c5ba" stroke-width="0.6"/><path d="M 10 -124 L 10 -117 L 3 -111 L 1 -118 Z" fill="#fbfaf6" stroke="#c9c5ba" stroke-width="0.6"/><path d="M -3.2 -119 L 3.2 -119 L 2.4 -111 L -2.4 -111 Z" fill="#7a1f2e"/><path d="M -2.4 -111 L 2.4 -111 L 4.2 -84 L 0 -76 L -4.2 -84 Z" fill="url(#s3_sci_grad19)"/><path d="M -0.6 -108 L -1.2 -86" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/><g clip-path="url(#s3_sci_clip_topSuit)"><path d="M -9 -135 L -9 -121 C -15 -118 -22 -117 -27 -111 C -28 -104 -25 -98 -25 -90 C -25 -76 -20 -62 -18 -42 C -18 -30 -28 -16 -28 -3 C -28 6 -23 12 -9 15 Q 0 19 9 15 C 23 12 28 6 28 -3 C 28 -16 18 -30 18 -42 C 20 -62 25 -76 25 -90 C 25 -98 28 -104 27 -111 C 22 -117 15 -118 9 -121 L 9 -135 Z" fill="url(#s3_sci_grad20)" stroke="url(#s3_sci_grad20)" stroke-width="1.4" stroke-linejoin="round"/><path d="M -10 -121 L -18 -117 L -22 -100 L -13 -90 L -7 -80 L 0 -66 Z" fill="url(#s3_sci_grad21)" stroke="#122353" stroke-width="0.9" stroke-linejoin="round"/><path d="M 10 -121 L 18 -117 L 22 -100 L 13 -90 L 7 -80 L 0 -66 Z" fill="url(#s3_sci_grad21)" stroke="#122353" stroke-width="0.9" stroke-linejoin="round"/><path d="M -15 -56 Q -18 -40 -17 -22" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/><path d="M 15 -56 Q 18 -40 17 -22" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/><path d="M 9 -44 L 19 -46" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/><path d="M -19 -46 L -9 -44" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/><circle cx="3.5" cy="-50" r="1.8" fill="#0f1d45"/><circle cx="3.5" cy="-36" r="1.8" fill="#0f1d45"/><path d="M -24 -108 C -25 -100 -23 -96 -23 -88" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/><path d="M -27.38 2 L 27.38 2" fill="none" stroke="#14265a" stroke-width="1.6" stroke-opacity="0.6"/></g><g clip-path="url(#s3_sci_clip_belt)"><path d="M -9 -135 L -9 -121 C -15 -118 -22 -117 -27 -111 C -28 -104 -25 -98 -25 -90 C -25 -76 -20 -62 -18 -42 C -18 -30 -28 -16 -28 -3 C -28 6 -23 12 -9 15 Q 0 19 9 15 C 23 12 28 6 28 -3 C 28 -16 18 -30 18 -42 C 20 -62 25 -76 25 -90 C 25 -98 28 -104 27 -111 C 22 -117 15 -118 9 -121 L 9 -135 Z" fill="url(#s3_sci_grad17)" stroke="url(#s3_sci_grad17)" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="-5" y="-27.5" width="10" height="9" rx="1.5" fill="#c9a64a" stroke="#8a6d22" stroke-width="0.8"/><rect x="-2.4" y="-25.2" width="4.8" height="4.5" rx="0.8" fill="#6e5518"/><g id="s3_sci_head" transform="translate(0, -135) rotate(0)"><g id="s3_sci_hairBack"><circle cx="-27" cy="-38" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-25.68" cy="-47.58" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-21.84" cy="-56.22" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-15.87" cy="-63.08" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-8.34" cy="-67.48" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-4.96e-15" cy="-69" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="8.34" cy="-67.48" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="15.87" cy="-63.08" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="21.84" cy="-56.22" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="25.68" cy="-47.58" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="27" cy="-38" r="9.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-19.99" cy="-46.01" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-16.03" cy="-56.83" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-8.89" cy="-64.33" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-3.77e-15" cy="-67" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="8.89" cy="-64.33" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="16.03" cy="-56.83" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="19.99" cy="-46.01" r="8.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-28" cy="-30" r="6.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="28" cy="-30" r="6.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-27.5" cy="-21" r="5.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="27.5" cy="-21" r="5.2" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/></g><rect x="-9" y="-14" width="18" height="16" fill="url(#s3_sci_grad24)"/><circle cx="0" cy="0" r="9" fill="url(#s3_sci_grad24)"/><ellipse cx="0" cy="-5" rx="8.6" ry="5" fill="#000" opacity="0.2"/><ellipse cx="-24.1" cy="-38" rx="4.2" ry="7" fill="url(#s3_sci_grad25)"/><ellipse cx="-24.5" cy="-38" rx="1.9" ry="4.2" fill="#7b6353" opacity="0.28"/><ellipse cx="24.1" cy="-38" rx="4.2" ry="7" fill="url(#s3_sci_grad25)"/><ellipse cx="24.5" cy="-38" rx="1.9" ry="4.2" fill="#7b6353" opacity="0.28"/><path d="M 0 -64 C 14.1 -64 23.5 -56 23.5 -41 C 23.5 -31 20.5 -22 18 -15 C 15.5 -9 11.5 -5.5 8.5 -5.5 Q 0 -2.5 -8.5 -5.5 C -11.5 -5.5 -15.5 -9 -18 -15 C -20.5 -22 -23.5 -31 -23.5 -41 C -23.5 -56 -14.1 -64 0 -64 Z" fill="url(#s3_sci_grad22)"/><g clip-path="url(#s3_sci_clip_head)"><ellipse cx="-4" cy="-56" rx="11" ry="5" fill="#fff" opacity="0.13"/><ellipse cx="22.5" cy="-30" rx="5" ry="22" fill="#000" opacity="0.08"/><ellipse cx="-22.5" cy="-30" rx="3" ry="20" fill="#fff" opacity="0.06"/><path d="M -23.5 -52 Q 0 -48 23.5 -52 L 23.5 -64 L -23.5 -64 Z" fill="#000" opacity="0.04"/></g><path d="M -14.5 -17.5 L 14.5 -17.5 C 14 -12 8.5 -9 6.5 -7 L -6.5 -7 C -8.5 -9 -14 -12 -14.5 -17.5 Z" fill="#2b0d12"/><path d="M -7.7 -17.5 Q -3.6 -20.8 0 -19.4 Q 3.6 -20.8 7.7 -17.5 Q 0 -16.7 -7.7 -17.5 Z" fill="#d38b80" opacity="0.85"/><g id="s3_sci_jaw" transform="translate(0, 0) rotate(0)"><g transform="translate(0, 0)"><g clip-path="url(#s3_sci_clip_jaw)"><path d="M 0 -64 C 14.1 -64 23.5 -56 23.5 -41 C 23.5 -31 20.5 -22 18 -15 C 15.5 -9 11.5 -5.5 8.5 -5.5 Q 0 -2.5 -8.5 -5.5 C -11.5 -5.5 -15.5 -9 -18 -15 C -20.5 -22 -23.5 -31 -23.5 -41 C -23.5 -56 -14.1 -64 0 -64 Z" fill="url(#s3_sci_grad22)"/><ellipse cx="0" cy="-3" rx="18" ry="5" fill="#000" opacity="0.1"/><ellipse cx="-2.5" cy="-9.5" rx="3.2" ry="1.6" fill="#fff" opacity="0.12"/></g><path d="M -6.2 -17 Q 0 -16.6 6.2 -17 Q 3.6 -13 0 -13 Q -3.6 -13 -6.2 -17 Z" fill="#d38b80" opacity="0.6"/><path d="M -9.2 -19 Q 0 -13.4 9.2 -19" fill="none" stroke="#7b6353" stroke-width="1.6" stroke-linecap="round"/><path d="M -11.2 -19 q -1.4 1 -0.8 2.6 M 11.2 -19 q 1.4 1 0.8 2.6" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round"/></g></g><ellipse cx="-15" cy="-26" rx="5" ry="3.2" fill="#e38b80" opacity="0.2"/><ellipse cx="15" cy="-26" rx="5" ry="3.2" fill="#e38b80" opacity="0.2"/><path d="M -1.2 -38 Q -2.6 -30 -4.6 -26.4 Q -5.6 -24.4 -3 -23.8 Q 0 -22.6 3 -23.8 Q 5.6 -24.4 4.6 -26.4 Q 2.6 -30 1.2 -38 Z" fill="#000" opacity="0.08"/><ellipse cx="0" cy="-25.4" rx="3.2" ry="2.1" fill="#f6ceb2" opacity="0.7"/><ellipse cx="-2.3" cy="-23.9" rx="1.1" ry="0.7" fill="#7b6353" opacity="0.7"/><ellipse cx="2.3" cy="-23.9" rx="1.1" ry="0.7" fill="#7b6353" opacity="0.7"/><path d="M -4.4 -26.5 Q -5.2 -24.5 -3 -23.7" fill="none" stroke="#7b6353" stroke-opacity="0.5" stroke-width="0.9" stroke-linecap="round"/><path d="M 4.4 -26.5 Q 5.2 -24.5 3 -23.7" fill="none" stroke="#7b6353" stroke-opacity="0.5" stroke-width="0.9" stroke-linecap="round"/><path d="M -0.8 -37 Q -1.6 -31 -2.6 -28" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1.1" stroke-linecap="round"/><g id="s3_sci_eyeL"><g clip-path="url(#s3_sci_clip_eyeL)"><path d="M -15.8 -39 Q -10 -45.4 -4.2 -39 Q -10 -33.6 -15.8 -39 Z" fill="#f4f1ea"/><circle class="iris" cx="-9.6" cy="-38.6" r="3.4" fill="#2563EB" stroke="#143681" stroke-width="0.7"/><circle id="s3_sci_pupilL" class="pupil" cx="-9.6" cy="-38.6" r="1.7" fill="#0b0b0e"/><circle cx="-8.5" cy="-39.7" r="0.9" fill="#fff" opacity="0.92"/><circle cx="-10.5" cy="-37.7" r="0.45" fill="#fff" opacity="0.7"/><rect x="-18" y="-46" width="16" height="3.4" fill="#000" opacity="0.12"/></g><path d="M -15.8 -39 Q -10 -45.4 -4.2 -39" fill="none" stroke="#1a1213" stroke-width="1.5" stroke-linecap="round"/><path d="M -15 -38 Q -10 -33.6 -5 -38" fill="none" stroke="#876d5b" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/></g><g id="s3_sci_eyeR"><g clip-path="url(#s3_sci_clip_eyeR)"><path d="M 4.2 -39 Q 10 -45.4 15.8 -39 Q 10 -33.6 4.2 -39 Z" fill="#f4f1ea"/><circle class="iris" cx="9.6" cy="-38.6" r="3.4" fill="#2563EB" stroke="#143681" stroke-width="0.7"/><circle id="s3_sci_pupilR" class="pupil" cx="9.6" cy="-38.6" r="1.7" fill="#0b0b0e"/><circle cx="10.7" cy="-39.7" r="0.9" fill="#fff" opacity="0.92"/><circle cx="8.7" cy="-37.7" r="0.45" fill="#fff" opacity="0.7"/><rect x="2" y="-46" width="16" height="3.4" fill="#000" opacity="0.12"/></g><path d="M 4.2 -39 Q 10 -45.4 15.8 -39" fill="none" stroke="#1a1213" stroke-width="1.5" stroke-linecap="round"/><path d="M 5 -38 Q 10 -33.6 15 -38" fill="none" stroke="#876d5b" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/></g><path id="s3_sci_browL" d="M -17.5 -48.5 Q -10 -50.65 -2.5 -48.8 L -2.5 -46.6 Q -10 -48.45 -17.5 -46.3 Z" fill="#c0c5cc" stroke="#c0c5cc" stroke-width="0.6" stroke-linejoin="round"/><path id="s3_sci_browR" d="M 17.5 -48.5 Q 10 -50.65 2.5 -48.8 L 2.5 -46.6 Q 10 -48.45 17.5 -46.3 Z" fill="#c0c5cc" stroke="#c0c5cc" stroke-width="0.6" stroke-linejoin="round"/><g id="s3_sci_hair"><circle cx="-15" cy="-57" r="6.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-8" cy="-61" r="6.8" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="0" cy="-63" r="7" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="8" cy="-61" r="6.8" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="15" cy="-57" r="6.5" fill="url(#s3_sci_grad23)" stroke="#888b90" stroke-width="0.7"/><circle cx="-16.95" cy="-58.95" r="2.28" fill="#fff" opacity="0.12"/><circle cx="-10.04" cy="-63.04" r="2.38" fill="#fff" opacity="0.12"/><circle cx="-2.1" cy="-65.1" r="2.45" fill="#fff" opacity="0.12"/><circle cx="5.96" cy="-63.04" r="2.38" fill="#fff" opacity="0.12"/><circle cx="13.05" cy="-58.95" r="2.28" fill="#fff" opacity="0.12"/></g><g id="s3_sci_hat"></g></g><g id="s3_sci_armR" transform="translate(24, -110) rotate(0)"><path d="M -11.5 0 C -14.1 22.4 -9.67 46.2 -8.5 70 L 8.5 70 C 9.67 46.2 14.1 22.4 11.5 0 Z" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="0" r="11.5" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="70" r="8.5" fill="url(#s3_sci_grad7)"/><circle cx="0" cy="0" r="5.98" fill="#d8ae91" opacity="0.24"/><path d="M -13.2 0 C -15.8 22.4 -11.37 46.2 -10.2 70 L 10.2 70 C 11.37 46.2 15.8 22.4 13.2 0 Z" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="0" r="13.2" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="70" r="10.2" fill="url(#s3_sci_grad10)"/><circle cx="0" cy="0" r="6.86" fill="#1a3379" opacity="0.24"/><path d="M -3 16 Q -5 36 -3 58" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_forearmR" transform="translate(0, 70) rotate(0)"><path d="M -8.5 0 C -10.5 22.4 -6.7 46.2 -5.8 70 L 5.8 70 C 6.7 46.2 10.5 22.4 8.5 0 Z" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="0" r="8.5" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="70" r="5.8" fill="url(#s3_sci_grad8)"/><circle cx="0" cy="0" r="4.42" fill="#d8ae91" opacity="0.24"/><path d="M -10.2 0 C -12.2 19.2 -9 39.6 -8.1 60 L 8.1 60 C 9 39.6 12.2 19.2 10.2 0 Z" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="0" r="10.2" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="60" r="8.1" fill="url(#s3_sci_grad11)"/><circle cx="0" cy="0" r="5.3" fill="#1a3379" opacity="0.24"/><rect x="-7.8" y="56" width="15.6" height="9" rx="3.2" fill="#efece6" stroke="#11204c" stroke-width="0.7"/><path d="M -2 14 Q -4 32 -2 50" fill="none" stroke="#000" stroke-opacity="0.1" stroke-width="1.2" stroke-linecap="round"/><g id="s3_sci_wristR" transform="translate(0, 70) rotate(0)"><circle cx="0" cy="0" r="5.8" fill="url(#s3_sci_grad9)"/><circle cx="0" cy="0" r="2.9" fill="#000" opacity="0.08"/><rect x="-7" y="-3" width="14" height="19" rx="5.95" fill="url(#s3_sci_grad12)"/><g id="s3_sci_propR" transform="translate(0, 10) rotate(0)"><rect x="-2.4" y="-12" width="4.8" height="42" rx="2.4" fill="url(#s3_sci_grad26)"/><rect x="-3.4" y="26" width="6.8" height="6" rx="2" fill="url(#s3_sci_grad27)"/><circle cx="0" cy="48" r="16" fill="#cfe8f3" fill-opacity="0.35" stroke="#b9923b" stroke-width="3.6"/><circle cx="0" cy="48" r="13.2" fill="none" stroke="#8f6f26" stroke-width="0.8" stroke-opacity="0.6"/><path d="M -9 42 Q -6 35 1 33" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.75"/></g><g id="s3_sci_thumbR" transform="translate(-5.95, 3) rotate(-50)"><rect x="-2.17" y="0" width="4.34" height="9" rx="2.17" fill="url(#s3_sci_grad13)"/><g id="s3_sci_thumbRb" transform="translate(0, 9) rotate(-35)"><rect x="-1.96" y="0" width="3.92" height="7" rx="1.96" fill="url(#s3_sci_grad14)"/></g></g><g id="s3_sci_fingerR1" transform="translate(-4.34, 14) rotate(-62)"><rect x="-1.96" y="0" width="3.92" height="9" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerR1b" transform="translate(0, 9) rotate(-46)"><rect x="-1.75" y="0" width="3.5" height="7" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerR2" transform="translate(-1.47, 14) rotate(-62)"><rect x="-1.96" y="0" width="3.92" height="10.4" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerR2b" transform="translate(0, 10.4) rotate(-46)"><rect x="-1.75" y="0" width="3.5" height="7.8" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerR3" transform="translate(1.4, 14) rotate(62)"><rect x="-1.96" y="0" width="3.92" height="9.2" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerR3b" transform="translate(0, 9.2) rotate(46)"><rect x="-1.75" y="0" width="3.5" height="7" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g><g id="s3_sci_fingerR4" transform="translate(4.27, 14) rotate(62)"><rect x="-1.96" y="0" width="3.92" height="7.4" rx="1.96" fill="url(#s3_sci_grad14)"/><g id="s3_sci_fingerR4b" transform="translate(0, 7.4) rotate(46)"><rect x="-1.75" y="0" width="3.5" height="5.8" rx="1.75" fill="url(#s3_sci_grad15)"/></g></g></g></g></g></g></g>
+    </g>
+
+    <!-- CHARACTER 2: OSHPAZ (CHEF) -->
+    <g class="s3-chef" transform="translate(840, 490) scale(0.98)">
+      
+    <g id="s3_chef_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Oshpaz kiyimi oq gradienti -->
+        <linearGradient id="s3_chef_chefWhite" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+
+        <!-- Qora fartuk gradienti -->
+        <linearGradient id="s3_chef_chefApron" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="50%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+
+        <!-- Qizil bo'yinbog' (Neckerchief) -->
+        <linearGradient id="s3_chef_chefRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="100%" stop-color="#991b1b"/>
+        </linearGradient>
+
+        <!-- Tova po'lati (Cast Iron Skillet) -->
+        <linearGradient id="s3_chef_chefPanSteel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#64748b"/>
+          <stop offset="40%" stop-color="#334155"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+
+        <!-- Teri rangi -->
+        <linearGradient id="s3_chef_chefSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fed7aa"/>
+          <stop offset="60%" stop-color="#fdba74"/>
+          <stop offset="100%" stop-color="#fb923c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Qora oshpaz shimi va botinkasi) -->
+      <g id="s3_chef_legL" transform="translate(-16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+        <g id="s3_chef_shinL" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+          <g id="s3_chef_footL" transform="translate(0, 95)">
+            <path d="M-10,-4 L12,-4 L24,12 L22,17 L-11,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-11" y="14" width="34" height="4" rx="1.5" fill="#18181b"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s3_chef_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+        <g id="s3_chef_shinR" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+          <g id="s3_chef_footR" transform="translate(0, 95)">
+            <path d="M-10,-4 L12,-4 L24,12 L22,17 L-11,17 Z" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+            <rect x="-11" y="14" width="34" height="4" rx="1.5" fill="#18181b"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. TANA (GAVDA VA UNING ICHIDA BO'G'LANGAN QO'LLAR) -->
+      <g id="s3_chef_torso" transform="translate(0, 0)">
+        
+        <!-- 3a. CHAP QO'L (GAVDANING ORQASIDA: Kapgir/Cho'mich ushlagan) -->
+        <g id="s3_chef_armL" transform="translate(-24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s3_chef_chefWhite)" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.5"/>
+          
+          <!-- Chap tirsak -->
+          <g id="s3_chef_forearmL" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s3_chef_chefWhite)" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- Qaytarma oq manjet -->
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="-10" y="52" width="20" height="9" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            
+            <!-- Chap kaft -->
+            <g id="s3_chef_wristL" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s3_chef_chefSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s3_chef_chefSkin)"/>
+              
+              <!-- PROP: Oshxona cho'michi / Kapgiri (Kitchen Spatula/Ladle) -->
+              <g id="s3_chef_propL" transform="translate(0, 10)">
+                <!-- Yog'och dasta -->
+                <rect x="-2.5" y="-12" width="5" height="42" rx="2" fill="#78350f" stroke="#451a03" stroke-width="0.8"/>
+                <!-- Po'lat kapgir qoshiq/qirg'ich qismi -->
+                <path d="M-12,30 L12,30 L14,56 C14,64 -14,64 -14,56 Z" fill="url(#s3_chef_chefPanSteel)" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="-6" y1="36" x2="-6" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="0" y1="36" x2="0" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="6" y1="36" x2="6" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. GAVDA: OQ OSHPAZ KURTKASI (DOUBLE-BREASTED CHEF JACKET) -->
+        <path d="M-28,-124 L28,-124 L26,12 L-26,12 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.8"/>
+        
+        <!-- Qizil bo'yinbog' (Red Neckerchief) -->
+        <path d="M-14,-125 L0,-104 L14,-125 Z" fill="url(#s3_chef_chefRed)" stroke="#7f1d1d" stroke-width="1.2"/>
+        <path d="M-4,-105 L4,-105 L6,-88 L0,-82 L-6,-88 Z" fill="url(#s3_chef_chefRed)"/>
+        
+        <!-- Oshpaz kurtkasi qaytarmasi va ikki qator qora tugmalari -->
+        <path d="M-8,-120 L4,-55 L-4,12" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Tugmalar juftligi -->
+        <circle cx="-10" cy="-90" r="2.8" fill="#0f172a"/><circle cx="10" cy="-90" r="2.8" fill="#0f172a"/>
+        <circle cx="-10" cy="-68" r="2.8" fill="#0f172a"/><circle cx="10" cy="-68" r="2.8" fill="#0f172a"/>
+        <circle cx="-10" cy="-46" r="2.8" fill="#0f172a"/><circle cx="10" cy="-46" r="2.8" fill="#0f172a"/>
+        <circle cx="-10" cy="-24" r="2.8" fill="#0f172a"/><circle cx="10" cy="-24" r="2.8" fill="#0f172a"/>
+
+        <!-- Qora oshpaz fartugi (Chef Apron) -->
+        <path d="M-27,-28 L27,-28 L25,32 Q0,40 -25,32 Z" fill="url(#s3_chef_chefApron)" stroke="#09090b" stroke-width="1.5"/>
+        <!-- Fartuk cho'ntagi -->
+        <path d="M-14,-12 L14,-12 L12,18 L-12,18 Z" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+        <line x1="0" y1="-12" x2="0" y2="18" stroke="#475569" stroke-width="1"/>
+        <!-- Fartuk bog'ichi -->
+        <rect x="-28" y="-30" width="56" height="5" rx="1.5" fill="#475569"/>
+
+        <!-- 3c. BOSH VA MUKAMMAL OSHPAZ QALPOQ (TOQUE BLANCHE) -->
+        <g id="s3_chef_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-9" y="-12" width="18" height="14" fill="url(#s3_chef_chefSkin)"/>
+          
+          <!-- Do'mboq samimiy yuz -->
+          <ellipse cx="0" cy="-35" rx="23" ry="24" fill="url(#s3_chef_chefSkin)" stroke="#ea580c" stroke-width="0.8"/>
+          <!-- Qizil yonoqlar -->
+          <circle cx="-12" cy="-28" r="5" fill="#f87171" opacity="0.45"/>
+          <circle cx="12" cy="-28" r="5" fill="#f87171" opacity="0.45"/>
+
+          <!-- Quloqlar -->
+          <ellipse cx="-23" cy="-34" rx="4.5" ry="6.5" fill="url(#s3_chef_chefSkin)"/>
+          <ellipse cx="23" cy="-34" rx="4.5" ry="6.5" fill="url(#s3_chef_chefSkin)"/>
+
+          <!-- Katta oshpazcha qayrilgan mo'ylov (French curled mustache) -->
+          <path d="M0,-24 C-4,-24 -11,-30 -18,-24 C-24,-20 -20,-14 -16,-17 C-10,-20 -4,-18 0,-22 C4,-18 10,-20 16,-17 C20,-14 24,-20 18,-24 C11,-30 4,-24 0,-24 Z" fill="#3b2314" stroke="#1f1107" stroke-width="1"/>
+
+          <!-- Shodmon ko'zlar -->
+          <path d="M-14,-38 Q-9,-44 -4,-38" fill="none" stroke="#27272a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M4,-38 Q9,-44 14,-38" fill="none" stroke="#27272a" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="-9" cy="-36" r="2.4" fill="#0f172a"/><circle cx="-8.2" cy="-37" r="0.8" fill="#ffffff"/>
+          <circle cx="9" cy="-36" r="2.4" fill="#0f172a"/><circle cx="9.8" cy="-37" r="0.8" fill="#ffffff"/>
+
+          <!-- Burun -->
+          <ellipse cx="0" cy="-30" rx="4.2" ry="3.2" fill="#f97316" opacity="0.7"/>
+
+          <!-- Harakatlanuvchi og'iz va tabassum (Jaw & Smile) -->
+          <g id="s3_chef_jaw" transform="translate(0, 0)">
+            <path d="M-8,-16 Q0,-10 8,-16 Q0,-4 -8,-16 Z" fill="#881337"/>
+            <path d="M-6,-15 Q0,-12 6,-15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- BALAND MUKAMMAL OSHPAZ QALPOQ (TOQUE BLANCHE) -->
+          <g id="s3_chef_hat" transform="translate(0, -56)">
+            <!-- Qalpoq asosi / gardishi -->
+            <path d="M-21,0 L21,0 L20,14 L-20,14 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="-20" y1="8" x2="20" y2="8" stroke="#cbd5e1" stroke-width="1"/>
+            
+            <!-- Baland bo'rtgan gumbaz va vertikal burmalar -->
+            <path d="M-21,0 C-36,-20 -38,-50 -20,-72 C-6,-86 6,-86 20,-72 C38,-50 36,-20 21,0 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.8"/>
+            <!-- Qatlamli burmalar -->
+            <path d="M-14,-5 C-22,-30 -16,-62 -8,-76" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+            <path d="M-4,-5 C-8,-32 -4,-66 0,-80" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+            <path d="M6,-5 C12,-32 8,-66 4,-80" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+            <path d="M14,-5 C22,-30 16,-62 10,-76" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: Qovurish tovasi ushlagan) -->
+        <g id="s3_chef_armR" transform="translate(24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s3_chef_chefWhite)" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.5"/>
+          
+          <!-- O'ng tirsak -->
+          <g id="s3_chef_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s3_chef_chefWhite)" stroke="#cbd5e1" stroke-width="1.2"/>
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s3_chef_chefWhite)" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="-10" y="52" width="20" height="9" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            
+            <!-- O'ng kaft -->
+            <g id="s3_chef_wristR" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s3_chef_chefSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s3_chef_chefSkin)"/>
+              
+              <!-- PROP: Qovurish tovasi (Cast Iron Frying Pan with fried food) -->
+              <g id="s3_chef_propR" transform="translate(0, 10)">
+                <!-- Qora po'lat dasta -->
+                <rect x="-3" y="-14" width="6" height="38" rx="2.5" fill="#1e293b" stroke="#09090b" stroke-width="1"/>
+                <circle cx="0" cy="-10" r="2" fill="#f8fafc"/>
+                
+                <!-- Tova doirasi va hoshiyasi -->
+                <g transform="translate(0, 48)">
+                  <circle cx="0" cy="0" r="26" fill="url(#s3_chef_chefPanSteel)" stroke="#09090b" stroke-width="3"/>
+                  <circle cx="0" cy="0" r="22" fill="#18181b"/>
+                  
+                  <!-- Qovurilayotgan mazali tuxum / taom -->
+                  <ellipse cx="-2" cy="-2" rx="14" ry="11" fill="#f8fafc" opacity="0.95"/>
+                  <circle cx="2" cy="-1" r="6" fill="#f59e0b"/>
+                  <circle cx="3" cy="-2" r="2" fill="#fef3c7"/>
+                  <circle cx="-5" cy="5" r="1.5" fill="#16a34a"/>
+                  <circle cx="6" cy="4" r="1.2" fill="#dc2626"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+    </g>
+  </svg>
+    <div class="subtitle-bar">Xarita olimning laboratoriyasiga keltirildi. Olim kimyoviy sirni yechib yangi energiya kashf qildi, mohir oshpaz esa qahramonlarni shohona taom bilan quvvatlantirdi!</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-Qism: Tungi Megapolis va Sirli Xarita</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    }
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .stage > svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .subtitle-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(10, 15, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      letter-spacing: 0.3px;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-timer {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      font-weight: 700;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene-badge">🎬 1-Qism: Tungi Megapolis va Sirli Xarita</div>
+    <div class="scene-timer">12.0s</div>
+    <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Night City Sky -->
+      <linearGradient id="s1_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#050814"/>
+        <stop offset="60%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+
+      <!-- Street Light Glow -->
+      <radialGradient id="s1_lampGlow" cx="0.5" cy="0" r="0.8">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+        <stop offset="40%" stop-color="#fde047" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Taxi Headlight Beam -->
+      <linearGradient id="s1_headlight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+      </linearGradient>
+
+      <!-- Golden Map Scroll Glow -->
+      <radialGradient id="s1_mapGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+        <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <style>
+      @keyframes s1_star_twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+      @keyframes s1_window_flicker { 0%, 100% { opacity: 0.85; } 45% { opacity: 0.4; } 55% { opacity: 0.95; } }
+      @keyframes s1_coffee_steam { 0% { transform: translateY(0) scaleX(1); opacity: 0.7; } 100% { transform: translateY(-30px) scaleX(1.8); opacity: 0; } }
+      @keyframes s1_taxi_key_spin { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+      @keyframes s1_map_pulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #fbbf24); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 25px #f59e0b); } }
+      @keyframes s1_daydi_sway { 0%, 100% { transform: translate(780px, 510px) rotate(-1deg); } 50% { transform: translate(780px, 506px) rotate(1.5deg); } }
+      @keyframes s1_taxi_idle { 0%, 100% { transform: translate(370px, 500px) rotate(0deg); } 50% { transform: translate(370px, 497px) rotate(0.8deg); } }
+      @keyframes s1_camera_drift { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.04) translate(-15px, -5px); } }
+
+      .s1-cam { animation: s1_camera_drift 12s ease-in-out infinite alternate; }
+      .s1-star { animation: s1_star_twinkle 3s ease-in-out infinite alternate; }
+      .s1-win { animation: s1_window_flicker 4s ease-in-out infinite; }
+      .s1-steam { animation: s1_coffee_steam 2.2s ease-out infinite; }
+      .s1-key { transform-origin: 0 0; animation: s1_taxi_key_spin 2.5s linear infinite; }
+      .s1-map { transform-origin: center; animation: s1_map_pulse 2s ease-in-out infinite; }
+      .s1-taxi-char { animation: s1_taxi_idle 3.5s ease-in-out infinite; }
+      .s1-daydi-char { animation: s1_daydi_sway 4s ease-in-out infinite; }
+    </style>
+
+    <g class="s1-cam">
+      <!-- 1. Sky & Celestial -->
+      <rect width="1280" height="720" fill="url(#s1_sky)"/>
+      <circle cx="1060" cy="110" r="50" fill="#f8fafc" opacity="0.95"/>
+      <circle cx="1040" cy="100" r="45" fill="#0f172a" opacity="0.2"/>
+      <g fill="#ffffff">
+        <circle class="s1-star" cx="120" cy="70" r="2"/>
+        <circle class="s1-star" cx="280" cy="120" r="1.5" style="animation-delay: -1s;"/>
+        <circle class="s1-star" cx="450" cy="60" r="2.5" style="animation-delay: -2s;"/>
+        <circle class="s1-star" cx="620" cy="140" r="1.8" style="animation-delay: -0.5s;"/>
+        <circle class="s1-star" cx="800" cy="80" r="2" style="animation-delay: -1.7s;"/>
+        <circle class="s1-star" cx="950" cy="150" r="1.5"/>
+        <circle class="s1-star" cx="1180" cy="65" r="2.2" style="animation-delay: -1.2s;"/>
+      </g>
+
+      <!-- 2. Skyline Silhouette Buildings -->
+      <g fill="#0b1120">
+        <rect x="40" y="240" width="130" height="380"/>
+        <rect x="190" y="160" width="160" height="460"/>
+        <rect x="370" y="280" width="110" height="340"/>
+        <rect x="500" y="190" width="180" height="430"/>
+        <rect x="700" y="220" width="140" height="400"/>
+        <rect x="860" y="150" width="170" height="470"/>
+        <rect x="1050" y="250" width="190" height="370"/>
+      </g>
+
+      <!-- Windows Grids -->
+      <g fill="#fde047" opacity="0.8" class="s1-win">
+        <rect x="60" y="270" width="10" height="14" rx="1"/>
+        <rect x="90" y="270" width="10" height="14" rx="1"/>
+        <rect x="120" y="270" width="10" height="14" rx="1"/>
+        <rect x="60" y="310" width="10" height="14" rx="1"/>
+        <rect x="90" y="350" width="10" height="14" rx="1"/>
+        <rect x="220" y="200" width="14" height="18" rx="2"/>
+        <rect x="250" y="200" width="14" height="18" rx="2"/>
+        <rect x="280" y="200" width="14" height="18" rx="2"/>
+        <rect x="220" y="240" width="14" height="18" rx="2"/>
+        <rect x="280" y="240" width="14" height="18" rx="2"/>
+        <rect x="540" y="230" width="12" height="16" rx="1"/>
+        <rect x="580" y="230" width="12" height="16" rx="1"/>
+        <rect x="620" y="230" width="12" height="16" rx="1"/>
+        <rect x="730" y="260" width="12" height="16" rx="1"/>
+        <rect x="770" y="260" width="12" height="16" rx="1"/>
+        <rect x="890" y="190" width="14" height="18" rx="2"/>
+        <rect x="930" y="190" width="14" height="18" rx="2"/>
+        <rect x="970" y="190" width="14" height="18" rx="2"/>
+      </g>
+
+      <!-- 3. Street Ground & Sidewalk -->
+      <rect x="0" y="550" width="1280" height="170" fill="#0f172a"/>
+      <rect x="0" y="540" width="1280" height="16" fill="#334155"/>
+      <line x1="0" y1="640" x2="1280" y2="640" stroke="#facc15" stroke-width="4" stroke-dasharray="40,25"/>
+
+      <!-- 4. Street Lamp Post -->
+      <g transform="translate(680, 260)">
+        <path d="M0,290 L0,30 Q0,0 35,0 L50,0" stroke="#1e293b" stroke-width="8" fill="none"/>
+        <path d="M40,-5 L60,-5 L55,15 L45,15 Z" fill="#334155"/>
+        <ellipse cx="50" cy="15" rx="8" ry="3" fill="#fef08a"/>
+        <!-- Lamp light cone -->
+        <polygon points="50,15 -120,300 220,300" fill="url(#s1_lampGlow)" opacity="0.6"/>
+      </g>
+
+      <!-- 5. Yellow New York Taxi Cab (Parked) -->
+      <g transform="translate(60, 430)">
+        <!-- Headlight Beam -->
+        <polygon points="260,110 520,70 520,170" fill="url(#s1_headlight)"/>
+        <!-- Car Body -->
+        <path d="M20,110 L50,60 L180,60 L240,90 L270,110 L270,140 L10,140 L10,110 Z" fill="#eab308" stroke="#a16207" stroke-width="3"/>
+        <!-- Windows -->
+        <polygon points="60,68 115,68 115,95 55,95" fill="#38bdf8" opacity="0.75"/>
+        <polygon points="125,68 175,68 215,95 125,95" fill="#38bdf8" opacity="0.75"/>
+        <!-- Roof "TAXI" Sign -->
+        <rect x="100" y="45" width="40" height="15" rx="3" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+        <text x="120" y="56" font-size="9" font-family="sans-serif" font-weight="900" fill="#000000" text-anchor="middle">TAXI</text>
+        <!-- Checkerboard Stripe -->
+        <g fill="#000000">
+          <rect x="20" y="105" width="10" height="5"/>
+          <rect x="40" y="105" width="10" height="5"/>
+          <rect x="60" y="105" width="10" height="5"/>
+          <rect x="80" y="105" width="10" height="5"/>
+          <rect x="100" y="105" width="10" height="5"/>
+          <rect x="120" y="105" width="10" height="5"/>
+          <rect x="140" y="105" width="10" height="5"/>
+          <rect x="160" y="105" width="10" height="5"/>
+          <rect x="180" y="105" width="10" height="5"/>
+          <rect x="200" y="105" width="10" height="5"/>
+          <rect x="220" y="105" width="10" height="5"/>
+          <rect x="240" y="105" width="10" height="5"/>
+        </g>
+        <!-- Wheels -->
+        <circle cx="65" cy="140" r="24" fill="#09090b" stroke="#27272a" stroke-width="3"/>
+        <circle cx="65" cy="140" r="10" fill="#94a3b8"/>
+        <circle cx="215" cy="140" r="24" fill="#09090b" stroke="#27272a" stroke-width="3"/>
+        <circle cx="215" cy="140" r="10" fill="#94a3b8"/>
+        <!-- Headlight Bulb -->
+        <circle cx="265" cy="115" r="7" fill="#fef08a"/>
+      </g>
+
+      <!-- 6. CHARACTER 1: TAXI HAYDOVCHISI (Standing by cab) -->
+      <g class="s1-taxi-char" transform="translate(370, 500) scale(0.95)">
+        
+    <g id="s1_taxi_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Taksi Sariq Gradienti (Iconic Amber Gold) -->
+        <linearGradient id="s1_taxi_taxiYellow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="35%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+
+        <!-- Bomber / Charm kurtka gradienti -->
+        <linearGradient id="s1_taxi_taxiJacket" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="45%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+
+        <linearGradient id="s1_taxi_taxiJacketLeather" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#451a03"/>
+          <stop offset="50%" stop-color="#291203"/>
+          <stop offset="100%" stop-color="#120701"/>
+        </linearGradient>
+
+        <!-- Teri rangi -->
+        <linearGradient id="s1_taxi_taxiSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fed7aa"/>
+          <stop offset="60%" stop-color="#fdba74"/>
+          <stop offset="100%" stop-color="#fb923c"/>
+        </linearGradient>
+
+        <!-- Rul po'lati va xromi (Steering Wheel Chrome & Leather) -->
+        <linearGradient id="s1_taxi_wheelLeather" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3f3f46"/>
+          <stop offset="50%" stop-color="#18181b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+        <linearGradient id="s1_taxi_chromeSpoke" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#94a3b8"/>
+          <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+
+        <!-- Ko'zoynak linzalari (Aviator tint) -->
+        <linearGradient id="s1_taxi_sunglassLens" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+          <stop offset="40%" stop-color="#0284c7" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.98"/>
+        </linearGradient>
+
+        <!-- Qahva stakani va qopqog'i -->
+        <linearGradient id="s1_taxi_coffeeCup" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Qulay jinsi/bryuk va haydovchi mokasinalari) -->
+      <g id="s1_taxi_legL" transform="translate(-16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+        <g id="s1_taxi_shinL" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Tizza qismi choklari -->
+          <path d="M-7,25 Q0,30 7,25" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+          
+          <g id="s1_taxi_footL" transform="translate(0, 95)">
+            <!-- Haydovchi poyabzali (Leather driving shoe with white sole) -->
+            <path d="M-11,-4 L12,-4 L25,12 L22,17 L-12,17 Z" fill="#451a03" stroke="#1c0b02" stroke-width="1.5"/>
+            <rect x="-12" y="14" width="36" height="4" rx="1.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.8"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s1_taxi_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L10,95 L-10,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="13" fill="#0f172a"/>
+        <g id="s1_taxi_shinR" transform="translate(0, 95)">
+          <path d="M-10,0 L10,0 L8,95 L-8,95 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+          <path d="M-7,25 Q0,30 7,25" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+          
+          <g id="s1_taxi_footR" transform="translate(0, 95)">
+            <path d="M-11,-4 L12,-4 L25,12 L22,17 L-12,17 Z" fill="#451a03" stroke="#1c0b02" stroke-width="1.5"/>
+            <rect x="-12" y="14" width="36" height="4" rx="1.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.8"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. GAVDA (BOMBER KURTKA, TAKSI BEZAKLARI VA BO'G'INLAR) -->
+      <g id="s1_taxi_torso" transform="translate(0, 0)">
+        
+        <!-- 3a. CHAP QO'L (GAVDANING ORQASIDA: Issiq kofe yoki pult-kalit) -->
+        <g id="s1_taxi_armL" transform="translate(-24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Sariq chiziqli yeng bezagi -->
+          <line x1="-10" y1="20" x2="10" y2="20" stroke="url(#s1_taxi_taxiYellow)" stroke-width="2.5"/>
+          
+          <!-- Chap tirsak -->
+          <g id="s1_taxi_forearmL" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+            <!-- Qora qaytarma manjet -->
+            <rect x="-9.5" y="52" width="19" height="8" rx="2" fill="#0f172a"/>
+            <!-- Qo'l soati (Driver's wristwatch) -->
+            <rect x="-10.5" y="44" width="21" height="5" rx="1.5" fill="#d97706"/>
+            <circle cx="0" cy="46.5" r="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1"/>
+            
+            <!-- Chap kaft -->
+            <g id="s1_taxi_wristL" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s1_taxi_taxiSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s1_taxi_taxiSkin)"/>
+              
+              <!-- PROP: Qahva stakani (Takeaway Hot Coffee with yellow Taxi sleeve) -->
+              <g id="s1_taxi_propL" transform="translate(0, 10)">
+                <!-- Stakan korpusi -->
+                <path d="M-9,-4 L9,-4 L7,24 L-7,24 Z" fill="url(#s1_taxi_coffeeCup)" stroke="#cbd5e1" stroke-width="1"/>
+                <!-- Sariq taksi karton ushlagichi (Checker heat sleeve) -->
+                <path d="M-8.2,3 L8.2,3 L7.4,17 L-7.4,17 Z" fill="url(#s1_taxi_taxiYellow)"/>
+                <!-- Kichik shashka naqshi -->
+                <rect x="-7" y="7" width="3.5" height="3" fill="#0f172a"/>
+                <rect x="0" y="7" width="3.5" height="3" fill="#0f172a"/>
+                <rect x="-3.5" y="10" width="3.5" height="3" fill="#0f172a"/>
+                <rect x="3.5" y="10" width="3.5" height="3" fill="#0f172a"/>
+                <!-- Qora ichish qopqog'i -->
+                <rect x="-10" y="-8" width="20" height="5" rx="2" fill="#0f172a"/>
+                <!-- Issiq bug' to'lqini -->
+                <path d="M-2,-10 Q-5,-16 -1,-22" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M3,-11 Q6,-17 2,-24" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. GAVDA: ZAMONAVIY BOMBER KURTKA VA TAKSI HAYDOVCHI BEYDJIGI -->
+        <path d="M-28,-124 L28,-124 L25,12 L-25,12 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="2"/>
+        
+        <!-- Ko'krakdagi oq/sariq futbolka & zamok -->
+        <polygon points="-10,-124 10,-124 0,-70" fill="#f8fafc"/>
+        <line x1="0" y1="-70" x2="0" y2="10" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="-1.5" y="-68" width="3" height="6" rx="1" fill="#e2e8f0"/>
+
+        <!-- TAKSI SHASHKA NAQSHI (Chest Checkerboard Stripe) -->
+        <g transform="translate(-25, -60)">
+          <!-- Sariq lenta asosi -->
+          <rect x="0" y="0" width="50" height="12" fill="url(#s1_taxi_taxiYellow)"/>
+          <!-- Qora shashkalar -->
+          <rect x="2" y="0" width="6" height="6" fill="#0f172a"/>
+          <rect x="14" y="0" width="6" height="6" fill="#0f172a"/>
+          <rect x="26" y="0" width="6" height="6" fill="#0f172a"/>
+          <rect x="38" y="0" width="6" height="6" fill="#0f172a"/>
+          <rect x="8" y="6" width="6" height="6" fill="#0f172a"/>
+          <rect x="20" y="6" width="6" height="6" fill="#0f172a"/>
+          <rect x="32" y="6" width="6" height="6" fill="#0f172a"/>
+          <rect x="44" y="6" width="6" height="6" fill="#0f172a"/>
+        </g>
+
+        <!-- Cho'ntakdagi Taksi Haydovchisi guvohnomasi (Driver ID Badge with Lanyard) -->
+        <g transform="translate(10, -92)">
+          <!-- Tasma -->
+          <path d="M0,-24 L3,0" stroke="#f59e0b" stroke-width="1.8"/>
+          <!-- Beydjik kartasi -->
+          <rect x="-2" y="0" width="13" height="17" rx="1.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.8"/>
+          <!-- Kichik surat va matn simulyatsiyasi -->
+          <rect x="0" y="2" width="5" height="6" fill="#0284c7"/>
+          <line x1="6" y1="3" x2="9" y2="3" stroke="#64748b" stroke-width="0.8"/>
+          <line x1="6" y1="6" x2="9" y2="6" stroke="#64748b" stroke-width="0.8"/>
+          <rect x="0" y="10" width="9" height="2" fill="#eab308"/>
+        </g>
+
+        <!-- Kurtka yoqasi (Ribbed Bomber Collar) -->
+        <path d="M-18,-124 Q0,-115 18,-124" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+        
+        <!-- Kamar va oltin qisqich (Belt & Buckle) -->
+        <rect x="-26" y="4" width="52" height="10" rx="1.5" fill="#1c1917"/>
+        <rect x="-6" y="2" width="12" height="14" rx="2" fill="url(#s1_taxi_taxiYellow)" stroke="#b45309" stroke-width="1.2"/>
+        <rect x="-3" y="5" width="6" height="8" rx="1" fill="#1c1917"/>
+
+        <!-- 3c. BOSH, HAYDOVCHI KEPKASI VA KO'ZOYNAK -->
+        <g id="s1_taxi_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-9" y="-12" width="18" height="15" fill="url(#s1_taxi_taxiSkin)"/>
+          
+          <!-- Haydovchi yuzi -->
+          <ellipse cx="0" cy="-35" rx="22" ry="24" fill="url(#s1_taxi_taxiSkin)" stroke="#ea580c" stroke-width="0.8"/>
+          
+          <!-- Quloqlar -->
+          <ellipse cx="-22" cy="-34" rx="4.5" ry="6.5" fill="url(#s1_taxi_taxiSkin)"/>
+          <ellipse cx="22" cy="-34" rx="4.5" ry="6.5" fill="url(#s1_taxi_taxiSkin)"/>
+
+          <!-- Sochlar va baqenbard (Sideburns) -->
+          <path d="M-22,-44 L-19,-30 L-22,-28 Z" fill="#292524"/>
+          <path d="M22,-44 L19,-30 L22,-28 Z" fill="#292524"/>
+
+          <!-- Qalin haydovcha mo'ylov (Classic Driver Mustache) -->
+          <path d="M0,-24 C-3,-24 -9,-28 -15,-23 C-18,-20 -15,-16 -12,-18 C-8,-20 -3,-18 0,-21 C3,-18 8,-20 12,-18 C15,-16 18,-20 15,-23 C9,-28 3,-24 0,-24 Z" fill="#292524" stroke="#1c1917" stroke-width="0.8"/>
+
+          <!-- Burun -->
+          <path d="M0,-35 L-2,-27 L3,-27" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- AVIATOR KO'ZOYNAK (STYLISH POLARIZED SUNGLASSES) -->
+          <g id="s1_taxi_glasses" transform="translate(0, -38)">
+            <!-- Oltin hoshiyasi / ko'prikcha -->
+            <path d="M-18,-6 L18,-6" stroke="#f59e0b" stroke-width="1.8"/>
+            <path d="M-4,-4 Q0,-2 4,-4" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+            <!-- Chap linza -->
+            <path d="M-18,-6 C-18,-6 -6,-6 -6,-6 C-6,3 -10,8 -14,8 C-18,8 -18,2 -18,-6 Z" fill="url(#s1_taxi_sunglassLens)" stroke="#d97706" stroke-width="1.4"/>
+            <path d="M-15,-3 L-9,3" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+            <!-- O'ng linza -->
+            <path d="M6,-6 C6,-6 18,-6 18,-6 C18,2 18,8 14,8 C10,8 6,3 6,-6 Z" fill="url(#s1_taxi_sunglassLens)" stroke="#d97706" stroke-width="1.4"/>
+            <path d="M9,-3 L15,3" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </g>
+
+          <!-- Og'iz va samimiy tabassum (Jaw & Speech) -->
+          <g id="s1_taxi_jaw" transform="translate(0, 0)">
+            <path d="M-7,-16 Q0,-10 7,-16 Q0,-6 -7,-16 Z" fill="#881337"/>
+            <line x1="-5" y1="-15" x2="5" y2="-15" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- KLASSIK HAYDOVCHI KEPKASI (CABBIE / FLAT CAP) -->
+          <g id="s1_taxi_hat" transform="translate(0, -50)">
+            <!-- Kepka asosiy gumbazi -->
+            <path d="M-26,-2 C-28,-22 28,-22 26,-2 L24,6 L-24,6 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="2"/>
+            
+            <!-- Shashkali lenta gardishi -->
+            <rect x="-24" y="0" width="48" height="6" fill="url(#s1_taxi_taxiYellow)"/>
+            <rect x="-23" y="0" width="5" height="6" fill="#0f172a"/>
+            <rect x="-13" y="0" width="5" height="6" fill="#0f172a"/>
+            <rect x="-3" y="0" width="5" height="6" fill="#0f172a"/>
+            <rect x="7" y="0" width="5" height="6" fill="#0f172a"/>
+            <rect x="17" y="0" width="5" height="6" fill="#0f172a"/>
+
+            <!-- Kepka old soyaboni (Visor) -->
+            <path d="M-22,6 C-14,14 14,14 22,6 L26,9 C16,19 -16,19 -26,9 Z" fill="#0f172a" stroke="#000000" stroke-width="1.2"/>
+            
+            <!-- Kepka ustidagi tugma -->
+            <ellipse cx="0" cy="-21" rx="4" ry="2" fill="#0f172a"/>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: Avtomobil ruli ushlagan) -->
+        <g id="s1_taxi_armR" transform="translate(24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="12" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M-11,0 L11,0 L9,70 L-9,70 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="-10" y1="20" x2="10" y2="20" stroke="url(#s1_taxi_taxiYellow)" stroke-width="2.5"/>
+          
+          <!-- O'ng tirsak -->
+          <g id="s1_taxi_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M-9,0 L9,0 L8,55 L-8,55 Z" fill="url(#s1_taxi_taxiJacket)" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="-9.5" y="52" width="19" height="8" rx="2" fill="#0f172a"/>
+            
+            <!-- O'ng kaft -->
+            <g id="s1_taxi_wristR" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s1_taxi_taxiSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s1_taxi_taxiSkin)"/>
+              
+              <!-- PROP: MASHINA KALITI VA PULTI (CAR REMOTE KEY FOB & KEYCHAIN) -->
+              <g id="s1_taxi_propR" transform="translate(0, 10)">
+                <!-- Kalit halqasi (Key ring) -->
+                <circle cx="0" cy="0" r="7" fill="none" stroke="url(#s1_taxi_chromeSpoke)" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="5" fill="none" stroke="#334155" stroke-width="0.8"/>
+                
+                <!-- 1. Metall kalit (Car key blade with teeth) -->
+                <g transform="translate(0, 5)">
+                  <!-- Kalit boshi -->
+                  <rect x="-4" y="0" width="8" height="9" rx="2" fill="#18181b" stroke="#09090b" stroke-width="0.8"/>
+                  <!-- Kalit temir pichoq qismi (Key blade) -->
+                  <rect x="-2" y="8" width="4" height="26" fill="url(#s1_taxi_chromeSpoke)" stroke="#334155" stroke-width="0.8"/>
+                  <!-- Kalit tishlari (Teeth cutouts) -->
+                  <rect x="0.8" y="14" width="2" height="3" fill="#334155"/>
+                  <rect x="0.8" y="21" width="2.5" height="3" fill="#334155"/>
+                  <rect x="0.8" y="27" width="1.8" height="3" fill="#334155"/>
+                  <!-- O'rta ariqcha (Groove) -->
+                  <line x1="0" y1="9" x2="0" y2="32" stroke="#475569" stroke-width="0.8"/>
+                </g>
+
+                <!-- 2. Avtomobil pulti (Car alarm remote key fob) -->
+                <g transform="translate(9, 6) rotate(18)">
+                  <!-- Halqa ulanmasi -->
+                  <rect x="-1" y="-5" width="2" height="5" fill="#94a3b8"/>
+                  <!-- Pult korpusi (Black matte remote casing) -->
+                  <rect x="-6" y="0" width="12" height="24" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+                  <!-- Sariq hoshiyali yon chiziq -->
+                  <line x1="-5.5" y1="3" x2="-5.5" y2="21" stroke="#f59e0b" stroke-width="0.8"/>
+                  <line x1="5.5" y1="3" x2="5.5" y2="21" stroke="#f59e0b" stroke-width="0.8"/>
+                  <!-- Pult tugmalari (Lock, Unlock, Trunk) -->
+                  <circle cx="0" cy="5" r="2.2" fill="#334155" stroke="#64748b" stroke-width="0.6"/>
+                  <circle cx="0" cy="11" r="2.2" fill="#334155" stroke="#64748b" stroke-width="0.6"/>
+                  <rect x="-2.2" y="16" width="4.4" height="2.5" rx="1" fill="#334155"/>
+                  <!-- Qizil indikator LED -->
+                  <circle cx="0" cy="21" r="0.9" fill="#ef4444"/>
+                </g>
+
+                <!-- 3. Sariq charm taxi brelogi (Yellow Taxi keychain tag) -->
+                <g transform="translate(-8, 7) rotate(-16)">
+                  <!-- Tasma -->
+                  <rect x="-4" y="0" width="8" height="20" rx="2" fill="url(#s1_taxi_taxiYellow)" stroke="#b45309" stroke-width="0.8"/>
+                  <!-- Shashka nuqtalari -->
+                  <rect x="-3" y="3" width="2.5" height="2.5" fill="#0f172a"/>
+                  <rect x="0.5" y="3" width="2.5" height="2.5" fill="#0f172a"/>
+                  <rect x="-1.2" y="5.5" width="2.5" height="2.5" fill="#0f172a"/>
+                  <rect x="-3" y="8" width="2.5" height="2.5" fill="#0f172a"/>
+                  <rect x="0.5" y="8" width="2.5" height="2.5" fill="#0f172a"/>
+                  <!-- "TAXI" / Metall qisqich -->
+                  <rect x="-3" y="13" width="6" height="5" rx="1" fill="#18181b"/>
+                  <circle cx="0" cy="15.5" r="1.2" fill="#facc15"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+        <!-- Steam from Coffee Cup -->
+        <path class="s1-steam" d="M-22,-45 Q-26,-65 -22,-85" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.6"/>
+        <path class="s1-steam" d="M-18,-45 Q-14,-65 -18,-85" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.5" style="animation-delay: -1s;"/>
+      </g>
+
+      <!-- 7. PROP: GLOWING ANCIENT MAP SCROLL ON PAVEMENT -->
+      <g class="s1-map" transform="translate(720, 540)">
+        <circle cx="0" cy="0" r="35" fill="url(#s1_mapGlow)"/>
+        <!-- Scroll Body -->
+        <rect x="-18" y="-7" width="36" height="14" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <path d="M-16,-3 Q0,-6 16,-3" stroke="#b45309" stroke-width="1.2" fill="none"/>
+        <path d="M-16,3 Q0,6 16,3" stroke="#b45309" stroke-width="1.2" fill="none"/>
+        <!-- Red Wax Seal with Dragon Crest -->
+        <circle cx="0" cy="0" r="5" fill="#dc2626"/>
+        <polygon points="0,-3 1.5,-1 3,1 0,3 -3,1 -1.5,-1" fill="#fbbf24"/>
+      </g>
+
+      <!-- 8. CHARACTER 2: DAYDI (Walking toward the scroll) -->
+      <g class="s1-daydi-char" transform="translate(800, 510) scale(0.95)">
+        
+    <g id="s1_daydi_root" transform="translate(0, 0)">
+      <defs>
+        <!-- Palto va yamoqlar gradienti (Weathered Coat Fabric) -->
+        <linearGradient id="s1_daydi_coatGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#57534e"/>
+          <stop offset="45%" stop-color="#44403c"/>
+          <stop offset="100%" stop-color="#292524"/>
+        </linearGradient>
+
+        <!-- To'qilgan sharf (Knitted Scarf) -->
+        <linearGradient id="s1_daydi_scarfGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c2410c"/>
+          <stop offset="50%" stop-color="#9a3412"/>
+          <stop offset="100%" stop-color="#7c2d12"/>
+        </linearGradient>
+
+        <!-- Sviter chiziqlari (Striped Inner Sweater) -->
+        <linearGradient id="s1_daydi_sweaterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78716c"/>
+          <stop offset="50%" stop-color="#57534e"/>
+          <stop offset="100%" stop-color="#292524"/>
+        </linearGradient>
+
+        <!-- Yog'och hassa (Carved Rustic Wood Staff) -->
+        <linearGradient id="s1_daydi_woodStaff" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#854d0e"/>
+          <stop offset="40%" stop-color="#713f12"/>
+          <stop offset="100%" stop-color="#422006"/>
+        </linearGradient>
+
+        <!-- Teri rangi (Quyosh va shamolda toblangan) -->
+        <linearGradient id="s1_daydi_weatheredSkin" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.3"/>
+          <stop offset="20%" stop-color="#fed7aa"/>
+          <stop offset="60%" stop-color="#fba16c"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+
+        <!-- Qalay krujka (Weathered Tin Cup) -->
+        <linearGradient id="s1_daydi_tinCup" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94a3b8"/>
+          <stop offset="40%" stop-color="#64748b"/>
+          <stop offset="100%" stop-color="#334155"/>
+        </linearGradient>
+
+        <!-- Qizil tugun (Red Bindle Bandana) -->
+        <radialGradient id="s1_daydi_bindleGrad" cx="0.4" cy="0.4" r="0.6">
+          <stop offset="0%" stop-color="#f87171"/>
+          <stop offset="60%" stop-color="#dc2626"/>
+          <stop offset="100%" stop-color="#991b1b"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 1. CHAP OYOQ (Yamoqli keng shim va eskirgan botinka) -->
+      <g id="s1_daydi_legL" transform="translate(-16, 0)">
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="#334155" stroke="#1e293b" stroke-width="1.8"/>
+        <!-- Tizzadagi yamoq -->
+        <rect x="-8" y="25" width="16" height="18" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1"/>
+        <line x1="-7" y1="23" x2="-7" y2="27" stroke="#e2e8f0" stroke-width="0.8"/>
+        <line x1="7" y1="23" x2="7" y2="27" stroke="#e2e8f0" stroke-width="0.8"/>
+        <circle cx="0" cy="0" r="13" fill="#1e293b"/>
+        
+        <g id="s1_daydi_shinL" transform="translate(0, 95)">
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="#334155" stroke="#1e293b" stroke-width="1.8"/>
+          <!-- Shimidagi yirtiq va burmalar -->
+          <line x1="-5" y1="40" x2="4" y2="44" stroke="#1e293b" stroke-width="1.5"/>
+          <line x1="-6" y1="70" x2="3" y2="74" stroke="#1e293b" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="10" fill="#1e293b"/>
+          
+          <g id="s1_daydi_footL" transform="translate(0, 95)">
+            <!-- Eskirgan charm botinka (Worn leather boot) -->
+            <path d="M-11,-4 L12,-4 L26,12 L22,17 L-12,17 Z" fill="#451a03" stroke="#1c0b02" stroke-width="1.5"/>
+            <!-- Teshik va bog'ichlar -->
+            <rect x="-12" y="14" width="37" height="4" rx="1.5" fill="#1c0b02"/>
+            <line x1="4" y1="-2" x2="7" y2="8" stroke="#ca8a04" stroke-width="1.2"/>
+            <line x1="1" y1="3" x2="10" y2="3" stroke="#ca8a04" stroke-width="1.2"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 2. O'NG OYOQ -->
+      <g id="s1_daydi_legR" transform="translate(16, 0)">
+        <path d="M-13,0 L13,0 L11,95 L-11,95 Z" fill="#334155" stroke="#1e293b" stroke-width="1.8"/>
+        <!-- Boshqacha yamoq -->
+        <rect x="-7" y="45" width="14" height="15" rx="2" fill="#57534e" stroke="#292524" stroke-width="1"/>
+        <circle cx="0" cy="0" r="13" fill="#1e293b"/>
+        
+        <g id="s1_daydi_shinR" transform="translate(0, 95)">
+          <path d="M-11,0 L11,0 L9,95 L-9,95 Z" fill="#334155" stroke="#1e293b" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="10" fill="#1e293b"/>
+          
+          <g id="s1_daydi_footR" transform="translate(0, 95)">
+            <path d="M-11,-4 L12,-4 L26,12 L22,17 L-12,17 Z" fill="#451a03" stroke="#1c0b02" stroke-width="1.5"/>
+            <rect x="-12" y="14" width="37" height="4" rx="1.5" fill="#1c0b02"/>
+            <line x1="4" y1="-2" x2="7" y2="8" stroke="#ca8a04" stroke-width="1.2"/>
+            <line x1="1" y1="3" x2="10" y2="3" stroke="#ca8a04" stroke-width="1.2"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. GAVDA: ESKIRGAN YAMOQLI PALTO, SHARF VA SVITER -->
+      <g id="s1_daydi_torso" transform="translate(0, 0)">
+        
+        <!-- 3a. CHAP QO'L (GAVDANING ORQASIDA: Qalay krujka ushlagan) -->
+        <g id="s1_daydi_armL" transform="translate(-24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="13" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+          <!-- Tirsak ustidagi yamoq -->
+          <ellipse cx="0" cy="45" rx="7" ry="11" fill="#78350f" stroke="#451a03" stroke-width="0.8"/>
+          
+          <!-- Chap tirsak -->
+          <g id="s1_daydi_forearmL" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.2"/>
+            <path d="M-10,0 L10,0 L9,55 L-9,55 Z" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+            
+            <!-- Barmoqlari ochiq jun qo'lqop (Fingerless glove) -->
+            <rect x="-10.5" y="48" width="21" height="14" rx="3" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            
+            <!-- Chap kaft va ochiq barmoqlar -->
+            <g id="s1_daydi_wristL" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s1_daydi_weatheredSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s1_daydi_weatheredSkin)"/>
+              
+              <!-- PROP: TANGALAR SOLINADIGAN QALAY KRUJKA (TIN CUP WITH COINS) -->
+              <g id="s1_daydi_propL" transform="translate(0, 10)">
+                <!-- Krujka qulog'i -->
+                <path d="M-9,2 Q-17,11 -9,20" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Krujka korpusi -->
+                <rect x="-9" y="0" width="18" height="24" rx="3" fill="url(#s1_daydi_tinCup)" stroke="#1e293b" stroke-width="1.2"/>
+                <line x1="-9" y1="5" x2="9" y2="5" stroke="#cbd5e1" stroke-width="0.8"/>
+                <line x1="-9" y1="19" x2="9" y2="19" stroke="#334155" stroke-width="0.8"/>
+                <!-- Ichidagi bir-ikki tangalar akslanishi (Coins inside) -->
+                <ellipse cx="0" cy="0" rx="9" ry="3.5" fill="#1e293b"/>
+                <circle cx="-3" cy="0" r="2.2" fill="#f59e0b"/>
+                <circle cx="2" cy="-0.5" r="2" fill="#e2e8f0"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3b. GAVDA: ESKIRGAN UZUN PALTO VA ICHKI SVITER -->
+        <!-- Palto orqa etagi -->
+        <path d="M-30,-124 L30,-124 L34,35 L-34,35 Z" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="2"/>
+        <!-- Etakning yirtiq pastki qirrasi -->
+        <path d="M-34,35 L-24,31 L-14,36 L-4,32 L6,35 L16,30 L26,35 L34,35" stroke="#1c1917" stroke-width="1.5" fill="none"/>
+
+        <!-- Ichki to'qilgan sviter (Striped sweater) -->
+        <polygon points="-14,-124 14,-124 8,-20 -8,-20" fill="url(#s1_daydi_sweaterGrad)"/>
+        <!-- Sviter gorizontal chiziqlari -->
+        <line x1="-12" y1="-105" x2="12" y2="-105" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="-10" y1="-85" x2="10" y2="-85" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="-9" y1="-65" x2="9" y2="-65" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="-8" y1="-45" x2="8" y2="-45" stroke="#d97706" stroke-width="2.2"/>
+
+        <!-- Palto old qaytarmasi (Coat Lapels & Buttons) -->
+        <path d="M-28,-124 L-8,-30 L-26,30 Z" fill="#44403c" stroke="#1c1917" stroke-width="1.2"/>
+        <path d="M28,-124 L8,-30 L26,30 Z" fill="#44403c" stroke="#1c1917" stroke-width="1.2"/>
+        <!-- Har xil kattalikdagi aralash tugmalar -->
+        <circle cx="2" cy="-45" r="3.2" fill="#78350f" stroke="#451a03" stroke-width="0.8"/>
+        <circle cx="2" cy="-20" r="2.5" fill="#0f172a" stroke="#000000" stroke-width="0.8"/>
+        <circle cx="2" cy="5" r="3.5" fill="#ca8a04" stroke="#713f12" stroke-width="0.8"/>
+
+        <!-- Paltodagi katta to'rtburchak yamoq (Patch) -->
+        <g transform="translate(-24, -15)">
+          <rect x="0" y="0" width="16" height="18" rx="1.5" fill="#713f12" stroke="#451a03" stroke-width="0.8"/>
+          <!-- Choklar (Stitches) -->
+          <line x1="2" y1="2" x2="5" y2="2" stroke="#e2e8f0" stroke-width="0.8"/>
+          <line x1="11" y1="2" x2="14" y2="2" stroke="#e2e8f0" stroke-width="0.8"/>
+          <line x1="2" y1="16" x2="5" y2="16" stroke="#e2e8f0" stroke-width="0.8"/>
+          <line x1="11" y1="16" x2="14" y2="16" stroke="#e2e8f0" stroke-width="0.8"/>
+        </g>
+
+        <!-- Qalin o'ralgan sharf (Warm Knitted Scarf) -->
+        <g transform="translate(0, -125)">
+          <ellipse cx="0" cy="2" rx="20" ry="10" fill="url(#s1_daydi_scarfGrad)" stroke="#7c2d12" stroke-width="1.5"/>
+          <path d="M-6,6 L-4,35 L4,35 L6,6 Z" fill="url(#s1_daydi_scarfGrad)" stroke="#7c2d12" stroke-width="1.2"/>
+          <!-- Sharf uchi shokilalari (Fringes) -->
+          <line x1="-3" y1="35" x2="-3" y2="42" stroke="#9a3412" stroke-width="1.5"/>
+          <line x1="0" y1="35" x2="0" y2="42" stroke="#9a3412" stroke-width="1.5"/>
+          <line x1="3" y1="35" x2="3" y2="42" stroke="#9a3412" stroke-width="1.5"/>
+        </g>
+
+        <!-- Arqon bilan bog'langan kamar (Rope Belt) -->
+        <rect x="-29" y="10" width="58" height="6" rx="2" fill="#ca8a04" stroke="#713f12" stroke-width="1"/>
+        <line x1="-28" y1="13" x2="28" y2="13" stroke="#713f12" stroke-width="1" stroke-dasharray="3 2"/>
+
+        <!-- 3c. BOSH, TRIKOTAJ SHAPKA (BEANIE) VA SOQOL -->
+        <g id="s1_daydi_head" transform="translate(0, -135)">
+          <!-- Bo'yin -->
+          <rect x="-9" y="-12" width="18" height="15" fill="url(#s1_daydi_weatheredSkin)"/>
+          
+          <!-- Daydi yuzi -->
+          <ellipse cx="0" cy="-35" rx="22" ry="24" fill="url(#s1_daydi_weatheredSkin)" stroke="#c2410c" stroke-width="0.8"/>
+          
+          <!-- Quloqlar -->
+          <ellipse cx="-22" cy="-34" rx="4.5" ry="6.5" fill="url(#s1_daydi_weatheredSkin)"/>
+          <ellipse cx="22" cy="-34" rx="4.5" ry="6.5" fill="url(#s1_daydi_weatheredSkin)"/>
+
+          <!-- Peshanadagi leykoplastir (Band-aid on brow) -->
+          <rect x="5" y="-50" width="10" height="4.5" rx="1.5" transform="rotate(22 5 -50)" fill="#fde047" stroke="#ca8a04" stroke-width="0.6"/>
+
+          <!-- Yuz ajinlari va ko'z atrofi -->
+          <path d="M-12,-43 Q-5,-45 0,-43 Q5,-45 12,-43" fill="none" stroke="#9a3412" stroke-width="0.8" opacity="0.6"/>
+          <path d="M-15,-38 L-4,-37" stroke="#44403c" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M4,-37 L15,-38" stroke="#44403c" stroke-width="2.6" stroke-linecap="round"/>
+          
+          <!-- Samimiy, mungli ko'zlar (Kind, soulful eyes) -->
+          <circle cx="-9" cy="-34" r="2.4" fill="#0f172a"/><circle cx="-8.2" cy="-34.8" r="0.8" fill="#ffffff"/>
+          <circle cx="9" cy="-34" r="2.4" fill="#0f172a"/><circle cx="9.8" cy="-34.8" r="0.8" fill="#ffffff"/>
+          <path d="M-13,-32 Q-9,-29 -5,-32" fill="none" stroke="#9a3412" stroke-width="0.8"/>
+          <path d="M5,-32 Q9,-29 13,-32" fill="none" stroke="#9a3412" stroke-width="0.8"/>
+
+          <!-- Burun (Biroz qizargan shamol tekkan burun) -->
+          <path d="M0,-35 L-2,-26 L3,-26" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="0.5" cy="-26" r="3.5" fill="#f87171" opacity="0.55"/>
+
+          <!-- QALIN OQ-KULRANG SOQOL VA MO'YLOV (BUSHY BEARD & MUSTACHE) -->
+          <!-- Soqol asosi -->
+          <path d="M-20,-28 C-22,-14 -18,15 0,16 C18,15 22,-14 20,-28 C16,-20 10,-24 0,-24 C-10,-24 -16,-20 -20,-28 Z" fill="#78716c" stroke="#44403c" stroke-width="1.2"/>
+          <path d="M-14,-10 C-10,8 0,12 0,12 C0,12 10,8 14,-10" fill="none" stroke="#d6d3d1" stroke-width="1.5" stroke-dasharray="6 3"/>
+          
+          <!-- Qalin mo'ylov -->
+          <path d="M0,-23 C-5,-23 -12,-26 -16,-20 C-14,-16 -6,-17 0,-20 C6,-17 14,-16 16,-20 C12,-26 5,-23 0,-23 Z" fill="#57534e" stroke="#292524" stroke-width="1"/>
+
+          <!-- Harakatlanuvchi og'iz (Jaw & Speech) -->
+          <g id="s1_daydi_jaw" transform="translate(0, 0)">
+            <path d="M-6,-18 Q0,-12 6,-18" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- QULOQCHINLI TRIKOTAJ SHAPKA (BEANIE WITH PATCH) -->
+          <g id="s1_daydi_hat" transform="translate(0, -48)">
+            <!-- Soch tutamlari (Scruffy hair sticking out) -->
+            <path d="M-24,3 L-28,14 L-22,11 Z" fill="#57534e"/>
+            <path d="M24,3 L28,14 L22,11 Z" fill="#57534e"/>
+            
+            <!-- Shapka gumbazi -->
+            <path d="M-24,3 C-26,-26 26,-26 24,3 L22,9 L-22,9 Z" fill="#292524" stroke="#1c1917" stroke-width="1.8"/>
+            <!-- Qaytarma hoshiya (Folded cuff) -->
+            <rect x="-24" y="3" width="48" height="8" rx="2" fill="#44403c" stroke="#1c1917" stroke-width="1"/>
+            <line x1="-22" y1="7" x2="22" y2="7" stroke="#57534e" stroke-width="1" stroke-dasharray="4 2"/>
+            
+            <!-- Shapka ustidagi yamoq (Cloth patch on beanie) -->
+            <rect x="-10" y="-14" width="9" height="9" rx="1" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
+            <line x1="-9" y1="-10" x2="-2" y2="-10" stroke="#fef08a" stroke-width="0.8"/>
+          </g>
+        </g>
+
+        <!-- 3d. O'NG QO'L (GAVDANING OLDIDA: Yog'och hassa va tugun ushlagan) -->
+        <g id="s1_daydi_armR" transform="translate(24, -110)">
+          <!-- Yelka -->
+          <circle cx="0" cy="0" r="13" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+          <path d="M-12,0 L12,0 L10,70 L-10,70 Z" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+          
+          <!-- O'ng tirsak -->
+          <g id="s1_daydi_forearmR" transform="translate(0, 70)">
+            <circle cx="0" cy="0" r="9" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.2"/>
+            <path d="M-10,0 L10,0 L9,55 L-9,55 Z" fill="url(#s1_daydi_coatGrad)" stroke="#1c1917" stroke-width="1.5"/>
+            <!-- Barmoqlari ochiq qo'lqop -->
+            <rect x="-10.5" y="48" width="21" height="14" rx="3" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            
+            <!-- O'ng kaft -->
+            <g id="s1_daydi_wristR" transform="translate(0, 70)">
+              <circle cx="0" cy="0" r="7" fill="url(#s1_daydi_weatheredSkin)"/>
+              <rect x="-5" y="-2" width="10" height="15" rx="5" fill="url(#s1_daydi_weatheredSkin)"/>
+              
+              <!-- PROP: YOG'OCH HASSA VA SAYOHATCHI TUGUNI (WOODEN WALKING STAFF & BINDLE) -->
+              <g id="s1_daydi_propR" transform="translate(0, 10)">
+                <!-- Uzun yog'och hassa (Rustic wooden staff) -->
+                <path d="M-3,-50 Q0,20 -3,90 L2,90 Q5,20 2,-50 Z" fill="url(#s1_daydi_woodStaff)" stroke="#271504" stroke-width="1.2"/>
+                <!-- Yog'och bo'g'inlari / tugunlari -->
+                <ellipse cx="0" cy="-25" rx="4" ry="2" fill="#451a03"/>
+                <ellipse cx="-0.5" cy="15" rx="3.5" ry="1.8" fill="#451a03"/>
+                <ellipse cx="0" cy="55" rx="3.5" ry="1.8" fill="#451a03"/>
+
+                <!-- Hassaga bog'langan qizil sayohatchi tuguni (Red Bindle Sack) -->
+                <g transform="translate(8, -42) rotate(15)">
+                  <!-- Bog'langan arqon / tugun -->
+                  <circle cx="-5" cy="0" r="4.5" fill="#ca8a04"/>
+                  <!-- Sharsimon tugun xaltasi (Cloth sack) -->
+                  <ellipse cx="14" cy="5" rx="16" ry="14" fill="url(#s1_daydi_bindleGrad)" stroke="#7f1d1d" stroke-width="1.5"/>
+                  <!-- Xaltadagi nuqtalar / oq xollar -->
+                  <circle cx="8" cy="2" r="1.5" fill="#ffffff" opacity="0.8"/>
+                  <circle cx="15" cy="0" r="1.5" fill="#ffffff" opacity="0.8"/>
+                  <circle cx="21" cy="4" r="1.5" fill="#ffffff" opacity="0.8"/>
+                  <circle cx="12" cy="9" r="1.5" fill="#ffffff" opacity="0.8"/>
+                  <circle cx="18" cy="10" r="1.5" fill="#ffffff" opacity="0.8"/>
+                  <!-- Tugun quloqlari -->
+                  <path d="M-5,-2 Q-8,-9 -3,-12 Q-2,-6 -4,0 Z" fill="url(#s1_daydi_bindleGrad)"/>
+                  <path d="M-5,1 Q-10,5 -12,1 Q-8,0 -4,2 Z" fill="url(#s1_daydi_bindleGrad)"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+      </g>
+    </g>
+  </svg>
+    <div class="subtitle-bar">Tungi megapolis shahrida taksi haydovchisi mijoz kutayotganda, ko‘chada yurgan donishmand daydi kutilmaganda yerda yotgan sirli xaritani topib oldi!</div>
+  </div>
+</body>
+</html>

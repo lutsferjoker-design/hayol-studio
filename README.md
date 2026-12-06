@@ -1,69 +1,107 @@
-# Stickman Studio — Hayol
+# 🎬 Hayol Studio (Stickman Studio)
 
-Prompt va tayyor kutubxona elementlari yordamida **2D SVG personajlar, jonli animatsiyali sahnalar va videolar** yaratish studiyasi. TypeScript, Vite, `@svgdotjs/svg.js` va `roughjs` asosida qurilgan.
+> **"Hayol"** means *"imagination"* in Uzbek — turn whatever you imagine into a 2D animated SVG scene and video, free and open source.
 
-## Asosiy imkoniyatlar
+🇺🇿 **[O‘zbekcha hujjat (README.uz.md)](README.uz.md)**
 
-- **Prompt asosida sahna yaratish:** O‘zbekcha yoki inglizcha matn bo‘yicha tayyor katalogdan yoki AI yordamida harakatli SVG sahnalar yaratish.
-- **Qo‘lda tahrirlash (`Manual`) va Rig boshqaruvi:** Personaj pozalari, yuz ifodalari, kiyimlar, buyumlar, bo‘g‘inlar (rig) va qatlamlarni erkin sozlash.
-- **Kadrlar doskasi (`Storyboard`) va Video eksport:** Sahnalar ketma-ketligini tuzish, PNG, SVG, WebM hamda Playwright + FFmpeg (`story-video/render_scene.py`) orqali MP4 video eksport qilish.
-- **YouTube o‘lcham shablonlari:** 8 xil tayyor format (1280×720 muqova, 1920×1080 Full HD, 1080×1920 Shorts, banner va boshqalar).
-- **Ovoz studiyasi (Microsoft Edge Neural TTS):** [tts/tts_engine.py](tts/tts_engine.py) orqali o‘zbekcha (*Madina*, *Sardor*) va inglizcha neyron ovozlarda emotsiyali nutq yaratish va personaj labi bilan sinxronlash.
-- **Galereya:** Yaratilgan sahna va rasmlarni brauzerning IndexedDB xotirasida saqlash.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![SVG.js](https://img.shields.io/badge/SVG.js-FF6F61?style=flat)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Loyiha tuzilishi
+![Hayol Studio Demo](docs/images/demo.gif)
 
-```text
-hayol/
-├── src/
-│   ├── ai/                         # AI mijozlari, SVG sanitizer va validatsiya
-│   ├── assets/                     # Kutubxona reyestri va metama'lumotlar
-│   ├── backgrounds/
-│   │   ├── hayol/                  # 22 ta jonli sahna + 2 ta personaj (ork, kentavr)
-│   │   ├── sahnalar/               # 13 ta tayyor detektiv/atmosfera sahnasi
-│   │   ├── antwerp/                # Antwerp hikoyasi fonlari
-│   │   └── idaho/                  # Idaho hikoyasi fonlari
-│   ├── characters/                 # Barcha personajlar va rig tizimi
-│   ├── director/                   # Kinematik sahna rejissyori
-│   ├── movie/                      # To‘liq filmlar ssenariylari
-│   ├── prompt/                     # O‘zbekcha/inglizcha prompt tahlilchisi
-│   ├── ui/                         # Studiya UI panellari (Kutubxona, Inspector, TTS va b.)
-│   └── main.ts                     # Asosiy ilova kirish nuqtasi
-├── server/aiGateway.mjs            # Mahalliy AI, TTS va video-render gateway
-├── tts/tts_engine.py               # Microsoft Edge Neural TTS skripti
-├── story-video/render_scene.py     # SVG -> MP4 video render skripti
-├── Hayol_22_Sahna_2_Personaj_KODLAR/   # 22 ta sahna va 2 ta personaj to‘plami (mustaqil demo bilan)
-├── Hayol_Barcha_Tayyor_Sahnalar/       # 13 ta tayyor detektiv sahnasi (BOSHLASH.html bilan)
-├── public/                         # Statik SVG, audio va preview rasmlar
-└── scripts/                        # Fon tekshirish (`bg-check.mjs`) va video render skriptlari
-```
+---
 
-## O‘rnatish va ishga tushirish
+## ✨ Key Features
 
-### 1. Paketlarni o‘rnatish
-```powershell
-npm install
-```
+- **🤖 AI & Rule-Based Scene Generation:** Write prompts in **Uzbek or English** to stage 2D SVG scenes, characters, and animated backgrounds. Works offline in Rule/Catalog mode or with **Antigravity AI** and local **Ollama** (`hayol-ai` / `qwen2.5-coder:3b`, `qwen2.5:1.5b`).
+- **🎨 Modular Character & Rig Editor:** Combine **65+ characters**, outfits, facial expressions, props, animals, and articulated skeletal rig controls (`Bo‘g‘inlar / Rig`) using `SVG.js` and `Rough.js`.
+- **🎭 35+ Ready-to-Use Animated Scenes Included:**
+  - `src/backgrounds/hayol/` & [`Hayol_22_Sahna_2_Personaj_KODLAR/`](Hayol_22_Sahna_2_Personaj_KODLAR/Hayol_Kodlar/README_UZ.md) — 22 animated scenes (Uzbek bazaar, bus stops, forests, crime scenes, observatory) + 2 characters (*Orc Warrior*, *Centaur Guardian*).
+  - `src/backgrounds/sahnalar/` & [`Hayol_Barcha_Tayyor_Sahnalar/`](Hayol_Barcha_Tayyor_Sahnalar/README_UZ.md) — 13 detailed detective & atmospheric scenes (`BOSHLASH.html` interactive gallery).
+- **🎞️ Storyboard & Video Export:** Build multi-shot storyboards across **8 YouTube & Shorts aspect ratios** (`1920×1080`, `1080×1920`, `1280×720`, `2560×1440`, etc.) and export as **PNG, SVG, WebM**, or **MP4** via Playwright + FFmpeg (`story-video/render_scene.py`).
+- **🎙️ Microsoft Edge Neural TTS & Lip-Sync:** Generate expressive Uzbek (*Madina*, *Sardor*) and English (*Adam*, *Ava*, *Andrew*, etc.) narration via [`tts/tts_engine.py`](tts/tts_engine.py) with emotion presets, breathing pauses, and automatic mouth lip-sync.
+- **💾 Local-First Storage:** Save projects and generated scenes directly in your browser's IndexedDB gallery.
 
-### 2. Dasturni ishga tushirish
-Windows’da `START-STICKMAN-STUDIO.bat` faylini ishga tushiring yoki terminaldan:
-```powershell
-npm run dev
-```
-So‘ng brauzerda `http://127.0.0.1:5173` manzilini oching.
+---
 
-### 3. Tekshirish va yig‘ish (`build`)
-```powershell
+## 📸 Screenshots
+
+| AI & Prompt Studio | Skeletal Rig & Manual Editor | Storyboard & Neural TTS |
+| :---: | :---: | :---: |
+| ![Prompt Studio](docs/images/prompt.png) | ![Rig Editor](docs/images/editor.png) | ![Storyboard and TTS](docs/images/storyboard.png) |
+
+---
+
+## 🚀 Quick Start (Windows)
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+)
+- *(Optional for TTS & MP4 export)* [Python](https://www.python.org/) (3.10+) with `pip install edge-tts playwright` and [FFmpeg](https://ffmpeg.org/)
+- *(Optional for local LLM)* [Ollama](https://ollama.com/)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/lutsferjoker-design/hayol-studio.git
+   cd hayol-studio
+   ```
+
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
+
+3. *(Optional)* Copy [`.env.example`](.env.example) to `.env.local` if you want to configure custom local Ollama/API variables.
+
+4. Start the development server:
+   - On Windows, double-click **`START-STICKMAN-STUDIO.bat`**, or run:
+     ```bash
+     npm run dev
+     ```
+   - Open **`http://127.0.0.1:5173`** in your browser.
+
+### Build & Preview
+```bash
 npm run build
 npm run preview
 ```
 
-### 4. Python bog‘liqliklari (ixtiyoriy — ovoz va MP4 render uchun)
-- **Microsoft Neural TTS** uchun: `pip install edge-tts`
-- **MP4 video eksport** uchun: `pip install playwright` va tizimda `ffmpeg` o‘rnatilgan bo‘lishi kerak.
+---
 
-## AI ulanishi
+## 📁 Project Structure
 
-- **Antigravity AI (`/api/ai/agent`):** API kalitsiz ishlaydigan standart sahna generatori.
-- **Mahalliy LLM (Ollama):** Kompyuteringizda Ollama (`http://127.0.0.1:11434`) ishlayotgan bo‘lsa, `Modelfile` asosida `hayol-ai` (`qwen2.5-coder:3b`) yoki `qwen2.5:1.5b` modellaridan foydalanish mumkin.
-- **Muhit o‘zgaruvchilari:** Namuna uchun [.env.example](.env.example) faylini `.env.local` ga nusxalang (`.env*` fayllar `.gitignore` orqali GitHub’dan himoyalangan).
+```text
+hayol/
+├── src/
+│   ├── ai/                         # AI scene clients, SVG sanitizer & validation
+│   ├── assets/                     # Asset registry & metadata
+│   ├── backgrounds/
+│   │   ├── hayol/                  # 22 animated scenes + fantasy characters
+│   │   ├── sahnalar/               # 13 detective & atmospheric scenes
+│   │   ├── antwerp/                # Antwerp documentary backgrounds
+│   │   └── idaho/                  # Idaho investigation backgrounds
+│   ├── characters/                 # 65+ characters & articulated rig system
+│   ├── director/                   # Cinematic scene director
+│   ├── prompt/                     # Uzbek/English prompt parser
+│   ├── ui/                         # Studio UI (Library, Rig Inspector, Storyboard, TTS)
+│   └── main.ts                     # Application entry point
+├── server/aiGateway.mjs            # Local AI, TTS & MP4 render middleware
+├── tts/tts_engine.py               # Microsoft Edge Neural TTS CLI
+├── story-video/render_scene.py     # Animated SVG -> MP4 renderer
+├── Hayol_22_Sahna_2_Personaj_KODLAR/
+├── Hayol_Barcha_Tayyor_Sahnalar/
+└── docs/images/                    # Demo GIF, screenshots & social banner
+```
+
+---
+
+## 🤝 Contributing
+
+Pull requests, bug reports, and new SVG characters or scenes are welcome! If you find **Hayol Studio** useful, please consider giving it a ⭐ on GitHub.
+
+## 📄 License
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.

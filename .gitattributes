@@ -1,0 +1,3 @@
+# Keep demo HTML/JS showcases from skewing GitHub's TypeScript language stats
+examples/** linguist-documentation
+story-video/scenes/** linguist-documentation

@@ -3,8 +3,8 @@ import { spawn } from 'child_process';
 import { JSDOM } from 'jsdom';
 import { Resvg } from '@resvg/resvg-js';
 
-const html = fs.readFileSync('watts_investigation_movie.html', 'utf8');
-const bundleJs = fs.readFileSync('watts_movie_bundle.js', 'utf8');
+const html = fs.readFileSync('examples/watts_investigation_movie.html', 'utf8');
+const bundleJs = fs.readFileSync('examples/watts_movie_bundle.js', 'utf8');
 
 const dom = new JSDOM(html, { runScripts: "outside-only", url: "http://localhost/" });
 const window = dom.window;

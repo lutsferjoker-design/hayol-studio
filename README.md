@@ -15,11 +15,11 @@
 
 ## ✨ Key Features
 
-- **🤖 AI & Rule-Based Scene Generation:** Write prompts in **Uzbek or English** to stage 2D SVG scenes, characters, and animated backgrounds. Works offline in Rule/Catalog mode or with **Antigravity AI** and local **Ollama** (`hayol-ai` / `qwen2.5-coder:3b`, `qwen2.5:1.5b`).
+- **🤖 Local AI & Offline Rule-Based Scene Generation:** Write prompts in **Uzbek or English** to stage 2D SVG scenes, characters, and animated backgrounds. Works out of the box in offline **Rule/Catalog** mode or with local **Ollama** (`qwen2.5-coder:3b` / `qwen2.5:1.5b` via `Modelfile`), plus optional cloud/Antigravity gateway support.
 - **🎨 Modular Character & Rig Editor:** Combine **65+ characters**, outfits, facial expressions, props, animals, and articulated skeletal rig controls (`Bo‘g‘inlar / Rig`) using `SVG.js` and `Rough.js`.
 - **🎭 35+ Ready-to-Use Animated Scenes Included:**
-  - `src/backgrounds/hayol/` & [`Hayol_22_Sahna_2_Personaj_KODLAR/`](Hayol_22_Sahna_2_Personaj_KODLAR/Hayol_Kodlar/README_UZ.md) — 22 animated scenes (Uzbek bazaar, bus stops, forests, crime scenes, observatory) + 2 characters (*Orc Warrior*, *Centaur Guardian*).
-  - `src/backgrounds/sahnalar/` & [`Hayol_Barcha_Tayyor_Sahnalar/`](Hayol_Barcha_Tayyor_Sahnalar/README_UZ.md) — 13 detailed detective & atmospheric scenes (`BOSHLASH.html` interactive gallery).
+  - `src/backgrounds/hayol/` & [`examples/Hayol_22_Sahna_2_Personaj_KODLAR/`](examples/Hayol_22_Sahna_2_Personaj_KODLAR/Hayol_Kodlar/README_UZ.md) — 22 animated scenes (Uzbek bazaar, bus stops, forests, crime scenes, observatory) + 2 characters (*Orc Warrior*, *Centaur Guardian*).
+  - `src/backgrounds/sahnalar/` & [`examples/Hayol_Barcha_Tayyor_Sahnalar/`](examples/Hayol_Barcha_Tayyor_Sahnalar/README_UZ.md) — 13 detailed detective & atmospheric scenes (`BOSHLASH.html` interactive gallery).
 - **🎞️ Storyboard & Video Export:** Build multi-shot storyboards across **8 YouTube & Shorts aspect ratios** (`1920×1080`, `1080×1920`, `1280×720`, `2560×1440`, etc.) and export as **PNG, SVG, WebM**, or **MP4** via Playwright + FFmpeg (`story-video/render_scene.py`).
 - **🎙️ Microsoft Edge Neural TTS & Lip-Sync:** Generate expressive Uzbek (*Madina*, *Sardor*) and English (*Adam*, *Ava*, *Andrew*, etc.) narration via [`tts/tts_engine.py`](tts/tts_engine.py) with emotion presets, breathing pauses, and automatic mouth lip-sync.
 - **💾 Local-First Storage:** Save projects and generated scenes directly in your browser's IndexedDB gallery.
@@ -38,8 +38,12 @@
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18+)
-- *(Optional for TTS & MP4 export)* [Python](https://www.python.org/) (3.10+) with `pip install edge-tts playwright` and [FFmpeg](https://ffmpeg.org/)
-- *(Optional for local LLM)* [Ollama](https://ollama.com/)
+- *(Optional for local AI)* [Ollama](https://ollama.com/)
+- *(Optional for TTS & MP4 export)* [Python](https://www.python.org/) (3.10+) and [FFmpeg](https://ffmpeg.org/):
+  ```bash
+  pip install edge-tts playwright
+  playwright install chromium
+  ```
 
 ### Installation
 
@@ -74,7 +78,7 @@ npm run preview
 ## 📁 Project Structure
 
 ```text
-hayol/
+hayol-studio/
 ├── src/
 │   ├── ai/                         # AI scene clients, SVG sanitizer & validation
 │   ├── assets/                     # Asset registry & metadata
@@ -91,8 +95,7 @@ hayol/
 ├── server/aiGateway.mjs            # Local AI, TTS & MP4 render middleware
 ├── tts/tts_engine.py               # Microsoft Edge Neural TTS CLI
 ├── story-video/render_scene.py     # Animated SVG -> MP4 renderer
-├── Hayol_22_Sahna_2_Personaj_KODLAR/
-├── Hayol_Barcha_Tayyor_Sahnalar/
+├── examples/                       # Standalone scene packs, movie demos & universal rig
 └── docs/images/                    # Demo GIF, screenshots & social banner
 ```
 
